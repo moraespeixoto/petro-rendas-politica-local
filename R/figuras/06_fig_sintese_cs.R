@@ -78,14 +78,11 @@ faz_fig_sintese <- function(dados, salvar = TRUE) {
                                            "Alta", "Ext. Alta")) +
     ggplot2::scale_y_continuous(labels = function(x) paste0(fmt_num(x, 1), "%")) +
     labs_fig(
-      title = "Gradiente dose-resposta para três desfechos de saúde",
-      subtitle = paste0("Efeito estimado por categoria, relativo a Insignificante (0), em % do ",
-                        "valor pré-choque. IC 95%.\nCada reta é do modelo DiD (β × dose_num), ",
-                        "não um ajuste aos pontos."),
       x = "Categoria de dose de petrodependência",
       y = "Efeito estimado (% do valor pré-choque)",
-      caption = paste0("Em log, (exp(cβ) − 1) × 100; nos demais, cβ ÷ média pré-choque × 100. ",
-                       "Insignificante = 0 por construção.\n",
+      caption = paste0("Nota: efeito por categoria, relativo a Insignificante (0 por construção), em % do ",
+                       "valor pré-choque; IC 95%. Cada reta é do modelo DiD\n(β × dose), não um ajuste ",
+                       "aos pontos. Em log, (exp(cβ) − 1) × 100; nos demais, cβ ÷ média pré-choque × 100.\n",
                        "A unidade é % por passo da escala: não há fator de conversão pendente.")) +
     tema_fig(base_size = 10) +
     ggplot2::theme(legend.position = "top")
@@ -181,9 +178,7 @@ prepara_cs <- function(dados = NULL, forcar = FALSE) {
     ggplot2::scale_y_continuous(labels = fmt_num) +
     ggplot2::coord_cartesian(ylim = c(yr[1] - pad, yr[2] + pad)) +
     labs_fig(
-      title = if (mostrar_titulo) titulo else NULL,
-      subtitle = paste0("ATT por ano relativo ao primeiro ano com royalties acima de ", .limites_petro[4], "% da receita. ",
-                        cs$crit_tipo, "."),
+      title = if (mostrar_titulo) titulo else NULL,   # rótulo curto de painel
       x = "Anos em relação ao início do tratamento",
       y = ylab) +
     tema_fig(base_size = if (mostrar_titulo) 9.5 else 8.8) +
@@ -193,8 +188,10 @@ prepara_cs <- function(dados = NULL, forcar = FALSE) {
 faz_fig_cs_esf <- function(cs, salvar = TRUE) {
   p <- .painel_cs(cs$esf, escala = "nivel",
                   ylab = "ATT (p.p. de cobertura ESF)",
-                  titulo = "Callaway-Sant'Anna: efeito sobre a cobertura ESF") +
-    labs_fig(caption = paste0("Amostra: ", fmt_num(cs$esf$n_unid, 0), " municípios, ",
+                  mostrar_titulo = FALSE) +
+    labs_fig(caption = paste0("Nota: ATT por ano relativo ao primeiro ano com royalties acima de ",
+                              .limites_petro[4], "% da receita; ", cs$esf$crit_tipo, ".\n",
+                              "Amostra: ", fmt_num(cs$esf$n_unid, 0), " municípios, ",
                               fmt_num(cs$esf$n, 0), " observações município-ano. ",
                               "Grupos de tratamento (ano de entrada): ",
                               paste(cs$esf$g_grupos[cs$esf$g_grupos != 0], collapse = ", "),
@@ -213,13 +210,13 @@ faz_fig_cs_painel <- function(cs, salvar = TRUE) {
                    titulo = "Cobertura vacinal")
   p <- patchwork::wrap_plots(p1, p2, ncol = 1) +
     patchwork::plot_annotation(
-      title = "Callaway-Sant'Anna: efeitos dinâmicos",
-      subtitle = paste0("Estimador robusto a tratamento escalonado; controle = nunca tratados ",
-                        "(limiar de ", .limites_petro[4], "% da receita em royalties)."),
-      caption = paste0("Gasto em saúde convertido para % (log). Referência: k = −1. ",
+      caption = paste0("Nota: Callaway-Sant'Anna, ATT por ano relativo ao primeiro ano com royalties acima de ",
+                       .limites_petro[4], "% da receita; controle = nunca tratados; ",
+                       paste(unique(c(cs$saude$crit_tipo, cs$vac$crit_tipo)), collapse = " / "), ".\nGasto em saúde convertido para % (log). Referência: k = −1. ",
                        "Traço tracejado: início do tratamento.\n",
-                       "Estimador exploratório: usa tratamento binário distinto do DiD de dose ",
-                       "contínua e não é diretamente comparável a ele."))
+                       "Estimador exploratório: tratamento binário, distinto do DiD de dose ",
+                       "contínua e não diretamente comparável a ele."),
+      theme = tema_fig())
   if (salvar) salva_fig(p, "fig-cs-painel", width = 6.4, height = 7.6)
   p
 }

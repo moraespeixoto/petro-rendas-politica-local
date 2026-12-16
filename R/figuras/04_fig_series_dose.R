@@ -92,15 +92,25 @@ if (!exists("raiz_projeto", mode = "function")) source(file.path("R", "figuras",
                         size = 1.5, stroke = 0.3) +
     # 6 categorias ordenadas convergem no fim da série: rótulo direto empasta.
     # A casa entrega cor + tipo de linha + forma; legenda ordenada no rodapé.
-    escala_cor_dose(name = "Dose") +
+    # uma legenda só: cor, tipo de linha e forma com o mesmo nome (viz_tema.R)
+    escala_cor_dose() +
     escala_fill_dose(guide = "none") +
     scale_x_ano(quebras = scales::breaks_pretty(5)) +
     ggplot2::scale_y_continuous(labels = yfmt) +
     ggplot2::coord_cartesian(ylim = c(yr[1] - pad, yr[2] + pad)) +
     labs_fig(title = titulo, x = xlab, y = ylab) +
     tema_fig(base_size = 9) +
-    ggplot2::theme(legend.position = "bottom")
+    .legenda_dose()
   p
+}
+
+# Legenda da dose no rodapé: título em cima e as seis categorias numa linha,
+# com chave larga o bastante para mostrar o tipo de linha.
+.legenda_dose <- function() {
+  ggplot2::theme(legend.position = "bottom",
+                 legend.title.position = "top",
+                 legend.byrow = TRUE,
+                 legend.key.width = grid::unit(1.8, "lines"))
 }
 
 # Figuras nomeadas: var, unidade, janela, formato do eixo (lista simples para
@@ -136,11 +146,10 @@ faz_series_dose <- function(dados = NULL, salvar = TRUE) {
     escala_fill_dose(guide = "none") +
     ggplot2::scale_y_continuous(labels = fmt_num, expand = expansion(mult = c(0, 0.18))) +
     labs_fig(
-      title = "Municípios por categoria de dose de petrodependência",
-      subtitle = paste0("Dose = soma das receitas de royalties ÷ soma das receitas orçamentárias, ",
-                        "2009–2013.\n", "Total: ", fmt_num(sum(nd$n), 0), " municípios."),
       x = "Categoria de dose", y = "Número de municípios",
-      caption = "Limiares (fechados à direita): ≤1% · 1–5% · 5–10% · 10–15% · 15–25% · >25%.") +
+      caption = paste0("Nota: dose = soma das receitas de royalties ÷ soma das receitas orçamentárias, ",
+                       "2009–2013. Total: ", fmt_num(sum(nd$n), 0), " municípios.\n",
+                       "Limiares (fechados à direita): ≤1% · 1–5% · 5–10% · 10–15% · 15–25% · >25%.")) +
     tema_fig(base_size = 10)
   if (salvar) salva_fig(p_dist, "fig-dist-dose", width = 6.1, height = 3.6)
   saida$dist_dose <- p_dist
@@ -149,12 +158,14 @@ faz_series_dose <- function(dados = NULL, salvar = TRUE) {
   for (tr in .trajetorias) {
     d <- .dados_serie(painel, tr$var, tr$ano_min, tr$ano_max)
     anos <- range(d$ano)
+    # sem título na imagem (o título é o fig-cap); tr$titulo fica só como
+    # descrição da figura nesta lista
     p <- .painel_serie_dose(
-      d, ylab = tr$ylab, yfmt = tr$yfmt, titulo = tr$titulo) +
+      d, ylab = tr$ylab, yfmt = tr$yfmt, titulo = NULL) +
       labs_fig(
-        subtitle = paste0("Média dos municípios por categoria de dose. Faixa: IC 95% da média ",
-                          "em Alta e Ext. Alta.\nTraço tracejado: choque de 2014."),
-        caption = paste0(.rotulo_n(painel), "\n",
+        caption = paste0("Nota: média dos municípios por categoria de dose; faixa: IC 95% da média ",
+                         "em Alta e Ext. Alta; traço tracejado: choque de 2014.\n",
+                         .rotulo_n(painel), "\n",
                          "Janela em que o dado existe: ", min(anos), "–", max(anos),
                          ". Médias descritivas, sem controles: não identificam efeito causal."))
     saida[[tr$arquivo]] <- p
@@ -166,18 +177,18 @@ faz_series_dose <- function(dados = NULL, salvar = TRUE) {
   d_m <- .dados_serie(painel, "tx_mort_csap", 2009, 2020)
   yint <- function(x) fmt_num(x, 0)
   p_h <- .painel_serie_dose(d_h, ylab = "Internações por CSAP\n(por 100 mil hab.)",
-                            yfmt = yint, titulo = "Internações por condições sensíveis à atenção primária") +
-    labs_fig(subtitle = "Média por dose; faixa: IC 95% da média em Alta e Ext. Alta.")
+                            yfmt = yint, titulo = "Internações por CSAP")
   p_m <- .painel_serie_dose(d_m, ylab = "Óbitos por CSAP\n(por 100 mil hab.)",
-                            yfmt = yint, titulo = "Óbitos por condições sensíveis à atenção primária") +
-    labs_fig(subtitle = "Média por dose; faixa: IC 95% da média em Alta e Ext. Alta.",
-             x = "Ano")
+                            yfmt = yint, titulo = "Óbitos por CSAP") +
+    labs_fig(x = "Ano")
   p_csap <- patchwork::wrap_plots(p_h, p_m, ncol = 1, guides = "collect") +
     patchwork::plot_annotation(
-      caption = paste0(.rotulo_n(painel), "\n",
-                       "Traço tracejado: choque de 2014. Médias descritivas, sem controles.")) &
+      caption = paste0("Nota: média dos municípios por categoria de dose; faixa: IC 95% da média ",
+                       "em Alta e Ext. Alta; traço tracejado: choque de 2014.\n",
+                       .rotulo_n(painel), "\n",
+                       "CSAP: condições sensíveis à atenção primária. Médias descritivas, sem controles.")) &
     tema_fig(base_size = 9)
-  p_csap <- p_csap & ggplot2::theme(legend.position = "bottom")
+  p_csap <- p_csap & .legenda_dose()
   saida$csap <- p_csap
   if (salvar) salva_fig(p_csap, "fig-csap-traj", width = 6.1, height = 7.4)
 
@@ -224,13 +235,10 @@ faz_series_dose <- function(dados = NULL, salvar = TRUE) {
     scale_x_ano(quebras = seq(2005, 2020, 5)) +
     ggplot2::scale_y_continuous(labels = fmt_num) +
     labs_fig(
-      title = "Royalties per capita em quatro municípios fluminenses",
-      subtitle = paste0("Índice: 2013 = 100. Níveis de 2013 declarados nos rótulos (R$ jan/2023 por habitante). ",
-                        "Escala comum: a comparação é de FORMA, não de nível."),
       x = "Ano", y = "Royalties per capita (índice, 2013 = 100)",
-      caption = paste0("Traço tracejado: choque de 2014. Níveis absolutos diferem em ordens de ",
-                       "magnitude (Maricá entra na bonança do pré-sal depois de 2014); ",
-                       "por isso o eixo y é índice e não R$.")) +
+      caption = paste0("Nota: índice 2013 = 100, escala comum (a comparação é de forma, não de nível).\n",
+                       "Níveis de 2013 nos rótulos, em R$ jan/2023 por habitante; diferem em ordens de magnitude ",
+                       "(Maricá entra\nna bonança do pré-sal depois de 2014). Traço tracejado: choque de 2014.")) +
     tema_fig(base_size = 10)
   saida$royalties_municipios <- p_mun
   if (salvar) salva_fig(p_mun, "fig-royalties-municipios-traj", width = 6.1, height = 4.4)
@@ -268,12 +276,12 @@ faz_series_dose <- function(dados = NULL, salvar = TRUE) {
     ggplot2::scale_x_continuous(labels = label_brl(0),
                                 expand = expansion(mult = c(0.05, 0.16))) +
     labs_fig(
-      title = "Gasto em saúde per capita antes e depois do choque de 2014",
-      subtitle = paste0("Municípios fluminenses selecionados; média de dois anos em cada período. ",
-                        "Cada ponto é a média municipal; a cor e a FORMA distinguem os períodos."),
       x = "Gasto per capita em saúde (R$ jan/2023)", y = NULL,
-      caption = "Descrição, não estimativa causal: municípios escolhidos para ilustrar o mecanismo.") +
+      caption = paste0("Nota: municípios fluminenses selecionados; cada ponto é a média municipal de ",
+                       "dois anos em cada período\n(cor e forma distinguem os períodos). ",
+                       "Descrição, não estimativa causal: municípios escolhidos para ilustrar o mecanismo.")) +
     tema_fig(base_size = 9) +
+    ggplot2::ylab(NULL) +   # labs_fig() descarta y = NULL
     ggplot2::theme(legend.position = "top",
                    panel.grid.major.y = ggplot2::element_blank())
   saida$pre_post_municipios <- p_pp

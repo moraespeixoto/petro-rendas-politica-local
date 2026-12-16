@@ -242,15 +242,19 @@ escala_fill_dose <- function(..., guia = "legenda") {
 #       shape    = categoria_dose)
 # (é o preço de ter 6 níveis ordenados no mesmo painel; a alternativa melhor é
 # small multiples por dose ou destaque Alta/Ext. Alta vs resto).
-escala_cor_dose <- function(..., redundante = TRUE) {
-  s <- ggplot2::scale_colour_manual(values = pal_dose, breaks = names(pal_dose), ...)
+# O MESMO `name` vai para as três escalas: com nomes diferentes o ggplot2 não
+# funde as guias e desenha duas legendas (uma delas com o nome cru da variável,
+# "categoria_dose"). O padrão é o rótulo da casa, rotulo_dose.
+escala_cor_dose <- function(..., name = rotulo_dose, redundante = TRUE) {
+  s <- ggplot2::scale_colour_manual(values = pal_dose, breaks = names(pal_dose),
+                                    name = name, ...)
   if (!redundante) return(s)
   list(
     s,
     ggplot2::scale_linetype_manual(values = linhas_dose, breaks = names(pal_dose),
-                                   name = ggplot2::waiver()),
+                                   name = name),
     ggplot2::scale_shape_manual(values = formas_dose, breaks = names(pal_dose),
-                                name = ggplot2::waiver())
+                                name = name)
   )
 }
 

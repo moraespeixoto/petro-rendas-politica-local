@@ -126,32 +126,50 @@ Na bonança, esse adicional financia contratações, obras e insumos com inérci
 #| label: fig-mecanismo-saude
 #| code-summary: "Ver código (diagrama de mecanismo)"
 #| fig-cap: "Mecanismo causal: royalties → vinculação adicional (Lei 12.858/2013) → gasto em saúde acima do piso → insumos de atenção primária → desfechos populacionais"
-#| fig-height: 2.5
+#| fig-width: 7
+#| fig-height: 1.9
 
-tibble(
-  x   = c(1, 2, 3, 4, 5),
-  y   = c(1, 1, 1, 1, 1),
-  lab = c(
-          "Royalties\n(12.858: 25% saúde)",
-          "Vinculação adicional\n(em acréscimo ao piso)",
-          "Gasto adicional\nem saúde",
-          "Insumos APS\n(ESF, UBS, vacinas)",
-          "Desfechos\n(CSAP, TMI)")
-) |>
-  ggplot(aes(x = x, y = y, label = lab)) +
-  geom_label(fill = c("#9b2226","#e76f51","#f4a261","#52b788","#2d6a4f"),
-             color = "white", size = 3.5, fontface = "bold",
-             label.size = 0, padding = unit(0.4, "lines")) +
-  annotate("segment", x = 1.4, xend = 1.6, y = 1, yend = 1,
-           arrow = arrow(length = unit(0.2,"cm")), linewidth = 0.8) +
-  annotate("segment", x = 2.4, xend = 2.6, y = 1, yend = 1,
-           arrow = arrow(length = unit(0.2,"cm")), linewidth = 0.8) +
-  annotate("segment", x = 3.4, xend = 3.6, y = 1, yend = 1,
-           arrow = arrow(length = unit(0.2,"cm")), linewidth = 0.8) +
-  annotate("segment", x = 4.4, xend = 4.6, y = 1, yend = 1,
-           arrow = arrow(length = unit(0.2,"cm")), linewidth = 0.8) +
-  xlim(0.5, 5.5) + ylim(0.5, 1.5) +
-  theme_void()
+# Cinco elos em cartões numerados; o choque de 2014 entra pelo primeiro.
+elos <- tibble::tibble(
+  x = 1:5,
+  titulo = c("Royalties\ne PE", "Vinculação\nadicional", "Gasto\nadicional",
+             "Insumos da\natenção primária", "Desfechos\npopulacionais"),
+  detalhe = c("25% vinculados à saúde\n(Lei 12.858/2013)",
+              "aplicados em acréscimo\nao piso da EC 29",
+              "despesa em saúde\nacima do piso",
+              "equipes da ESF, UBS,\nvacinação",
+              "internações e óbitos\npor CSAP, TMI")
+)
+larg <- 0.84
+ggplot(elos) +
+  # cartão
+  geom_rect(aes(xmin = x - larg/2, xmax = x + larg/2, ymin = 0, ymax = 1),
+            fill = "#F0F5F9", colour = NA) +
+  geom_rect(aes(xmin = x - larg/2, xmax = x + larg/2, ymin = 0.95, ymax = 1),
+            fill = cor_destaque, colour = NA) +
+  # número do elo
+  geom_point(aes(x = x - larg/2 + 0.11, y = 0.80), size = 5.2, colour = cor_destaque) +
+  geom_text(aes(x = x - larg/2 + 0.11, y = 0.80, label = x), colour = "white",
+            size = 2.9, fontface = "bold") +
+  geom_text(aes(x = x - larg/2 + 0.06, y = 0.62, label = titulo), hjust = 0, vjust = 1,
+            size = 2.7, fontface = "bold", colour = cor_destaque, lineheight = 0.92) +
+  geom_text(aes(x = x - larg/2 + 0.06, y = 0.27, label = detalhe), hjust = 0, vjust = 1,
+            size = 2.45, colour = "grey25", lineheight = 0.95) +
+  # setas entre os elos
+  annotate("segment", x = 1:4 + larg/2 + 0.015, xend = 2:5 - larg/2 - 0.015,
+           y = 0.5, yend = 0.5, colour = cor_destaque, linewidth = 0.6,
+           arrow = arrow(length = unit(0.13, "cm"), type = "closed")) +
+  # o choque entra pelo primeiro elo
+  annotate("label", x = 1, y = 1.32, label = "Choque de 2014: queda das petro-rendas",
+           hjust = 0.2, size = 2.5, fontface = "bold", colour = "white",
+           fill = cor_referencia, label.r = unit(0.08, "lines")) +
+  annotate("segment", x = 0.85, xend = 0.85, y = 1.22, yend = 1.04,
+           colour = cor_referencia, linewidth = 0.6,
+           arrow = arrow(length = unit(0.13, "cm"), type = "closed")) +
+  coord_cartesian(xlim = c(1 - larg/2 - 0.01, 5 + larg/2 + 0.01), ylim = c(-0.02, 1.42),
+                  expand = FALSE, clip = "off") +
+  theme_void() +
+  theme(plot.margin = margin(4, 4, 4, 4))
 ```
 
 Cada elo da cadeia (@fig-mecanismo-saude) é empiricamente testável e será analisado neste capítulo. A hipótese de mecanismo (H1) implica que todos os elos devem ser encontrados nos dados: o gasto deve responder ao choque; os insumos de atenção básica devem seguir o gasto; e os desfechos populacionais devem piorar com a defasagem temporal que se espera de processos de saúde — meses ou anos entre o corte de orçamento e a materialização em internações e mortes evitáveis. Se alguns elos não aparecerem, o mecanismo específico pode ser descartado mesmo que o efeito agregado persista.

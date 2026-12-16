@@ -18,7 +18,6 @@ pacman::p_load(tidyverse, haven, readxl, ggspatial, ggthemes,
 source("_setup.R")
 source("R/00_tratamento.R")
 serie_s3 <- carregar_serie_s3()
-theme_set(theme_petro())
 
 load("dados/impactos/unificado_royalties_receitas.Rda")
 load("dados/impactos/resultados_finais_2024_rj.Rda")
@@ -78,9 +77,9 @@ A lista inclui alguns nomes esperados (Campos dos Goytacazes, Macaé, Quissamã)
 #| label: fig-mapa-rj
 #| code-fold: true
 #| code-summary: "Ver código (mapa dos municípios petrodependentes)"
-#| fig-cap: "Dependência de royalties e participações especiais nos municípios do Rio de Janeiro, 2009–2013 (% da receita orçamentária líquida). Contorno: os municípios petrodependentes do capítulo (graus Alta e Extremamente Alta). Classes: os seis graus de dependência do livro. Projeção de Albers. Fonte: ANP e SICONFI, série do livro."
+#| fig-cap: "Dependência de royalties e participações especiais nos municípios do Rio de Janeiro, 2009–2013"
 #| fig-width: 6.1
-#| fig-height: 5.5
+#| fig-height: 4.7
 
 mapa_rj(d_mapas_rj$rj_a)
 ```

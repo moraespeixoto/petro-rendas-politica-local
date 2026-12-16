@@ -19,9 +19,13 @@ pacman::p_load("tidyverse", "janitor", "ggthemes", "rstatix", "ggstatsplot",
 
 options(scipen = 9999)
 source("_setup.R")
+source("R/viz_tema.R")
 source("R/00_tratamento.R")
 serie_s3 <- carregar_serie_s3()
-theme_set(theme_petro())
+theme_set(tema_livro())
+# Figuras não-mapa do capítulo: funções no molde das dos caps. 4, 5 e 9
+source("R/figuras/00_util.R")
+source("R/figuras/17_fig_cap3.R")
 
 load("dados/osf/bancos_base/banco_relatorio.Rda")
 load("dados/osf/bancos_base/mapa_royalties.Rda")
@@ -92,22 +96,13 @@ Para analisar a distribuição, utilizamos os valores de royalties e participaç
 #| code-fold: true
 #| code-summary: "Ver código"
 #| fig-cap: "Royalties e participações especiais pagos pela ANP aos municípios brasileiros (em bilhões de reais de janeiro de 2023, 2005–2020)"
-#| fig-height: 6
+#| fig-width: 6.1
+#| fig-height: 4.0
 
 source("R/deflator_ipca.R")
 anual_s3 <- dependencia_anual(serie_s3)
 
-anual_s3 |>
-  left_join(deflator_ipca, by = "ano") |>
-  group_by(ano) |>
-  summarise(royalties_municipios = sum(rendas_petroleo * fator_ipca)) |>
-  ggplot() +
-  aes(x = ano, y = royalties_municipios/1000000000)+
-  geom_line(linewidth = 1.5, color = "#0c3547")+
-  geom_point(size = 2.5, color = "#c17f24")+
-  scale_x_continuous(breaks = seq(2005, 2020, 3))+
-  labs(y = "Bilhões de R$ de jan/2023",
-       x = "")
+faz_fig_cap3_royalties(anual_s3, deflator_ipca)
 ```
 
 O gráfico mostra três movimentos. De 2005 a 2014, os pagamentos aos municípios passaram de R$ `r fmt(numeros$c3_real_2005, 1)` bilhões para R$ `r fmt(numeros$c3_real_2014, 1)` bilhões, com uma queda em 2009, quando o preço do barril recuou depois da crise financeira de 2008. O choque de preço de 2014 chegou ao caixa dos municípios em 2015, e não em 2014: o barril do tipo Brent caiu de US$ 115 em 19 de junho de 2014 para uma média de US$ 52 em 2015, segundo a agência de energia dos Estados Unidos (EIA), mas os pagamentos de 2014 ainda foram os mais altos até então. Em 2015 eles caíram `r pct_abs(numeros$c3_queda_2015, 0)`, e em 2016 mais `r pct_abs(numeros$c3_queda_2016, 0)`, para R$ `r fmt(numeros$c3_real_2016, 1)` bilhões, o menor valor da série. A recuperação começou em 2017. Em `r numeros$c3_pico_ano`, o total de R$ `r fmt(numeros$c3_real_2018, 1)` bilhões superou o de 2014, de modo que o ponto mais alto da série é posterior à crise. Os capítulos seguintes datam o choque em 2014, ano da queda do preço; o capítulo 4 discute a defasagem entre o preço e a receita.
@@ -171,21 +166,12 @@ O Índice de Gini, a medida de desigualdade mais usada na literatura, varia de 0
 #| code-fold: true
 #| code-summary: "Ver código"
 #| fig-cap: "Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)"
-#| fig-height: 6
+#| fig-width: 6.1
+#| fig-height: 4.0
 
-library(ineq)
-
-# todos os municípios, com o zero que a ANP publica para quem não recebe
-gini <- anual_s3 |>
-  group_by(ano) |>
-  summarise(gini = Gini(rendas_petroleo))
-
-ggplot(gini)+
-  aes(x = as_factor(ano), y = gini, group = 1)+
-  geom_line(linewidth = 1.5, color = "#0c3547")+
-  geom_point(size = 2.5, color = "#c17f24")+
-  labs(x = "", y = "Índice de Gini")+
-  coord_cartesian(ylim = c(0.975, 0.995))
+# Gini entre todos os municípios, com o zero que a ANP publica para quem não
+# recebe (cálculo em R/figuras/17_fig_cap3.R)
+faz_fig_cap3_gini(anual_s3)
 ```
 
 Entre todos os municípios, o Gini ficou entre `r fmt(numeros$gini, 3)` e `r fmt(numeros$gini_max, 3)` em todo o período. Ele caiu de `r fmt(numeros$gini_2005, 3)` em 2005 para `r fmt(numeros$gini_2016, 3)` em 2016 e voltou a `r fmt(numeros$gini_2020, 3)` em 2020. As variações são pequenas perto do nível.
@@ -204,16 +190,10 @@ Por isso, a medida de petrodependência correta é o **percentual das receitas o
 #| code-fold: true
 #| code-summary: "Ver código"
 #| fig-cap: "Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)"
-#| fig-height: 7
+#| fig-width: 6.1
+#| fig-height: 4.6
 
-anual_s3 |>
-  filter(perc_petro_anual >= 1) |>
-  ggplot()+
-  aes(x = as_factor(ano), y = perc_petro_anual)+
-  geom_jitter(alpha = 0.25, color = "#1a6988", size = 0.8, position = position_jitter(seed = 42))+
-  geom_boxplot(alpha = 0.7, fill = "#eef1f4", color = "#0c3547", outlier.shape = NA)+
-  labs(x = "",
-       y = "Percentual de royalties na receita (%)")
+faz_fig_cap3_dist_anual(anual_s3)
 ```
 
 O boxplot mostra a distribuição do percentual de dependência em cada ano, para municípios que receberam ao menos 1% de royalties. Cada ponto é um município; a caixa representa a mediana e o intervalo interquartil. Dois padrões chamam atenção:
@@ -276,17 +256,10 @@ as.data.frame(ciclo_petrodependencia) |>
 #| code-fold: true
 #| code-summary: "Ver código"
 #| fig-cap: "Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)"
-#| fig-height: 8
+#| fig-width: 6.1
+#| fig-height: 5.2
 
-ciclo_petrodependencia |>
-  filter(perc_dependencia >= 1) |>
-  ggbetweenstats(
-    x = ciclo, y = perc_dependencia,
-    xlab = "Ciclo político", ylab = "% de royalties na receita",
-    ggtheme = theme_petro(),
-    palette  = "default_jama",
-    point.args = list(alpha = 0.3, size = 1.5)
-  )
+faz_fig_cap3_ciclos(ciclo_petrodependencia)
 ```
 
 Os ciclos oscilam menos do que os anos. Entre os municípios com pelo menos `r .limites_petro[1]`%, a mediana da dependência foi de `r fmt(numeros$c3_ciclo_med_0508, 1)`% em 2005–2008, `r fmt(numeros$c3_ciclo_med_0912, 1)`% em 2009–2012, `r fmt(numeros$c3_ciclo_med_1316, 1)`% em 2013–2016 e `r fmt(numeros$c3_ciclo_med_1720, 1)`% em 2017–2020. O número desses municípios cresceu de `r format(numeros$c3_ciclo_n1_0912, big.mark = ".")` no ciclo 2009–2012 para `r format(numeros$c3_ciclo_n1_1316, big.mark = ".")` no ciclo 2013–2016. O ciclo da crise começa com 2013 e 2014, anos de pagamentos altos, e a receita dos municípios também caiu na crise, o que amortece a queda do percentual.
@@ -316,22 +289,10 @@ as.data.frame(ciclo_petrodependencia) |>
 #| code-fold: true
 #| code-summary: "Ver código"
 #| fig-cap: "Distribuição dos graus de petrodependência por ciclo político"
-#| fig-height: 7
+#| fig-width: 6.1
+#| fig-height: 4.6
 
-ciclo_petrodependencia |>
-  filter(!is.na(perc_dependencia)) |>
-  ggplot()+
-  aes(fill = ciclo, y = perc_dependencia, x = grau_dependencia) +
-  geom_boxplot(color = "#0c3547", alpha = 0.85)+
-  scale_fill_manual(values = c(
-    "2005-2008" = "#1a6988",
-    "2009-2012" = "#0c3547",
-    "2013-2016" = "#c17f24",
-    "2017-2020" = "#b54a2e"
-  ))+
-  theme(legend.position = "bottom",
-        axis.text.x = element_text(angle = 15, hjust = 1))+
-  labs(x = "", fill = "", y = "% de royalties na receita")
+faz_fig_cap3_graus_ciclo(ciclo_petrodependencia)
 ```
 
 O boxplot por categoria e ciclo permite uma leitura intuitiva: dentro de cada grau de dependência, como a intensidade variou entre os quatro períodos? Alguns municípios de dependência alta no ciclo 2009–2012 passaram a graus menores no ciclo 2013–2016, mas a maioria ficou no mesmo grau ou subiu.

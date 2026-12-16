@@ -165,9 +165,8 @@ faz_fig_cap5_porte <- function(dados = NULL, salvar = TRUE) {
     ggplot2::scale_size_area(max_size = 4, name = "Prefeitos que concorreram") +
     ggplot2::scale_x_continuous(limits = c(0, 100), breaks = c(0, 50, 100),
                                 labels = function(x) paste0(x, "%")) +
-    labs_fig(title = "Reeleição em 2016 por porte do município e região",
-             subtitle = "Reeleitos entre os prefeitos que concorreram.",
-             caption = "Fonte: TSE (situação do prefeito), IBGE (população).") +
+    labs_fig(caption = paste0("Fonte: TSE (situação do prefeito), IBGE (população).\n",
+                              "Nota: taxa de reeleição = reeleitos entre os prefeitos que concorreram.")) +
     ggplot2::labs(x = "Taxa de reeleição", y = NULL) +
     tema_fig(base_size = 10) + ggplot2::theme(legend.position = "bottom")
   if (salvar) salva_fig(p, "cap5-reeleicao-porte-2016", width = 6.5, height = 5.0)
@@ -184,14 +183,17 @@ faz_fig_cap5_gastos <- function(dados = NULL, salvar = TRUE) {
   p <- ggplot2::ggplot(d, ggplot2::aes(x = ano, y = valor, colour = situacao, shape = situacao)) +
     ggplot2::geom_line(linewidth = 0.6) + ggplot2::geom_point(size = 1.8) +
     ggplot2::facet_wrap(~gasto, ncol = 1, scales = "free_y") +
-    ggplot2::scale_y_continuous(labels = label_brl()) +
-    ggplot2::scale_colour_manual(values = c(Reeleito = cor_destaque, `Não reeleito` = "#B2182B",
+    ggplot2::scale_y_continuous(labels = function(x) fmt_brl(x, 0)) +
+    # Reeleito = destaque (pal_destaque); Não reeleito = Vermelho da pal_categorica
+    # (o #B2182B antigo estava fora das paletas do livro); os demais em cinza.
+    ggplot2::scale_colour_manual(values = c(Reeleito = cor_destaque,
+                                            `Não reeleito` = unname(pal_categorica[["Vermelho"]]),
                                             `Não tentou` = "grey55", Impedido = "grey20"),
                                  name = "Prefeito em 2016") +
     ggplot2::scale_shape_discrete(name = "Prefeito em 2016") +
-    labs_fig(title = "Gasto municipal no mandato 2013–2016, pela situação do prefeito em 2016",
-             subtitle = "Medianas em R$ de jan/2023 (IPCA).",
-             caption = "Fonte: FINBRA/SICONFI (despesa por função), IBGE (população), INEP (matrículas da rede municipal), TSE.") +
+    labs_fig(caption = paste0("Fonte: FINBRA/SICONFI (despesa por função), IBGE (população), ",
+                              "INEP (matrículas da rede municipal), TSE.\n",
+                              "Nota: medianas municipais em R$ de jan/2023 (IPCA).")) +
     ggplot2::labs(x = NULL, y = NULL) +
     tema_fig(base_size = 10) + ggplot2::theme(legend.position = "bottom")
   if (salvar) salva_fig(p, "cap5-gastos-situacao-2016", width = 6.5, height = 5.2)

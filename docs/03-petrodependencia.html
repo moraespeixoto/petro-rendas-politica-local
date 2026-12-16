@@ -537,20 +537,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="st">"R/deflator_ipca.R"</span><span class="op">)</span></span>
 <span><span class="va">anual_s3</span> <span class="op">&lt;-</span> <span class="fu">dependencia_anual</span><span class="op">(</span><span class="va">serie_s3</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">anual_s3</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">left_join</span><span class="op">(</span><span class="va">deflator_ipca</span>, by <span class="op">=</span> <span class="st">"ano"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ano</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">summarise</span><span class="op">(</span>royalties_municipios <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">rendas_petroleo</span> <span class="op">*</span> <span class="va">fator_ipca</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">ano</span>, y <span class="op">=</span> <span class="va">royalties_municipios</span><span class="op">/</span><span class="fl">1000000000</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">geom_line</span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1.5</span>, color <span class="op">=</span> <span class="st">"#0c3547"</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span>, color <span class="op">=</span> <span class="st">"#c17f24"</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">scale_x_continuous</span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">2005</span>, <span class="fl">2020</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">labs</span><span class="op">(</span>y <span class="op">=</span> <span class="st">"Bilhões de R$ de jan/2023"</span>,</span>
-<span>       x <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu">faz_fig_cap3_royalties</span><span class="op">(</span><span class="va">anual_s3</span>, <span class="va">deflator_ipca</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Royalties e participações especiais pagos pela ANP aos municípios brasileiros (em bilhões de reais de janeiro de 2023, 2005–2020)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" loading="lazy" width="1050" alt="Royalties e participações especiais pagos pela ANP aos municípios brasileiros (em bilhões de reais de janeiro de 2023, 2005–2020)"></a></p>
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Royalties e participações especiais pagos pela ANP aos municípios brasileiros (em bilhões de reais de janeiro de 2023, 2005–2020)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Royalties e participações especiais pagos pela ANP aos municípios brasileiros (em bilhões de reais de janeiro de 2023, 2005–2020)"></a></p>
 <figcaption>Royalties e participações especiais pagos pela ANP aos municípios brasileiros (em bilhões de reais de janeiro de 2023, 2005–2020)</figcaption></figure>
 </div>
 </div>
@@ -735,22 +725,12 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 <p>Saber que os 10 maiores ficam com metade é uma forma de medir concentração. Mas para acompanhar a evolução da desigualdade ao longo do tempo — se ela está aumentando ou diminuindo — precisamos de uma medida mais precisa.</p>
 <p>O Índice de Gini, a medida de desigualdade mais usada na literatura, varia de 0 (distribuição perfeitamente igual) a 1 (concentração absoluta em uma única unidade). Um Gini de 0,983 ou mais indica uma distribuição muito próxima daquela em que um único município recebe tudo. O índice não diz que fração do dinheiro vai para quem; essa leitura está na tabela anterior. Boa parte do Gini vem dos municípios que a ANP não paga, que entram no cálculo com zero. Entre os que recebem, o índice ficou entre 0,90 e 0,94 ao longo do período, ainda muito alto.</p>
 <div class="cell">
-<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">ineq</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># todos os municípios, com o zero que a ANP publica para quem não recebe</span></span>
-<span><span class="va">gini</span> <span class="op">&lt;-</span> <span class="va">anual_s3</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ano</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">summarise</span><span class="op">(</span>gini <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/ineq/man/ineq.html">Gini</a></span><span class="op">(</span><span class="va">rendas_petroleo</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">gini</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="fu">as_factor</span><span class="op">(</span><span class="va">ano</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">gini</span>, group <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">geom_line</span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1.5</span>, color <span class="op">=</span> <span class="st">"#0c3547"</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span>, color <span class="op">=</span> <span class="st">"#c17f24"</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">""</span>, y <span class="op">=</span> <span class="st">"Índice de Gini"</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">coord_cartesian</span><span class="op">(</span>ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.975</span>, <span class="fl">0.995</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Gini entre todos os municípios, com o zero que a ANP publica para quem não</span></span>
+<span><span class="co"># recebe (cálculo em R/figuras/17_fig_cap3.R)</span></span>
+<span><span class="fu">faz_fig_cap3_gini</span><span class="op">(</span><span class="va">anual_s3</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" loading="lazy" width="1050" alt="Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)"></a></p>
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)"></a></p>
 <figcaption>Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)</figcaption></figure>
 </div>
 </div>
@@ -764,17 +744,10 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 <p>Concentração absoluta não significa que <em>todos</em> os beneficiários sejam igualmente dependentes. Um município que recebe R$ 500 milhões em royalties mas tem orçamento de R$ 2 bilhões depende menos do petróleo do que um que recebe R$ 50 milhões com orçamento de R$ 60 milhões.</p>
 <p>Por isso, a medida de petrodependência correta é o <strong>percentual das receitas orçamentárias totais</strong> que vem do petróleo — não o valor absoluto recebido. Essa proporção captura a real vulnerabilidade do município: qual seria o rombo no orçamento se os royalties secassem amanhã?</p>
 <div class="cell">
-<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">anual_s3</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">perc_petro_anual</span> <span class="op">&gt;=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="fu">as_factor</span><span class="op">(</span><span class="va">ano</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">perc_petro_anual</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">geom_jitter</span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.25</span>, color <span class="op">=</span> <span class="st">"#1a6988"</span>, size <span class="op">=</span> <span class="fl">0.8</span>, position <span class="op">=</span> <span class="fu">position_jitter</span><span class="op">(</span>seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">geom_boxplot</span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.7</span>, fill <span class="op">=</span> <span class="st">"#eef1f4"</span>, color <span class="op">=</span> <span class="st">"#0c3547"</span>, outlier.shape <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">""</span>,</span>
-<span>       y <span class="op">=</span> <span class="st">"Percentual de royalties na receita (%)"</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_cap3_dist_anual</span><span class="op">(</span><span class="va">anual_s3</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" loading="lazy" width="1050" alt="Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)"></a></p>
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)"></a></p>
 <figcaption>Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)</figcaption></figure>
 </div>
 </div>
@@ -1143,18 +1116,10 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ciclo_petrodependencia</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">perc_dependencia</span> <span class="op">&gt;=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggbetweenstats</span><span class="op">(</span></span>
-<span>    x <span class="op">=</span> <span class="va">ciclo</span>, y <span class="op">=</span> <span class="va">perc_dependencia</span>,</span>
-<span>    xlab <span class="op">=</span> <span class="st">"Ciclo político"</span>, ylab <span class="op">=</span> <span class="st">"% de royalties na receita"</span>,</span>
-<span>    ggtheme <span class="op">=</span> <span class="fu">theme_petro</span><span class="op">(</span><span class="op">)</span>,</span>
-<span>    palette  <span class="op">=</span> <span class="st">"default_jama"</span>,</span>
-<span>    point.args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.3</span>, size <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_cap3_ciclos</span><span class="op">(</span><span class="va">ciclo_petrodependencia</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" loading="lazy" width="1050" alt="Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)"></a></p>
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)"></a></p>
 <figcaption>Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)</figcaption></figure>
 </div>
 </div>
@@ -1178,23 +1143,23 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 <span>   <span class="fu">select</span><span class="op">(</span><span class="va">grau_dependencia</span>, <span class="va">ciclo</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>   <span class="fu">tbl_summary</span><span class="op">(</span>by <span class="op">=</span> <span class="va">ciclo</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="ypfqlailuu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ypfqlailuu table {
+<div id="pycbvmjvno" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pycbvmjvno table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ypfqlailuu thead, #ypfqlailuu tbody, #ypfqlailuu tfoot, #ypfqlailuu tr, #ypfqlailuu td, #ypfqlailuu th {
+#pycbvmjvno thead, #pycbvmjvno tbody, #pycbvmjvno tfoot, #pycbvmjvno tr, #pycbvmjvno td, #pycbvmjvno th {
   border-style: none;
 }
 
-#ypfqlailuu p {
+#pycbvmjvno p {
   margin: 0;
   padding: 0;
 }
 
-#ypfqlailuu .gt_table {
+#pycbvmjvno .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1220,12 +1185,12 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-left-color: #D3D3D3;
 }
 
-#ypfqlailuu .gt_caption {
+#pycbvmjvno .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ypfqlailuu .gt_title {
+#pycbvmjvno .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1237,7 +1202,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-bottom-width: 0;
 }
 
-#ypfqlailuu .gt_subtitle {
+#pycbvmjvno .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1249,7 +1214,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-top-width: 0;
 }
 
-#ypfqlailuu .gt_heading {
+#pycbvmjvno .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1261,13 +1226,13 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-right-color: #D3D3D3;
 }
 
-#ypfqlailuu .gt_bottom_border {
+#pycbvmjvno .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ypfqlailuu .gt_col_headings {
+#pycbvmjvno .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1282,7 +1247,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-right-color: #D3D3D3;
 }
 
-#ypfqlailuu .gt_col_heading {
+#pycbvmjvno .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1302,7 +1267,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   overflow-x: hidden;
 }
 
-#ypfqlailuu .gt_column_spanner_outer {
+#pycbvmjvno .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1314,15 +1279,15 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 4px;
 }
 
-#ypfqlailuu .gt_column_spanner_outer:first-child {
+#pycbvmjvno .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ypfqlailuu .gt_column_spanner_outer:last-child {
+#pycbvmjvno .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ypfqlailuu .gt_column_spanner {
+#pycbvmjvno .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1334,11 +1299,11 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   width: 100%;
 }
 
-#ypfqlailuu .gt_spanner_row {
+#pycbvmjvno .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ypfqlailuu .gt_group_heading {
+#pycbvmjvno .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1364,7 +1329,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   text-align: left;
 }
 
-#ypfqlailuu .gt_empty_group_heading {
+#pycbvmjvno .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1379,15 +1344,15 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   vertical-align: middle;
 }
 
-#ypfqlailuu .gt_from_md > :first-child {
+#pycbvmjvno .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ypfqlailuu .gt_from_md > :last-child {
+#pycbvmjvno .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ypfqlailuu .gt_row {
+#pycbvmjvno .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1406,7 +1371,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   overflow-x: hidden;
 }
 
-#ypfqlailuu .gt_stub {
+#pycbvmjvno .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1419,7 +1384,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#ypfqlailuu .gt_stub_row_group {
+#pycbvmjvno .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1433,15 +1398,15 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   vertical-align: top;
 }
 
-#ypfqlailuu .gt_row_group_first td {
+#pycbvmjvno .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ypfqlailuu .gt_row_group_first th {
+#pycbvmjvno .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ypfqlailuu .gt_summary_row {
+#pycbvmjvno .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1451,16 +1416,16 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#ypfqlailuu .gt_first_summary_row {
+#pycbvmjvno .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ypfqlailuu .gt_first_summary_row.thick {
+#pycbvmjvno .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ypfqlailuu .gt_last_summary_row {
+#pycbvmjvno .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1470,7 +1435,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-bottom-color: #D3D3D3;
 }
 
-#ypfqlailuu .gt_grand_summary_row {
+#pycbvmjvno .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1480,7 +1445,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#ypfqlailuu .gt_first_grand_summary_row {
+#pycbvmjvno .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1490,7 +1455,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-top-color: #D3D3D3;
 }
 
-#ypfqlailuu .gt_last_grand_summary_row_top {
+#pycbvmjvno .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1500,11 +1465,11 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-bottom-color: #D3D3D3;
 }
 
-#ypfqlailuu .gt_striped {
+#pycbvmjvno .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ypfqlailuu .gt_table_body {
+#pycbvmjvno .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1513,7 +1478,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-bottom-color: #D3D3D3;
 }
 
-#ypfqlailuu .gt_footnotes {
+#pycbvmjvno .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1527,7 +1492,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-right-color: #D3D3D3;
 }
 
-#ypfqlailuu .gt_footnote {
+#pycbvmjvno .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1536,7 +1501,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#ypfqlailuu .gt_sourcenotes {
+#pycbvmjvno .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1550,7 +1515,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-right-color: #D3D3D3;
 }
 
-#ypfqlailuu .gt_sourcenote {
+#pycbvmjvno .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1558,72 +1523,72 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#ypfqlailuu .gt_left {
+#pycbvmjvno .gt_left {
   text-align: left;
 }
 
-#ypfqlailuu .gt_center {
+#pycbvmjvno .gt_center {
   text-align: center;
 }
 
-#ypfqlailuu .gt_right {
+#pycbvmjvno .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ypfqlailuu .gt_font_normal {
+#pycbvmjvno .gt_font_normal {
   font-weight: normal;
 }
 
-#ypfqlailuu .gt_font_bold {
+#pycbvmjvno .gt_font_bold {
   font-weight: bold;
 }
 
-#ypfqlailuu .gt_font_italic {
+#pycbvmjvno .gt_font_italic {
   font-style: italic;
 }
 
-#ypfqlailuu .gt_super {
+#pycbvmjvno .gt_super {
   font-size: 65%;
 }
 
-#ypfqlailuu .gt_footnote_marks {
+#pycbvmjvno .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ypfqlailuu .gt_asterisk {
+#pycbvmjvno .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ypfqlailuu .gt_indent_1 {
+#pycbvmjvno .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ypfqlailuu .gt_indent_2 {
+#pycbvmjvno .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ypfqlailuu .gt_indent_3 {
+#pycbvmjvno .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ypfqlailuu .gt_indent_4 {
+#pycbvmjvno .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ypfqlailuu .gt_indent_5 {
+#pycbvmjvno .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ypfqlailuu .katex-display {
+#pycbvmjvno .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ypfqlailuu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#pycbvmjvno div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1715,23 +1680,10 @@ N = 5,563<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ciclo_petrodependencia</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">perc_dependencia</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">aes</span><span class="op">(</span>fill <span class="op">=</span> <span class="va">ciclo</span>, y <span class="op">=</span> <span class="va">perc_dependencia</span>, x <span class="op">=</span> <span class="va">grau_dependencia</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_boxplot</span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#0c3547"</span>, alpha <span class="op">=</span> <span class="fl">0.85</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">scale_fill_manual</span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"2005-2008"</span> <span class="op">=</span> <span class="st">"#1a6988"</span>,</span>
-<span>    <span class="st">"2009-2012"</span> <span class="op">=</span> <span class="st">"#0c3547"</span>,</span>
-<span>    <span class="st">"2013-2016"</span> <span class="op">=</span> <span class="st">"#c17f24"</span>,</span>
-<span>    <span class="st">"2017-2020"</span> <span class="op">=</span> <span class="st">"#b54a2e"</span></span>
-<span>  <span class="op">)</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">theme</span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span>,</span>
-<span>        axis.text.x <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>angle <span class="op">=</span> <span class="fl">15</span>, hjust <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">""</span>, fill <span class="op">=</span> <span class="st">""</span>, y <span class="op">=</span> <span class="st">"% de royalties na receita"</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_cap3_graus_ciclo</span><span class="op">(</span><span class="va">ciclo_petrodependencia</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Distribuição dos graus de petrodependência por ciclo político"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" loading="lazy" width="1050" alt="Distribuição dos graus de petrodependência por ciclo político"></a></p>
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Distribuição dos graus de petrodependência por ciclo político"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Distribuição dos graus de petrodependência por ciclo político"></a></p>
 <figcaption>Distribuição dos graus de petrodependência por ciclo político</figcaption></figure>
 </div>
 </div>

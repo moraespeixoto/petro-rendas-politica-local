@@ -112,6 +112,7 @@ suppressPackageStartupMessages({
 sys.source(file.path(raiz, "R", "viz_tema.R"), envir = .env_livro)
 tema_livro_mapa <- .env_livro$tema_livro_mapa
 pal_sequencial  <- .env_livro$pal_sequencial
+pal_dose        <- .env_livro$pal_dose
 cor_destaque    <- .env_livro$cor_destaque
 source(file.path(raiz, "R", "00_tratamento.R"))
 # população dos Censos (carregar_populacao_censos) vive em 00_util.R
@@ -163,9 +164,9 @@ rotulos_br <- c("até 5", "5 a 25", "25 a 100", "100 a 500",
 
 # Graus do livro, de R/00_tratamento.R; rótulos com os limites explícitos.
 graus <- levels(categorizar_dependencia(0))
-rotulos_graus <- c("Insignificante (até 1%)", "Independente (1-5%)",
-                   "Baixa (5-10%)", "Moderada (10-15%)", "Alta (15-25%)",
-                   "Ext. alta (mais de 25%)")
+rotulos_graus <- c("Insignificante (até 1%)", "Independente (1–5%)",
+                   "Baixa (5–10%)", "Moderada (10–15%)", "Alta (15–25%)",
+                   "Ext. Alta (mais de 25%)")
 names(rotulos_graus) <- graus
 
 cor_sem_repasse <- "#E6E6E6"   # cinza da casa para ausência (nunca branco)
@@ -375,55 +376,83 @@ mapa_rj <- function(rj_a) {
   # rótulo próprio na legenda (nunca "NA").
   sem_dose <- "Sem receita declarada"
   rj_a <- mutate(rj_a, classe = forcats::fct_na_value_to_level(classe, sem_dose))
-  cores <- c(setNames(colorRampPalette(pal_sequencial)(length(graus)), graus),
-             setNames(cor_sem_repasse, sem_dose))
+  # Cor de área: as matizes de pal_dose. Alta e Ext. Alta (os petrodependentes)
+  # levam a cor exata do livro; os quatro graus baixos são tintas da própria cor
+  # (mistura com branco), porque em área a rampa precisa ir do claro ao escuro
+  # com passos largos, e os seis tons de linha ficam indistinguíveis como fundo.
+  stopifnot(all(graus %in% names(pal_dose)))
+  tinta <- function(cor, a) {
+    m <- grDevices::col2rgb(cor) / 255
+    grDevices::rgb(t(1 - a * (1 - m)))
+  }
+  cores <- c(mapply(tinta, pal_dose[graus[1:4]], c(0.18, 0.38, 0.62, 0.86)),
+             pal_dose[graus[5:6]], cor_sem_repasse)
+  names(cores) <- c(graus, sem_dose)
   rotulos <- c(rotulos_graus, setNames(sem_dose, sem_dose))
   sel <- filter(rj_a, dependente)
   bb  <- st_bbox(rj_a)
 
-  rot_sf <- sel |>
-    st_point_on_surface() |>
-    suppressWarnings()
+  # Rótulos dos petrodependentes. Os costeiros vão para o mar (deslocamento em
+  # km, com linha de chamada); os do interior ficam sobre o município.
+  rot_sf <- suppressWarnings(st_point_on_surface(sel))
+  desl <- tibble::tribble(~rotulo, ~dx, ~dy,
+    "Paraty", 12, -30,                "Maricá", 5, -24,
+    "Armação dos Búzios", 42, -14,    "Cabo Frio", 30, -34,
+    "Rio das Ostras", 48, -14,        "Macaé", 58, -12,
+    "Carapebus", 55, -8,              "Quissamã", 52, -6,
+    "São João da Barra", 40, 2,       "Campos dos Goytacazes", 48, 22)
   rot <- data.frame(X = st_coordinates(rot_sf)[, 1],
                     Y = st_coordinates(rot_sf)[, 2],
-                    rotulo = rot_sf$municipio)
+                    rotulo = rot_sf$municipio) |>
+    left_join(desl, by = "rotulo") |>
+    mutate(dx = coalesce(dx, 0) * 1000, dy = coalesce(dy, 0) * 1000)
+  stopifnot(nrow(rot) == nrow(sel))
+
+  capital <- suppressWarnings(st_point_on_surface(filter(rj_a, municipio == "Rio de Janeiro")))
+  stopifnot(nrow(capital) == 1)
+  cx <- st_coordinates(capital)
 
   ggplot() +
-    geom_sf(data = rj_a, aes(fill = classe), colour = "white",
-            linewidth = 0.18) +
-    # Contorno duplo: halo branco (visível sobre o preenchimento escuro) e
-    # linha navy (visível sobre o fundo branco do papel). Sobrevive a P&B.
-    geom_sf(data = sel, fill = NA, colour = "white", linewidth = 1.8) +
-    geom_sf(data = sel, fill = NA, colour = cor_destaque, linewidth = 0.62) +
-    scale_fill_manual(values = cores,
-                      name = "Royalties e PE na receita, 2009-2013",
-                      drop = TRUE, labels = rotulos[names(cores)]) +
-    geom_label_repel(data = rot, aes(X, Y, label = rotulo),
-                     size = 2.25, label.size = 0, fill = "white",
-                     family = fonte_mapa,
-                     colour = "grey10", label.padding = unit(0.09, "lines"),
-                     box.padding = 0.30, min.segment.length = 0,
-                     segment.colour = "grey35", segment.size = 0.22,
-                     max.overlaps = Inf, seed = 11, force = 2,
-                     max.iter = 10000) +
-    annotation_scale(location = "br", width_hint = 0.16, text_cex = 0.66,
-                     text_family = fonte_mapa,
-                     bar_cols = c("grey25", "white"), line_width = 0.35,
-                     height = unit(0.18, "cm"),
-                     pad_x = unit(0.12, "cm"), pad_y = unit(0.12, "cm")) +
-    annotation_north_arrow(location = "tr", which_north = "true",
-                           pad_x = unit(0.12, "cm"), pad_y = unit(0.12, "cm"),
-                           height = unit(0.9, "cm"), width = unit(0.72, "cm"),
-                           style = north_arrow_minimal(
-                             line_col = "#0B3D6B", fill = "#0B3D6B",
-                             text_col = "grey15", text_size = 6.2,
-                             text_family = fonte_mapa)) +
+    geom_sf(data = rj_a, aes(fill = classe), colour = "white", linewidth = 0.15) +
+    # Contorno escuro fino nos petrodependentes: separa Alta de Ext. Alta dos
+    # vizinhos também em P&B.
+    geom_sf(data = sel, fill = NA, colour = "grey10", linewidth = 0.35) +
+    scale_fill_manual(values = cores, breaks = names(cores),
+                      labels = rotulos[names(cores)],
+                      name = "Royalties e PE na receita,\n2009–2013", drop = TRUE) +
+    annotate("text", x = cx[1], y = cx[2] - 2500, label = "Rio de Janeiro\n(capital)",
+             size = 2.1, colour = "grey30", fontface = "italic", lineheight = 0.9,
+             family = fonte_mapa) +
+    annotate("text", x = bb[["xmin"]] + 0.55 * (bb[["xmax"]] - bb[["xmin"]]),
+             y = bb[["ymin"]] + 6000, label = "Oceano Atlântico",
+             size = 2.4, colour = "grey55", fontface = "italic", family = fonte_mapa) +
+    geom_text_repel(data = rot, aes(X, Y, label = rotulo),
+                    nudge_x = rot$dx, nudge_y = rot$dy,
+                    size = 2.15, colour = "grey5", fontface = "bold",
+                    family = fonte_mapa, bg.colour = "white", bg.r = 0.15,
+                    box.padding = 0.25, point.padding = 0,
+                    min.segment.length = 0.3, segment.colour = "grey25",
+                    segment.size = 0.25, max.overlaps = Inf, seed = 3,
+                    force = 1.5, max.iter = 20000) +
+    annotation_scale(location = "br", width_hint = 0.15, text_cex = 0.6,
+                     text_family = fonte_mapa, style = "ticks",
+                     line_col = "grey30", text_col = "grey30", line_width = 0.3,
+                     height = unit(0.14, "cm")) +
     coord_sf(crs = crs_rio, expand = FALSE,
-             xlim = c(bb[["xmin"]] - 7000,  bb[["xmax"]] + 26000),
-             ylim = c(bb[["ymin"]] - 14000, bb[["ymax"]] + 7000)) +
-    tema_livro_mapa(base_family = fonte_mapa, legenda = "bottom") +
-    ajusta_mapa() +
-    labs(x = NULL, y = NULL)
+             xlim = c(bb[["xmin"]] - 5000,  bb[["xmax"]] + 70000),
+             ylim = c(bb[["ymin"]] - 12000, bb[["ymax"]] + 5000)) +
+    tema_livro_mapa(base_family = fonte_mapa, legenda = "right") +
+    theme(legend.position = "inside", legend.position.inside = c(0.01, 0.99),
+          legend.justification = c(0, 1), legend.key.size = unit(0.36, "cm"),
+          legend.text = element_text(size = rel(0.78)),
+          legend.title = element_text(size = rel(0.82)),
+          plot.margin = margin(2, 2, 2, 2)) +
+    guides(fill = guide_legend(override.aes = list(colour = "grey60", linewidth = 0.15))) +
+    labs(x = NULL, y = NULL,
+         caption = paste0("Fonte: ANP (royalties e participações especiais) e Tesouro Nacional/SICONFI ",
+                          "(receita orçamentária líquida),\nsérie do livro.\n",
+                          "Nota: contorno escuro = municípios petrodependentes (graus Alta e Ext. Alta, ",
+                          "acima de 15%). Projeção de Albers."))
 }
 
 # ---------------------------------------------------------------------------

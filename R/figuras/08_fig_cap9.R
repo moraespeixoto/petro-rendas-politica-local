@@ -148,7 +148,10 @@ faz_fig_comparecimento <- function(dados, salvar = TRUE) {
   }
   a <- dados$abs_rj |>
     dplyr::filter(!is.na(p_comp), !is.na(petro_dependente))
-  n_mun <- a |> dplyr::distinct(id_municipio, petro_dependente) |>
+  # ungroup(): o abs_rj chega agrupado, e o count() por grupo devolvia uma
+  # linha "1 municípios" para cada município no subtítulo
+  n_mun <- a |> dplyr::ungroup() |>
+    dplyr::distinct(id_municipio, petro_dependente) |>
     dplyr::count(petro_dependente)
   sub_n <- paste0(n_mun$petro_dependente, ": ", n_mun$n, " municípios", collapse = " · ")
 
@@ -161,16 +164,16 @@ faz_fig_comparecimento <- function(dados, salvar = TRUE) {
       "Local"    = .cor_nomeada(pal_categorica, c("Vermelho", "vermelho"), 3)), name = NULL) +
     ggplot2::scale_y_continuous(labels = function(x) paste0(fmt_num(x, 0), "%")) +
     labs_fig(
-      title = "Comparecimento eleitoral por ciclo, nível da eleição e petrodependência",
-      subtitle = paste0("Municípios do Rio de Janeiro, 1998–2024. Cada caixa é a distribuição ",
-                        "municipal; x = ciclo eleitoral rotulado pelos anos de eleição contidos.\n",
-                        sub_n, "."),
       x = NULL, y = "Comparecimento (%)",
-      caption = paste0("Caixa: quartis e mediana; traço: mediana; pontos: valores extremos. ",
-                       "Petrodependente = graus Alta e Ext. Alta da regra do livro (acima de ",
-                       .limites_petro[4], "% da receita em royalties, 2009–2013).\nA eleição municipal e a nacional alternam-se no ",
-                       "tempo; comparar nível entre anos exige olhar a cor da caixa.")) +
+      caption = paste0("Nota: municípios do RJ, 1998–2024; caixa = distribuição municipal (quartis e ",
+                       "mediana; pontos: extremos); ciclo rotulado pelos anos de eleição.\n",
+                       sub_n, ". Petrodependente = graus Alta e Ext. Alta (acima de ",
+                       .limites_petro[4], "% da receita em royalties, 2009–2013).\n",
+                       "A eleição municipal e a nacional alternam-se no tempo; comparar nível entre anos ",
+                       "exige olhar a cor da caixa.")) +
     tema_fig(base_size = 9) +
+    # labs_fig() descarta argumentos NULL: sem isto o eixo x mostrava "ciclo_rot"
+    ggplot2::xlab(NULL) +
     ggplot2::theme(legend.position = "top",
                    axis.text.x = ggplot2::element_text(angle = 30, hjust = 1))
   if (salvar) salva_fig(p, "cap9-comparecimento", width = 7.0, height = 4.4)
@@ -212,24 +215,25 @@ faz_fig_brancos_nulos <- function(dados, salvar = TRUE) {
                        ggplot2::aes(x = x, y = y, label = rot),
                        hjust = 1, vjust = 1, size = 2.6, colour = "grey35",
                        inherit.aes = FALSE) +
-    ggplot2::facet_wrap(~DS_CARGO) +
+    ggplot2::facet_wrap(~DS_CARGO,
+                        labeller = ggplot2::as_labeller(c(PREFEITO = "Prefeito",
+                                                          VEREADOR = "Vereador"))) +
+    # destaque x referência (pal_destaque): o grupo do argumento em cor, o resto em cinza
     ggplot2::scale_colour_manual(values = c(
       "Outros" = cor_contexto,
-      "Petro-dependente" = .cor_nomeada(pal_categorica, c("Vermelho", "vermelho"), 3)),
+      "Petro-dependente" = cor_destaque),
       name = NULL) +
     ggplot2::scale_shape_manual(values = c("Outros" = 16, "Petro-dependente" = 17),
                                 name = NULL) +
     ggplot2::scale_x_continuous(labels = function(x) paste0(fmt_num(x, 0), "%")) +
     ggplot2::scale_y_continuous(labels = function(x) paste0(fmt_num(x, 1), "%")) +
     labs_fig(
-      title = "Votos brancos e nulos nos municípios fluminenses (2024)",
-      subtitle = paste0("Cada ponto é um município. Linhas tracejadas: média do estado no cargo. ",
-                        "Círculo = não petrodependente; triângulo = petrodependente."),
       x = "Votos nulos (%)", y = "Votos brancos (%)",
-      caption = paste0("r = correlação de Pearson entre brancos e nulos dentro do cargo, ",
-                       "declarada no painel. Petrodependente = acima de ", .limites_petro[4],
-                       "% da receita em royalties (2009–2013).\nMunicípios petrodependentes rotulados; os demais ficam ",
-                       "sem rótulo para não poluir.")) +
+      caption = paste0("Nota: cada ponto é um município; círculo = não petrodependente, triângulo = ",
+                       "petrodependente (acima de ", .limites_petro[4], "% da receita em royalties, 2009–2013).\n",
+                       "Linhas tracejadas: média do estado no cargo; r = correlação de Pearson entre ",
+                       "brancos e nulos dentro do cargo.\n",
+                       "Municípios petrodependentes rotulados; os demais ficam sem rótulo para não poluir.")) +
     tema_fig(base_size = 9) +
     ggplot2::theme(legend.position = "top")
   if (tem_nome && nrow(rot_petro)) {
@@ -311,15 +315,12 @@ faz_fig_ols <- function(dados, salvar = TRUE) {
     ggplot2::scale_x_continuous(labels = fmt_num) +
     ggplot2::coord_cartesian(xlim = c(min(xr[1] - off, -0.5), xmax)) +
     labs_fig(
-      title = "Efeito da petrodependência sobre indicadores políticos (2024)",
-      subtitle = paste0("Modelos OLS com controle de log(aptos); efeito da dummy padronizado pelo ",
-                        "desvio-padrão do desfecho. IC 95%.\n",
-                        "Desfechos têm unidades diferentes (NEP, %, p.p.); por isso a escala é ",
-                        "comum em desvios-padrão, não em unidades brutas."),
       x = "Efeito padronizado (desvios-padrão do desfecho)",
       y = NULL,
-      caption = paste0("Abaixo de zero: petrodependência reduz o indicador; acima: amplia. ",
-                       "O intervalo cruzando o zero = efeito não distinguível de zero a 5%.\n",
+      caption = paste0("Nota: OLS com controle de log(aptos); efeito da dummy padronizado pelo desvio-padrão ",
+                       "do desfecho (NEP, % e p.p. não dividem escala); IC 95%.\n",
+                       "Abaixo de zero: a petrodependência reduz o indicador; acima: amplia; intervalo ",
+                       "cruzando o zero = não distinguível de zero a 5%.\n",
                        "N e coeficiente bruto de cada modelo na tabela do FIGURAS.md. ",
                        "Linhas horizontais separam blocos temáticos.")) +
     tema_fig(base_size = 9.5) +

@@ -225,16 +225,14 @@ faz_fig_cap5 <- function(dados = NULL, salvar = TRUE) {
                                  guide = "none") +
     ggplot2::scale_shape_manual(values = c(`TRUE` = 18, `FALSE` = 16), guide = "none") +
     ggplot2::scale_x_log10(labels = function(x) fmt_num(x, 2)) +
-    ggplot2::coord_cartesian(xlim = c(xr[1] * 0.9, xr[2] * 1.9)) +
+    # folga à direita para o rótulo do maior IC (IDHM-Renda) não sair cortado
+    ggplot2::coord_cartesian(xlim = c(xr[1] * 0.9, xr[2] * 2.6)) +
     labs_fig(
-      title = "Royalties e reeleição: razões de chance das duas margens",
-      subtitle = paste0("OR (escala log) com IC 95% Wald; efeitos aleatórios por ciclo e UF. ",
-                        "Tentar: N = ", fmt_num(dados$n, 0), " prefeitos que podiam concorrer; ",
-                        "vencer: N = ", fmt_num(dados$n_concorreu, 0), " que concorreram.\n",
-                        "Linha em 1 = ausência de efeito. Controles do modelo de vencer pela regra do livro."),
       x = "Razão de chance (OR, escala logarítmica)", y = NULL,
-      caption = paste0("Dose medida nos anos do mandato antes do ano da eleição. ", txt_roy,
-                       "\nLinha horizontal separa os coeficientes de interesse (acima) dos controles.")) +
+      caption = paste0("Nota: OR (escala log) com IC 95% Wald; efeitos aleatórios por ciclo e UF; linha em 1 = ",
+                       "sem efeito; controles abaixo da linha horizontal.\nTentar: N = ", fmt_num(dados$n, 0),
+                       " prefeitos aptos; vencer: N = ", fmt_num(dados$n_concorreu, 0),
+                       " que concorreram; dose medida nos anos do mandato antes da eleição.\n", txt_roy)) +
     tema_fig(base_size = 10) +
     ggplot2::ylab(NULL) +
     ggplot2::theme(panel.grid.major.y = ggplot2::element_blank())

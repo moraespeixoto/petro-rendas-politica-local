@@ -126,12 +126,11 @@ faz_fig_porte <- function(dados, salvar = TRUE) {
     ggplot2::geom_point(shape = 21, size = 2.8, fill = cor_destaque,
                         colour = "grey20", stroke = 0.4) +
     labs_fig(
-      title = "Efeito do choque sobre o gasto em saúde por habitante, por porte municipal",
-      subtitle = paste0("Quartis de população (PNUD 2010); efeito por unidade de dose, ",
-                        "em % do gasto pré-choque. IC 95%."),
       x = "Quartil de população (mediana do quartil)",
       y = "Efeito estimado (%)",
-      caption = "Q1 = municípios menores; Q4 = maiores. Cada quartil é estimado separadamente.") +
+      caption = paste0("Nota: quartis de população (PNUD 2010); efeito por unidade de dose, em % do gasto ",
+                       "pré-choque; IC 95%.\nQ1 = municípios menores; Q4 = maiores. ",
+                       "Cada quartil é estimado separadamente.")) +
     tema_fig(base_size = 10)
   if (salvar) salva_fig(p, "apx-heterogeneidade-porte", width = 6.1, height = 4.2)
   p

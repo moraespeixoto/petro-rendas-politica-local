@@ -27,7 +27,11 @@ library(stringr)
 library(lubridate)
 
 source("_setup.R")
-theme_set(theme_petro())
+source("R/viz_tema.R")
+theme_set(tema_livro())
+# Figura do capítulo: função no molde das dos caps. 4, 5 e 9
+source("R/figuras/00_util.R")
+source("R/figuras/18_fig_cap7.R")
 
 tempo_tv <- read_excel("dados/osf/Relatorio Faperj/HGPE/tempo_tv.xlsx")
 banco_hgpe <- read_csv("dados/osf/Relatorio Faperj/HGPE/banco-HGPE.csv",
@@ -60,31 +64,10 @@ Para entender 2020, é preciso entender a estrutura da política campista. A dis
 #| code-fold: true
 #| code-summary: "Ver código"
 #| fig-cap: "Percentual de votos dos grupos políticos em Campos dos Goytacazes nas eleições municipais (1988–2020)"
-#| fig-height: 8
-#| fig-width: 18
+#| fig-width: 6.1
+#| fig-height: 4.6
 
-banco_familia %>%
-  filter(ano_eleitoral >= 1988) %>%
-ggplot(aes(x=as.numeric(ano_eleitoral)))+
-  geom_rect(aes(xmin = 1988, xmax = 2002, ymin = -Inf, ymax = Inf),
-            col = "#fef3c7", fill = "#fef3c7", alpha = 0.04)+
-  geom_rect(aes(xmin = 2008, xmax = 2016, ymin = -Inf, ymax = Inf),
-            col = "#fef3c7", fill = "#fef3c7", alpha = 0.04)+
-  geom_rect(aes(xmin = 2020, xmax = Inf, ymin = -Inf, ymax = Inf),
-            col = "#fef3c7", fill = "#fef3c7", alpha = 0.04)+
-  geom_line(aes(y=percent_votos, group = apoiador, col = apoiador),
-            stat = "identity", linewidth = 2, alpha = 0.8)+
-  geom_point(aes(y=percent_votos, group = apoiador, col = apoiador),
-             stat = "identity", size = 3, alpha = 0.8)+
-  geom_label_repel(aes(y=percent_votos, label = candidato, col= apoiador), seed = 42,
-                   size = 4.5, box.padding = 0.35, point.padding = 0.5,
-                   fill = "#f8f6f1", label.size = 0.3)+
-  scale_x_continuous(breaks = c(1982, 1988, 1992, 1996, 2000, 2004, 2006, 2008, 2012, 2016, 2020))+
-  scale_y_continuous(labels=function(x) paste0(x,"%"), limits = c(0, 100))+
-  scale_color_manual(values = c("#c17f24", "#1a6988"))+
-  ylab("Percentual de votos")+ xlab("")+
-  labs(title = NULL, color = NULL, fill = "")+
-  theme(legend.position = "none")
+faz_fig_cap7_familias(banco_familia)
 ```
 
 O gráfico mostra a trajetória dos grupos políticos nas disputas municipais. As faixas em rosa destacam os períodos em que o grupo Garotinho esteve no poder. A linha azul representa o grupo rival — Vianna e, mais recentemente, Barbosa/Diniz. A preponderância do grupo Garotinho é visível: desde 1988, todo candidato apoiado pela família chegou pelo menos ao segundo lugar. Mesmo nas eleições em que não vencem, nunca saem do páreo cedo.

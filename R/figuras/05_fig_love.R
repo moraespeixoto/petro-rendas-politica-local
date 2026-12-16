@@ -75,12 +75,12 @@ plot_love <- function(m, titulo = NULL, subtitulo = NULL, compacto = FALSE) {
     ggplot2::scale_x_continuous(labels = fmt_num) +
     ggplot2::coord_cartesian(xlim = c(0, max_x)) +
     labs_fig(
-      title = titulo,
-      subtitle = subtitulo,
+      title = titulo,   # só rótulo curto de painel (figura composta); nunca subtítulo
       x = "Diferença padronizada de médias (SMD, valor absoluto)",
       y = NULL,
-      caption = if (compacto) NULL else
-        "Linha tracejada: limiar convencional de 0,10. SMD = diferença de médias ÷ desvio-padrão agrupado:\n0,10 é o limite usual de desequilíbrio aceitável; abaixo dele o par tratado-controle é comparável.") +
+      caption = if (compacto) NULL else paste0(
+        if (!is.null(subtitulo)) paste0("Nota: ", subtitulo, "\n") else "",
+        "Linha tracejada: limiar convencional de 0,10. SMD = diferença de médias ÷ desvio-padrão agrupado:\n0,10 é o limite usual de desequilíbrio aceitável; abaixo dele o par tratado-controle é comparável.")) +
     tema_fig(base_size = if (compacto) 8.5 else 10) +
     ggplot2::ylab(NULL) +
     ggplot2::theme(legend.position = "top",
@@ -97,15 +97,18 @@ faz_fig_love_ratio <- function(dados, salvar = TRUE) {
     m <- dados$match_lista[[nm]]
     s <- summary(m)
     smd_med <- mean(abs(s$sum.matched[vars_cov, "Std. Mean Diff."]), na.rm = TRUE)
-    plot_love(m, titulo = paste0("k = ", sub("k", "", nm), " par(es) por tratado"),
-              subtitulo = paste0("SMD médio pós-matching: ", fmt_num(smd_med, 3)),
+    # rótulo curto de painel; o SMD médio entra nele (antes era subtítulo)
+    plot_love(m, titulo = paste0("k = ", sub("k", "", nm), " por tratado · SMD médio ",
+                                 fmt_num(smd_med, 3)),
               compacto = TRUE)
   })
   p <- patchwork::wrap_plots(paineis, ncol = 2) +
     patchwork::plot_annotation(
-      title = "Balanço das covariáveis por número de pares de controle",
-      subtitle = paste0("Cada ponto é a SMD de uma covariável antes (círculo, azul claro) ",
-                        "e depois (triângulo, azul escuro) do matching. Escalas idênticas nos quatro painéis."))
+      caption = paste0("Nota: cada ponto é a SMD de uma covariável antes (círculo, azul claro) e depois ",
+                       "(triângulo, azul escuro) do matching;\nk = pares de controle por tratado; ",
+                       "SMD médio pós-matching no rótulo do painel. Escalas idênticas nos quatro painéis.\n",
+                       "Linha tracejada: limiar convencional de 0,10."),
+      theme = tema_fig())
   if (salvar) salva_fig(p, "fig-love-ratio", width = 7.4, height = 8.6)
   p
 }
@@ -126,14 +129,13 @@ faz_fig_smd_ratio <- function(dados, salvar = TRUE) {
     ggplot2::geom_point(ggplot2::aes(y = smd_max, shape = "Máximo"), size = 2.8,
                         colour = palette_pre_post[[1]]) +
     ggplot2::scale_shape_manual(values = c("Média" = 16, "Máximo" = 17), name = NULL) +
-    ggplot2::scale_y_continuous(labels = fmt_num, limits = c(0, NA)) +
+    ggplot2::scale_y_continuous(labels = function(x) fmt_num(x, 3), limits = c(0, NA)) +
     ggplot2::scale_x_discrete(labels = function(x) paste0("k = ", x)) +
     labs_fig(
-      title = "Balanço pós-matching por número de pares de controle",
-      subtitle = paste0("Cada traço liga a SMD média à SMD máxima entre as sete covariáveis; ",
-                        "não é intervalo de confiança."),
       x = "Número de pares de controle por tratado", y = "SMD absoluto (pós-matching)",
-      caption = "Linha tracejada: limiar de 0,10. Quanto menor, melhor o balanço.") +
+      caption = paste0("Nota: cada traço liga a SMD média à SMD máxima entre as sete covariáveis; ",
+                       "não é intervalo de confiança.\nLinha tracejada: limiar de 0,10. ",
+                       "Quanto menor, melhor o balanço.")) +
     tema_fig(base_size = 10)
   if (salvar) salva_fig(p, "fig-smd-ratio", width = 6.1, height = 4.0)
   p
@@ -148,7 +150,7 @@ faz_fig_love_plot <- function(dados, salvar = TRUE) {
   smd_med <- mean(abs(s$sum.matched[vars_cov, "Std. Mean Diff."]), na.rm = TRUE)
   smd_max <- max(abs(s$sum.matched[vars_cov, "Std. Mean Diff."]), na.rm = TRUE)
   p <- plot_love(
-    m, titulo = "Balanço antes e depois do matching (modelo final)",
+    m, titulo = NULL,
     subtitulo = paste0("k = 3 pares por tratado, pool completo. SMD médio pós-matching ",
                        fmt_num(smd_med, 3), "; máximo ", fmt_num(smd_max, 3), "."))
   if (salvar) salva_fig(p, "fig-love-plot", width = 6.1, height = 4.4)

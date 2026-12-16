@@ -96,8 +96,16 @@ meta_desfechos <- tibble::tribble(
          fmt_num(pre$p, 2))
 }
 
-# Painel único de event study (reutilizado no painel 6x e na versão isolada)
-.painel_es <- function(d, mostrar_titulo = TRUE, texto_choque = TRUE) {
+# Rótulo curto de PAINEL (figura composta): desfecho + p da pré-tendência.
+# Não é título de figura: o título é o fig-cap do capítulo.
+.rotulo_painel_es <- function(meta, pre) {
+  if (is.na(pre$p)) return(paste0(meta$rotulo, " · pré-tendência: n/c"))
+  paste0(meta$rotulo, " · pré-tendência p = ", fmt_num(pre$p, 2), " (", pre$df, " gl)")
+}
+
+# Painel único de event study (reutilizado no painel 6x e na versão isolada).
+# mostrar_titulo = TRUE só põe o rótulo curto do painel; nenhum subtítulo.
+.painel_es <- function(d, mostrar_titulo = TRUE, texto_choque = TRUE, base_size = NULL) {
   meta  <- attr(d, "meta")
   pre   <- attr(d, "pre")
   ylim  <- range(c(d$lo, d$hi, 0), na.rm = TRUE)
@@ -119,11 +127,10 @@ meta_desfechos <- tibble::tribble(
     scale_x_ano(quebras = scales::breaks_pretty(5)) +
     ggplot2::coord_cartesian(ylim = c(ylim[1] - pad, ylim[2] + pad)) +
     labs_fig(
-      title = if (mostrar_titulo) meta$rotulo else NULL,
-      subtitle = .p_texto_pre(pre),
+      title = if (mostrar_titulo) .rotulo_painel_es(meta, pre) else NULL,
       x = "Ano",
       y = paste0("Efeito por dose\n(", meta$unidade, ")")) +
-    tema_fig(base_size = if (mostrar_titulo) 9.5 else 8.6) +
+    tema_fig(base_size = if (!is.null(base_size)) base_size else if (mostrar_titulo) 9.5 else 8.6) +
     ggplot2::theme(legend.position = "top",
                    legend.margin = ggplot2::margin(0, 0, -4, 0))
   p
@@ -147,17 +154,16 @@ faz_fig_es_saude <- function(dados, salvar = TRUE) {
            ": ", fmt_num(ultimo$est, 1), "% (", fmt_num(ultimo$lo, 1), " a ",
            fmt_num(ultimo$hi, 1), ").")
   }
-  p <- .painel_es(d, mostrar_titulo = TRUE, texto_choque = TRUE) +
+  # Figura isolada: sem título nem subtítulo na imagem (o título é o fig-cap);
+  # o que ensina a ler vai para a nota. O achado (txt_achado) não vai para a figura.
+  p <- .painel_es(d, mostrar_titulo = FALSE, texto_choque = TRUE, base_size = 9.5) +
     labs_fig(
-      title = "Efeito do choque de 2014 sobre o gasto em saúde, por ano",
-      subtitle = paste0("Modelo dose × ano, efeitos fixos de município e de ano; IC 95%,\n",
-                        "erro-padrão clusterizado por município. ", txt_achado, "\n",
-                        .p_texto_pre(pre), "."),
-      caption = paste0("Amostra: ", jan$n_municipios, " municípios, ", jan$ano_min, "–",
+      caption = paste0("Nota: modelo dose × ano, efeitos fixos de município e de ano; IC 95%, erro-padrão ",
+                       "clusterizado por município; referência 2012; ", .p_texto_pre(pre), ".\n",
+                       "Amostra: ", jan$n_municipios, " municípios, ", jan$ano_min, "–",
                        jan$ano_max, " (", fmt_num(jan$n, 0), " obs. município-ano). ",
-                       "Referência: 2012.\n",
-                       "Efeito em % do gasto por unidade de dose; ×5 para o contraste ",
-                       "Insignificante → Ext. Alta. Gasto deflacionado a jan/2023 (IPCA)."))
+                       "Efeito em % do gasto por unidade de dose; ×5 para Insignificante → Ext. Alta.\n",
+                       "Gasto deflacionado a jan/2023 (IPCA). Traço tracejado: choque de 2014."))
   if (salvar) salva_fig(p, "fig-es-saude", width = 6.1, height = 4.6)
   p
 }
@@ -172,12 +178,11 @@ faz_fig_es_painel <- function(dados, salvar = TRUE) {
   })
   p <- patchwork::wrap_plots(paineis, ncol = 2) +
     patchwork::plot_annotation(
-      title = "Event studies: seis desfechos de saúde",
-      subtitle = paste0("Efeito por unidade da escala de dose. Cada painel tem sua própria\n",
-                        "unidade no eixo y: escalas NÃO comparáveis entre painéis."),
-      caption = paste0("IC 95%, erro-padrão clusterizado por município. Referência: 2012.\n",
-                       "Traço tracejado: choque de 2014. Para o contraste Insignificante → ",
-                       "Ext. Alta, multiplicar por 5."),
+      caption = paste0("Nota: efeito por unidade da escala de dose (×5 para Insignificante → Ext. Alta); cada painel ",
+                       "tem sua unidade no eixo y,\nsem comparação entre painéis. IC 95%, erro-padrão clusterizado ",
+                       "por município; referência 2012; traço tracejado: choque de 2014.\n",
+                       "p = teste de Wald conjunto da pré-tendência (gl = coeficientes pré-choque); ",
+                       "n/c = não calculável."),
       theme = tema_fig())
   if (salvar) salva_fig(p, "fig-es-painel", width = 7.4, height = 9.0)
   p
