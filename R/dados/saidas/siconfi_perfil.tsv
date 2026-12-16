@@ -1,0 +1,123 @@
+ano	estagio	conta_bd	municipios	linhas_max_por_municipio	negativos	soma_bi
+2005	(FINBRA)	Deduções da Receita Corrente	5245	1	58	9.624
+2005	(FINBRA)	Receitas Correntes	5245	1	0	166.079
+2005	(FINBRA)	Receitas Orçamentárias	5245	1	0	160.323
+2005	(FINBRA)	Receitas de Capital	5245	1	2	3.868
+2006	(FINBRA)	Deduções da Receita Corrente	5424	1	87	10.979
+2006	(FINBRA)	Receitas Correntes	5424	1	0	190.618
+2006	(FINBRA)	Receitas Orçamentárias	5424	1	0	186.295
+2006	(FINBRA)	Receitas de Capital	5424	1	2	6.656
+2007	(FINBRA)	Deduções da Receita Corrente	5295	1	102	14.157
+2007	(FINBRA)	Receitas Correntes	5295	1	0	215.584
+2007	(FINBRA)	Receitas Orçamentárias	5295	1	0	212.058
+2007	(FINBRA)	Receitas de Capital	5295	1	2	6.788
+2008	(FINBRA)	Deduções da Receita Corrente	5050	1	98	17.896
+2008	(FINBRA)	Receitas Correntes	5050	1	0	252.781
+2008	(FINBRA)	Receitas Orçamentárias	5050	1	0	252.363
+2008	(FINBRA)	Receitas de Capital	5050	1	1	11.553
+2009	(FINBRA)	Deduções da Receita Corrente	5493	1	107	21.432
+2009	(FINBRA)	Receitas Correntes	5493	1	0	277.653
+2009	(FINBRA)	Receitas Orçamentárias	5493	1	0	273.174
+2009	(FINBRA)	Receitas de Capital	5493	1	4	9.934
+2010	(FINBRA)	Deduções da Receita Corrente	5495	1	25	25.608
+2010	(FINBRA)	Receitas Correntes	5495	1	0	320.342
+2010	(FINBRA)	Receitas Orçamentárias	5495	1	0	319.457
+2010	(FINBRA)	Receitas de Capital	5495	1	0	16.331
+2011	(FINBRA)	Deduções da Receita Corrente	5384	1	28	29.817
+2011	(FINBRA)	Receitas Correntes	5384	1	0	370.422
+2011	(FINBRA)	Receitas Orçamentárias	5384	1	0	365.591
+2011	(FINBRA)	Receitas de Capital	5384	1	1	13.854
+2012	(FINBRA)	Deduções da Receita Corrente	5175	1	21	31.507
+2012	(FINBRA)	Receitas Correntes	5175	1	0	403.748
+2012	(FINBRA)	Receitas Orçamentárias	5175	1	0	406.215
+2012	(FINBRA)	Receitas de Capital	5175	1	0	21.101
+2013	Deduções da Receita	Receitas Correntes	5260	1	236	33.055
+2013	Deduções da Receita	Receitas Orçamentárias	5299	1	236	33.385
+2013	Deduções da Receita	Receitas de Capital	258	1	6	0.114
+2013	Receitas Realizadas	Receitas Correntes	5473	1	0	447.347
+2013	Receitas Realizadas	Receitas Orçamentárias	5469	1	0	478.216
+2013	Receitas Realizadas	Receitas de Capital	5114	1	0	15.419
+2014	Deduções - FUNDEB	Receitas Correntes	4092	1	235	25.337
+2014	Deduções - FUNDEB	Receitas Orçamentárias	4099	1	235	25.398
+2014	Deduções - FUNDEB	Receitas de Capital	10	1	0	0.002
+2014	Deduções - Transferências Constitucionais	Receitas Correntes	1118	1	89	3.333
+2014	Deduções - Transferências Constitucionais	Receitas Orçamentárias	1128	1	90	3.346
+2014	Deduções - Transferências Constitucionais	Receitas de Capital	62	1	1	0.022
+2014	Outras Deduções da Receita	Receitas Correntes	1168	1	54	1.651
+2014	Outras Deduções da Receita	Receitas Orçamentárias	1191	1	54	1.668
+2014	Outras Deduções da Receita	Receitas de Capital	178	1	6	0.013
+2014	Receitas Brutas Realizadas	Receitas Correntes	5184	1	0	474.921
+2014	Receitas Brutas Realizadas	Receitas Orçamentárias	5179	1	0	511.326
+2014	Receitas Brutas Realizadas	Receitas de Capital	4937	1	0	20.05
+2015	Deduções - FUNDEB	Receitas Correntes	4230	1	274	26.509
+2015	Deduções - FUNDEB	Receitas Orçamentárias	4230	1	274	26.521
+2015	Deduções - FUNDEB	Receitas de Capital	10	1	1	0
+2015	Deduções - Transferências Constitucionais	Receitas Correntes	1212	1	39	4.138
+2015	Deduções - Transferências Constitucionais	Receitas Orçamentárias	1217	1	39	4.138
+2015	Deduções - Transferências Constitucionais	Receitas de Capital	19	1	0	0.001
+2015	Outras Deduções da Receita	Receitas Correntes	1450	1	56	2.076
+2015	Outras Deduções da Receita	Receitas Orçamentárias	1464	1	58	2.104
+2015	Outras Deduções da Receita	Receitas de Capital	211	1	2	0.028
+2015	Receitas Brutas Realizadas	Receitas Correntes	5441	1	0	524.347
+2015	Receitas Brutas Realizadas	Receitas Orçamentárias	5441	1	0	561.676
+2015	Receitas Brutas Realizadas	Receitas de Capital	5102	1	0	18.386
+2016	Deduções - FUNDEB	Receitas Correntes	4433	1	253	32.484
+2016	Deduções - FUNDEB	Receitas Orçamentárias	4433	1	253	32.487
+2016	Deduções - FUNDEB	Receitas de Capital	12	1	0	0.002
+2016	Deduções - Transferências Constitucionais	Receitas Correntes	978	1	41	3.395
+2016	Deduções - Transferências Constitucionais	Receitas Orçamentárias	981	1	41	3.4
+2016	Deduções - Transferências Constitucionais	Receitas de Capital	17	1	0	0.004
+2016	Outras Deduções da Receita	Receitas Correntes	1527	1	54	2.499
+2016	Outras Deduções da Receita	Receitas Orçamentárias	1539	1	54	2.561
+2016	Outras Deduções da Receita	Receitas de Capital	231	1	3	0.054
+2016	Receitas Brutas Realizadas	Receitas Correntes	5442	1	0	567.247
+2016	Receitas Brutas Realizadas	Receitas Orçamentárias	5442	1	0	612.187
+2016	Receitas Brutas Realizadas	Receitas de Capital	5038	1	0	22.848
+2017	Deduções - FUNDEB	Receitas Correntes	4502	1	245	32.803
+2017	Deduções - FUNDEB	Receitas Orçamentárias	4503	1	245	32.808
+2017	Deduções - FUNDEB	Receitas de Capital	6	1	1	0.001
+2017	Deduções - Transferências Constitucionais	Receitas Correntes	468	1	45	1.388
+2017	Deduções - Transferências Constitucionais	Receitas Orçamentárias	470	1	45	1.39
+2017	Deduções - Transferências Constitucionais	Receitas de Capital	9	1	0	0.002
+2017	Outras Deduções da Receita	Receitas Correntes	2265	1	57	4.947
+2017	Outras Deduções da Receita	Receitas Orçamentárias	2281	1	61	4.969
+2017	Outras Deduções da Receita	Receitas de Capital	255	1	8	0.017
+2017	Receitas Brutas Realizadas	Receitas Correntes	5555	1	0	595.283
+2017	Receitas Brutas Realizadas	Receitas Orçamentárias	5555	1	0	632.801
+2017	Receitas Brutas Realizadas	Receitas de Capital	4985	1	0	13.228
+2018	Deduções - FUNDEB	Receitas Correntes	5115	1	439	37.756
+2018	Deduções - FUNDEB	Receitas Orçamentárias	5115	1	439	37.764
+2018	Deduções - FUNDEB	Receitas de Capital	3	1	0	0.008
+2018	Deduções - Transferências Constitucionais	Receitas Correntes	294	1	65	1.11
+2018	Deduções - Transferências Constitucionais	Receitas Orçamentárias	295	1	65	1.114
+2018	Deduções - Transferências Constitucionais	Receitas de Capital	8	1	0	0.002
+2018	Outras Deduções da Receita	Receitas Correntes	1684	1	105	3.962
+2018	Outras Deduções da Receita	Receitas Orçamentárias	1701	1	109	4.469
+2018	Outras Deduções da Receita	Receitas de Capital	281	1	6	0.465
+2018	Receitas Brutas Realizadas	Receitas Correntes	5536	1	0	640.695
+2018	Receitas Brutas Realizadas	Receitas Orçamentárias	5536	1	0	688.812
+2018	Receitas Brutas Realizadas	Receitas de Capital	5221	1	0	20.92
+2019	Deduções - FUNDEB	Receitas Correntes	5279	1	211	45.182
+2019	Deduções - FUNDEB	Receitas Orçamentárias	5279	1	211	45.182
+2019	Deduções - FUNDEB	Receitas de Capital	4	1	0	0
+2019	Deduções - Transferências Constitucionais	Receitas Correntes	258	1	27	1.062
+2019	Deduções - Transferências Constitucionais	Receitas Orçamentárias	260	1	27	1.068
+2019	Deduções - Transferências Constitucionais	Receitas de Capital	9	1	0	0.006
+2019	Outras Deduções da Receita	Receitas Correntes	1775	1	68	3.052
+2019	Outras Deduções da Receita	Receitas Orçamentárias	1792	1	69	3.677
+2019	Outras Deduções da Receita	Receitas de Capital	318	1	3	0.626
+2019	Receitas Brutas Realizadas	Receitas Correntes	5554	1	0	707.955
+2019	Receitas Brutas Realizadas	Receitas Orçamentárias	5554	1	0	732.081
+2019	Receitas Brutas Realizadas	Receitas de Capital	5251	1	2	24.126
+2020	Deduções - FUNDEB	Receitas Correntes	5291	2	166	46.432
+2020	Deduções - FUNDEB	Receitas Orçamentárias	5288	1	166	46.422
+2020	Deduções - FUNDEB	Receitas de Capital	2	1	0	0
+2020	Deduções - Transferências Constitucionais	Receitas Correntes	240	1	27	0.711
+2020	Deduções - Transferências Constitucionais	Receitas Orçamentárias	242	1	27	0.713
+2020	Deduções - Transferências Constitucionais	Receitas de Capital	8	1	0	0.001
+2020	Outras Deduções da Receita	Receitas Correntes	1970	2	65	4.434
+2020	Outras Deduções da Receita	Receitas Orçamentárias	1976	1	65	4.538
+2020	Outras Deduções da Receita	Receitas de Capital	329	1	2	0.111
+2020	Receitas Brutas Realizadas	Receitas Correntes	5558	1	0	768.736
+2020	Receitas Brutas Realizadas	Receitas Orçamentárias	5558	1	0	799.803
+2020	Receitas Brutas Realizadas	Receitas de Capital	5320	1	1	31.067

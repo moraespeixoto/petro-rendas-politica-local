@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>3&nbsp; Petrodependência: Conceito e Mensuração – Petro-rendas e Política Local</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./04-gastos-sociais-sus.html" rel="next">
+<link href="./02-revisao-literatura.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-123db28531d568f5a62e9b6e2b4f6113.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-45e0e52c5a1ef76cbb04627e13b9c05a.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-123db28531d568f5a62e9b6e2b4f6113.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8a7fd19bca0299243c3c22ab6ed0808c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-3de3baad053e9b9656af1c1a940128ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8a7fd19bca0299243c3c22ab6ed0808c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script><style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script><link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+<meta property="og:title" content="3&nbsp; Petrodependência: Conceito e Mensuração – Petro-rendas e Política Local">
+<meta property="og:description" content="">
+<meta property="og:image" content="03-petrodependencia_files/figure-html/unnamed-chunk-2-1.png">
+<meta property="og:site_name" content="Petro-rendas e Política Local">
+<meta property="og:image:alt" content="Royalties e participações especiais pagos pela ANP aos municípios brasileiros (em bilhões de reais de janeiro de 2023, 2005–2020)">
+<meta name="twitter:title" content="3&nbsp; Petrodependência: Conceito e Mensuração – Petro-rendas e Política Local">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="03-petrodependencia_files/figure-html/unnamed-chunk-2-1.png">
+<meta name="twitter:image:alt" content="Royalties e participações especiais pagos pela ANP aos municípios brasileiros (em bilhões de reais de janeiro de 2023, 2005–2020)">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Petro-rendas e Política Local</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+    <a href="./Petro-rendas-e-Política-Local.pdf" title="Baixar PDF" class="quarto-navigation-tool px-1" aria-label="Baixar PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
+</div>
+          <div id="quarto-search" class="" title="Procurar"></div>
+      </div> <!-- /container-fluid -->
+    </nav><nav class="quarto-secondary-nav" aria-label="Barra de ferramentas"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-petrodependencia.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Petrodependência: Conceito e Mensuração</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Seção"><div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefácio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-introducao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introdução</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-revisao-literatura.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Revisão da Literatura</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-petrodependencia.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Petrodependência: Conceito e Mensuração</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-gastos-sociais-sus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Royalties e Saúde nos Municípios Brasileiros</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-reeleicao-petro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Royalties, Gastos Públicos e Reeleição Municipal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-campos-goytacazes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estudo de Caso: Campos dos Goytacazes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-competicao-partidaria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Competição e Sistema Partidário no Rio de Janeiro</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-impactos-politicos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Impactos Políticos da Petrodependência</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-conclusoes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Conclusões: Petróleo, Democracia e o Paradoxo da Abundância</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Apêndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossário</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sobre-autores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Sobre os Autores</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./produtos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Produtos Científicos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Referências</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Neste capítulo</h2>
+   
+  <ul>
+<li><a href="#disponibilidade-de-dados-e-replica%C3%A7%C3%A3o" id="toc-disponibilidade-de-dados-e-replicação" class="nav-link active" data-scroll-target="#disponibilidade-de-dados-e-replica%C3%A7%C3%A3o"><span class="header-section-number">3.1</span> Disponibilidade de dados e replicação</a></li>
+  <li><a href="#como-os-royalties-chegam-aos-munic%C3%ADpios" id="toc-como-os-royalties-chegam-aos-municípios" class="nav-link" data-scroll-target="#como-os-royalties-chegam-aos-munic%C3%ADpios"><span class="header-section-number">3.2</span> Como os royalties chegam aos municípios</a></li>
+  <li><a href="#distribui%C3%A7%C3%A3o-de-royalties-aos-munic%C3%ADpios-20052020" id="toc-distribuição-de-royalties-aos-municípios-20052020" class="nav-link" data-scroll-target="#distribui%C3%A7%C3%A3o-de-royalties-aos-munic%C3%ADpios-20052020"><span class="header-section-number">3.3</span> Distribuição de royalties aos municípios (2005–2020)</a></li>
+  <li>
+<a href="#uma-bonan%C3%A7a-e-uma-crise-o-mesmo-experimento-natural" id="toc-uma-bonança-e-uma-crise-o-mesmo-experimento-natural" class="nav-link" data-scroll-target="#uma-bonan%C3%A7a-e-uma-crise-o-mesmo-experimento-natural"><span class="header-section-number">3.4</span> Uma bonança e uma crise: o mesmo experimento natural</a>
+  <ul class="collapse">
+<li><a href="#o-mapa-da-concentra%C3%A7%C3%A3o" id="toc-o-mapa-da-concentração" class="nav-link" data-scroll-target="#o-mapa-da-concentra%C3%A7%C3%A3o"><span class="header-section-number">3.4.1</span> O mapa da concentração</a></li>
+  </ul>
+</li>
+  <li><a href="#desigualdade-na-distribui%C3%A7%C3%A3o-o-%C3%ADndice-de-gini" id="toc-desigualdade-na-distribuição-o-índice-de-gini" class="nav-link" data-scroll-target="#desigualdade-na-distribui%C3%A7%C3%A3o-o-%C3%ADndice-de-gini"><span class="header-section-number">3.5</span> Desigualdade na distribuição: o Índice de Gini</a></li>
+  <li><a href="#quem-recebe-e-quem-fica-de-fora" id="toc-quem-recebe-e-quem-fica-de-fora" class="nav-link" data-scroll-target="#quem-recebe-e-quem-fica-de-fora"><span class="header-section-number">3.6</span> Quem recebe e quem fica de fora</a></li>
+  <li><a href="#evolu%C3%A7%C3%A3o-longitudinal-da-petrodepend%C3%AAncia" id="toc-evolução-longitudinal-da-petrodependência" class="nav-link" data-scroll-target="#evolu%C3%A7%C3%A3o-longitudinal-da-petrodepend%C3%AAncia"><span class="header-section-number">3.7</span> Evolução longitudinal da petrodependência</a></li>
+  <li><a href="#constru%C3%A7%C3%A3o-da-vari%C3%A1vel-por-ciclos-pol%C3%ADticos" id="toc-construção-da-variável-por-ciclos-políticos" class="nav-link" data-scroll-target="#constru%C3%A7%C3%A3o-da-vari%C3%A1vel-por-ciclos-pol%C3%ADticos"><span class="header-section-number">3.8</span> Construção da variável por ciclos políticos</a></li>
+  <li><a href="#por-que-ciclos-de-quatro-anos" id="toc-por-que-ciclos-de-quatro-anos" class="nav-link" data-scroll-target="#por-que-ciclos-de-quatro-anos"><span class="header-section-number">3.9</span> Por que ciclos de quatro anos?</a></li>
+  <li><a href="#a-exclus%C3%A3o-de-cutias-do-amap%C3%A1" id="toc-a-exclusão-de-cutias-do-amapá" class="nav-link" data-scroll-target="#a-exclus%C3%A3o-de-cutias-do-amap%C3%A1"><span class="header-section-number">3.10</span> A exclusão de Cutias do Amapá</a></li>
+  <li><a href="#a-vari%C3%A1vel-categ%C3%B3rica-de-petrodepend%C3%AAncia" id="toc-a-variável-categórica-de-petrodependência" class="nav-link" data-scroll-target="#a-vari%C3%A1vel-categ%C3%B3rica-de-petrodepend%C3%AAncia"><span class="header-section-number">3.11</span> A variável categórica de petrodependência</a></li>
+  <li><a href="#a-crise-reclassificou-poucos-munic%C3%ADpios" id="toc-a-crise-reclassificou-poucos-municípios" class="nav-link" data-scroll-target="#a-crise-reclassificou-poucos-munic%C3%ADpios"><span class="header-section-number">3.12</span> A crise reclassificou poucos municípios</a></li>
+  <li><a href="#conclus%C3%A3o" id="toc-conclusão" class="nav-link" data-scroll-target="#conclus%C3%A3o"><span class="header-section-number">3.13</span> Conclusão</a></li>
+  <li><a href="#s%C3%ADntese-do-cap%C3%ADtulo" id="toc-síntese-do-capítulo" class="nav-link" data-scroll-target="#s%C3%ADntese-do-cap%C3%ADtulo"><span class="header-section-number">3.14</span> Síntese do capítulo</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">
+<span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Petrodependência: Conceito e Mensuração</span>
+</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar o código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Esconder o código</a></li></ul></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><p>Como medir se um município depende <em>demais</em> do petróleo? A resposta a essa pergunta define o instrumento analítico central de todo o livro. Este capítulo a constrói em três etapas. A primeira distingue royalties de participações especiais e explica como a legislação brasileira determina quem recebe quanto. Quem recebe depende da geologia e da lei, não do mérito da gestão; o orçamento que serve de denominador, porém, depende também das escolhas da prefeitura. A segunda documenta a geometria da distribuição: entre 2005 e 2020, a ANP pagou aos municípios R$ 167 bilhões em royalties e participações especiais, em reais de janeiro de 2023. A concentração é extrema: o Índice de Gini entre todos os municípios nunca ficou abaixo de 0,983, e os dez maiores recebedores ficaram com 51% do total. A terceira operacionaliza a petrodependência em seis graus de intensidade, calculados por ciclos de quatro anos coincidentes com os mandatos eletivos, de modo a capturar exposição crônica e não flutuações pontuais do preço do barril. Essa variável de dose será o tratamento em todos os capítulos empíricos seguintes.</p>
+<section id="disponibilidade-de-dados-e-replicação" class="level2" data-number="3.1"><h2 data-number="3.1" class="anchored" data-anchor-id="disponibilidade-de-dados-e-replicação">
+<span class="header-section-number">3.1</span> Disponibilidade de dados e replicação</h2>
+<p>Os scripts R deste capítulo, inclusive os que reconstroem os bancos, estão no repositório do projeto no GitHub: <a href="https://github.com/moraespeixoto/petro-rendas-politica-local" class="uri">https://github.com/moraespeixoto/petro-rendas-politica-local</a>. Os dados primários são públicos nas fontes citadas no texto (ANP, Tesouro Nacional, IBGE); o README de dados descreve o que pode ser redistribuído e o que deve ser obtido na origem.</p>
+<p>O capítulo anterior mostrou que a literatura acadêmica é consistente: royalties não se traduzem automaticamente em melhores serviços públicos ou maior bem-estar para os moradores. Mas para testar empiricamente essa hipótese com todos os municípios brasileiros, precisamos antes responder a uma pergunta metodológica fundamental: <em>como identificar quais municípios são, de fato, dependentes do petróleo?</em></p>
+<p>Um município que recebeu R$ 10 milhões em royalties pode ser muito dependente ou completamente indiferente a esse valor — tudo depende do tamanho do seu orçamento total. Da mesma forma, um município que recebeu muito petrodinheiro em 2011 (ano de preços altos) mas voltou à normalidade em 2015 não deveria ser tratado da mesma forma que outro cuja receita petrolífera persistiu por quinze anos. Este capítulo constrói a ferramenta analítica central da pesquisa: uma variável de <strong>petrodependência crônica</strong>, calculada em ciclos de quatro anos, que permitirá comparar grupos de municípios nos capítulos seguintes.</p>
+</section><section id="como-os-royalties-chegam-aos-municípios" class="level2" data-number="3.2"><h2 data-number="3.2" class="anchored" data-anchor-id="como-os-royalties-chegam-aos-municípios">
+<span class="header-section-number">3.2</span> Como os royalties chegam aos municípios</h2>
+<p>Antes de medir a dependência, é preciso entender o que estamos medindo. O sistema brasileiro de compensação financeira pela exploração de petróleo tem dois componentes com lógicas distintas.</p>
+<p>Os royalties são cobrados de todas as empresas produtoras de petróleo e gás como compensação pelo uso de um recurso natural pertencente à União, com alíquotas que variam conforme o contrato, o volume produzido e o tipo de campo. As Participações Especiais, por sua vez, são uma sobretaxa cobrada exclusivamente de campos com grande volume de produção ou alta lucratividade — concentradas, portanto, nos maiores campos do país, o que explica por que a distribuição entre municípios é muito mais desigual do que a dos royalties básicos. Neste trabalho, os dois instrumentos são analisados conjuntamente como “petro-rendas”, pois chegam ao orçamento municipal pelos mesmos canais e criam os mesmos incentivos — ou desincentivos — de gestão.</p>
+<p>A <strong>Lei 9.478/1997</strong> (Lei do Petróleo) estabelece as regras gerais de distribuição. Para campos <em>offshore</em> (marítimos), os maiores beneficiários são os municípios confrontantes — aqueles cuja costa faz frente às plataformas de exploração. Para campos <em>onshore</em> (terrestres), os beneficiados são os municípios onde a produção ocorre fisicamente. Isso explica a geografia da concentração: municípios do litoral do Rio de Janeiro, especialmente os da Bacia de Campos, são sistematicamente os maiores beneficiários do país.</p>
+<p>Nem toda petro-renda chega ao município pela ANP. Além dos royalties e das participações especiais que a ANP paga diretamente aos municípios confrontantes, produtores e com instalações de embarque, a Lei 7.990/1989 prevê dois canais indiretos. O primeiro é um fundo especial a ser distribuído entre os estados, territórios e municípios (art. 27, § 4º, da Lei 2.004/1953, na redação do art. 7º). O segundo é a cota que cada estado repassa aos seus municípios: 25% da parcela estadual, pelos critérios de distribuição do ICMS (art. 9º). O numerador desta pesquisa cobre só os pagamentos diretos da ANP. Os canais indiretos são pequenos perto deles. Entre 2009 e 2012, os 1.742 municípios sem pagamento direto da ANP que declararam royalties ao Tesouro somaram R$ 0,6 bilhão, em reais de janeiro de 2023; os 62 municípios de dependência alta ou extremamente alta declararam R$ 28,2 bilhões no mesmo período. O grupo de comparação dos capítulos seguintes não é, portanto, um grupo sem petro-rendas: é um grupo em que elas são residuais. O registro desses canais também varia de estado para estado, de modo que um município que aparece com zero nos mapas deste capítulo é um município que não recebeu da ANP, não um que não recebeu nada.</p>
+<p>Nesta pesquisa, a petrodependência de um município numa janela de anos é a soma dos royalties e das participações especiais que a ANP lhe pagou, dividida pela soma da sua receita orçamentária líquida de deduções nos mesmos anos. Os anos em que o município não declarou receita ao Tesouro saem do numerador e do denominador, e a janela precisa de pelo menos metade dos anos com receita declarada. O denominador inclui receitas de capital, como operações de crédito, que dependem de decisões da prefeitura. Com a receita corrente líquida no lugar da orçamentária, a janela 2009–2013 classifica 64 municípios como de dependência alta ou extremamente alta, contra 62 com a receita orçamentária, e 2 municípios mudam de lado do corte de 15%. A classificação adotada é:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th>Grau de dependência</th>
+<th>Royalties e participações especiais na receita</th>
+<th>Interpretação</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Insignificante</td>
+<td>Até 1%</td>
+<td>Royalties irrelevantes para o orçamento</td>
+</tr>
+<tr class="even">
+<td>Independente</td>
+<td>1% a 5%</td>
+<td>Contribuição marginal, sem efeito estrutural</td>
+</tr>
+<tr class="odd">
+<td>Baixa dependência</td>
+<td>5% a 10%</td>
+<td>Royalties percebidos, mas não determinantes</td>
+</tr>
+<tr class="even">
+<td>Moderada dependência</td>
+<td>10% a 15%</td>
+<td>Royalties influenciam decisões orçamentárias</td>
+</tr>
+<tr class="odd">
+<td>Alta dependência</td>
+<td>15% a 25%</td>
+<td>Orçamento estruturalmente ancorado no petróleo</td>
+</tr>
+<tr class="even">
+<td>Extremamente alta dependência</td>
+<td>Acima de 25%</td>
+<td>Petróleo domina as finanças municipais</td>
+</tr>
+</tbody>
+</table>
+<p>Os limiares são uma convenção deste livro. Eles não vêm da literatura discutida no capítulo anterior, que não usa esses cortes. São expressos como fração do orçamento porque é essa a grandeza que interessa aqui: quanto da receita desapareceria se as rendas do petróleo secassem. A medição mostra onde cada corte cai entre os municípios que recebem royalties ou participações especiais. Na janela de tratamento, 2009–2013, ficam acima de 15% 62 dos 961 recebedores, e acima de 25% ficam 33. O corte de 25% corresponde ao percentil 96,6 dos recebedores nessa janela e fica entre os percentis 96,7 e 97,2 nos quatro ciclos políticos, de modo que a escala separa estratos parecidos de recebedores ao longo do tempo. A fronteira de 1% é a mais frágil: 708 recebedores da janela de tratamento ficam a menos de um ponto percentual dela, e a distinção entre os graus Insignificante e Independente deve ser lida com essa ressalva. Um município com 30% de sua receita vinda de royalties, por exemplo, perde 15% do orçamento se o preço do petróleo cair pela metade.</p>
+</section><section id="distribuição-de-royalties-aos-municípios-20052020" class="level2" data-number="3.3"><h2 data-number="3.3" class="anchored" data-anchor-id="distribuição-de-royalties-aos-municípios-20052020">
+<span class="header-section-number">3.3</span> Distribuição de royalties aos municípios (2005–2020)</h2>
+<p>Para analisar a distribuição, utilizamos os valores de royalties e participações especiais <strong>deflacionados pelo IPCA para janeiro de 2023</strong>. A deflação é indispensável: comparar R$ 1 bilhão de 2004 com R$ 1 bilhão de 2020 sem corrigir pela inflação seria como comparar quilômetros com quilogramas — os números seriam iguais, mas mediriam coisas diferentes.</p>
+<div class="cell">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="st">"R/deflator_ipca.R"</span><span class="op">)</span></span>
+<span><span class="va">anual_s3</span> <span class="op">&lt;-</span> <span class="fu">dependencia_anual</span><span class="op">(</span><span class="va">serie_s3</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">anual_s3</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">left_join</span><span class="op">(</span><span class="va">deflator_ipca</span>, by <span class="op">=</span> <span class="st">"ano"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ano</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>royalties_municipios <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">rendas_petroleo</span> <span class="op">*</span> <span class="va">fator_ipca</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">ano</span>, y <span class="op">=</span> <span class="va">royalties_municipios</span><span class="op">/</span><span class="fl">1000000000</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">geom_line</span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1.5</span>, color <span class="op">=</span> <span class="st">"#0c3547"</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span>, color <span class="op">=</span> <span class="st">"#c17f24"</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">scale_x_continuous</span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">2005</span>, <span class="fl">2020</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span>y <span class="op">=</span> <span class="st">"Bilhões de R$ de jan/2023"</span>,</span>
+<span>       x <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Royalties e participações especiais pagos pela ANP aos municípios brasileiros (em bilhões de reais de janeiro de 2023, 2005–2020)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" loading="lazy" width="1050" alt="Royalties e participações especiais pagos pela ANP aos municípios brasileiros (em bilhões de reais de janeiro de 2023, 2005–2020)"></a></p>
+<figcaption>Royalties e participações especiais pagos pela ANP aos municípios brasileiros (em bilhões de reais de janeiro de 2023, 2005–2020)</figcaption></figure>
+</div>
+</div>
+</div>
+<p>O gráfico mostra três movimentos. De 2005 a 2014, os pagamentos aos municípios passaram de R$ 7,4 bilhões para R$ 13,1 bilhões, com uma queda em 2009, quando o preço do barril recuou depois da crise financeira de 2008. O choque de preço de 2014 chegou ao caixa dos municípios em 2015, e não em 2014: o barril do tipo Brent caiu de US$ 115 em 19 de junho de 2014 para uma média de US$ 52 em 2015, segundo a agência de energia dos Estados Unidos (EIA), mas os pagamentos de 2014 ainda foram os mais altos até então. Em 2015 eles caíram 33%, e em 2016 mais 26%, para R$ 6,5 bilhões, o menor valor da série. A recuperação começou em 2017. Em 2018, o total de R$ 14,1 bilhões superou o de 2014, de modo que o ponto mais alto da série é posterior à crise. Os capítulos seguintes datam o choque em 2014, ano da queda do preço; o capítulo 4 discute a defasagem entre o preço e a receita.</p>
+<p>No total do período, a ANP pagou aos municípios <strong>R$ 167 bilhões</strong> em reais de janeiro de 2023.</p>
+</section><section id="uma-bonança-e-uma-crise-o-mesmo-experimento-natural" class="level2" data-number="3.4"><h2 data-number="3.4" class="anchored" data-anchor-id="uma-bonança-e-uma-crise-o-mesmo-experimento-natural">
+<span class="header-section-number">3.4</span> Uma bonança e uma crise: o mesmo experimento natural</h2>
+<p>A oscilação entre 2004 e 2020 não é apenas um dado estatístico: ela é o <strong>coração metodológico</strong> desta pesquisa. Ao observar como os mesmos municípios se comportaram em momentos radicalmente opostos — com dinheiro sobrando e com dinheiro faltando — podemos testar hipóteses causais sobre o efeito das petro-rendas na gestão pública e nos resultados eleitorais. Em linguagem de ciência política, temos um <em>experimento natural</em> em larga escala.</p>
+<section id="o-mapa-da-concentração" class="level3" data-number="3.4.1"><h3 data-number="3.4.1" class="anchored" data-anchor-id="o-mapa-da-concentração">
+<span class="header-section-number">3.4.1</span> O mapa da concentração</h3>
+<p>A distribuição geográfica dos royalties <em>per capita</em> mostra um padrão nítido: a riqueza petrolífera se concentra no litoral fluminense e em alguns municípios do Espírito Santo e Rio Grande do Norte, com o resto do país recebendo valores próximos de zero.</p>
+<div class="cell">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">mapa_brasil</span><span class="op">(</span><span class="va">d_mapas</span><span class="op">$</span><span class="va">brasil_a</span>, <span class="va">d_mapas</span><span class="op">$</span><span class="va">estado_a</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-mapa-royalties" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-mapa-royalties-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="03-petrodependencia_files/figure-html/fig-mapa-royalties-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;3.1: Distribuição de royalties e participações especiais per capita nos municípios brasileiros, 2020 (R$ de jan/2023). Municípios sem pagamento da ANP em 2020 aparecem em cinza; os cinco maiores valores per capita estão rotulados. Projeção de Albers; classes geométricas de R$ 5, 25, 100, 500 e 1.000 por habitante. Fonte: ANP (royalties e participações especiais pagos aos municípios); IBGE, Censos de 2010 e 2022 (população interpolada para 2020)."><img alt="Figura 3.1: Distribuição de royalties e participações especiais per capita nos municípios brasileiros, 2020 (R$ de jan/2023). Municípios sem pagamento da ANP em 2020 aparecem em cinza; os cinco maiores valores per capita estão rotulados. Projeção de Albers; classes geométricas de R$ 5, 25, 100, 500 e 1.000 por habitante. Fonte: ANP (royalties e participações especiais pagos aos municípios); IBGE, Censos de 2010 e 2022 (população interpolada para 2020)." src="03-petrodependencia_files/figure-html/fig-mapa-royalties-1.png" class="img-fluid figure-img" loading="lazy" width="915"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mapa-royalties-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.1: Distribuição de royalties e participações especiais per capita nos municípios brasileiros, 2020 (R$ de jan/2023). Municípios sem pagamento da ANP em 2020 aparecem em cinza; os cinco maiores valores per capita estão rotulados. Projeção de Albers; classes geométricas de R$ 5, 25, 100, 500 e 1.000 por habitante. Fonte: ANP (royalties e participações especiais pagos aos municípios); IBGE, Censos de 2010 e 2022 (população interpolada para 2020).
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>O mapa mostra que a concentração ocorre entre estados e também dentro deles. Em 2020, a ANP pagou royalties ou participações especiais a 91 municípios fluminenses, e o valor mediano entre eles foi de R$ 661 por habitante. Macaé recebeu R$ 3.020.676 por habitante. Campos dos Goytacazes, o maior recebedor em valor total, recebeu R$ 739 por habitante, na mesma faixa de municípios do interior como Cambuci (R$ 821) e Itaocara (R$ 594). O valor por habitante depende tanto da regra de distribuição quanto da população, e por isso a análise usa a participação na receita, e não o valor recebido. Uma análise por estado esconderia essa variação.</p>
+<p>Entre 2005 e 2020, 1.019 dos 5.570 municípios receberam algum pagamento da ANP. Os vinte maiores recebedores ficaram com 64% do total, e os dez maiores, com 51%. Essa concentração não é acidental: ela decorre diretamente da regra legal de “confrontância” com campos offshore, em que Campos dos Goytacazes, por estar próximo à maior bacia produtora do país, herda naturalmente a maior fatia dos recursos.</p>
+<div class="cell" data-tbl-cap="Os 20 municípios com maiores royalties e participações especiais acumulados (2005–2020, em bilhões R$ de jan/2023)">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">maiores_20</span> <span class="op">&lt;-</span> <span class="va">anual_s3</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">left_join</span><span class="op">(</span><span class="va">deflator_ipca</span>, by <span class="op">=</span> <span class="st">"ano"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">id_municipio</span>, <span class="va">municipio</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>total_royalties_bilhoes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">rendas_petroleo</span> <span class="op">*</span> <span class="va">fator_ipca</span><span class="op">)</span><span class="op">/</span><span class="fl">1000000000</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>total_geral <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">total_royalties_bilhoes</span>, na.rm <span class="op">=</span> <span class="cn">T</span><span class="op">)</span>,</span>
+<span>         perc_total <span class="op">=</span> <span class="va">total_royalties_bilhoes</span><span class="op">/</span><span class="va">total_geral</span><span class="op">*</span><span class="fl">100</span>,</span>
+<span>         ranking <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rank.html">rank</a></span><span class="op">(</span><span class="va">total_royalties_bilhoes</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">total_royalties_bilhoes</span><span class="op">)</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">20</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">mutate</span><span class="op">(</span>perc_acumulado <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cumsum.html">cumsum</a></span><span class="op">(</span><span class="va">perc_total</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">maiores_20</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">7</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">kbl</span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>      col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Município"</span>, <span class="st">"Total (bilhões R$)"</span>, <span class="st">"% do total"</span>, <span class="st">"% acumulado"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">kable_classic</span><span class="op">(</span>full_width <span class="op">=</span> <span class="cn">F</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="lightable-classic caption-top table table-sm table-striped small">
+<caption>Os 20 municípios com maiores royalties e participações especiais acumulados (2005–2020, em bilhões R$ de jan/2023)</caption>
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Município</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Total (bilhões R$)</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">% do total</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">% acumulado</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Campos dos Goytacazes</td>
+<td style="text-align: right;">26.0</td>
+<td style="text-align: right;">15.6</td>
+<td style="text-align: right;">15.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Macaé</td>
+<td style="text-align: right;">13.2</td>
+<td style="text-align: right;">7.9</td>
+<td style="text-align: right;">23.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Maricá</td>
+<td style="text-align: right;">8.8</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">28.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Niterói</td>
+<td style="text-align: right;">7.9</td>
+<td style="text-align: right;">4.7</td>
+<td style="text-align: right;">33.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rio das Ostras</td>
+<td style="text-align: right;">7.5</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">38.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cabo Frio</td>
+<td style="text-align: right;">5.9</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">41.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ilhabela</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">44.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">São João da Barra</td>
+<td style="text-align: right;">4.2</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">46.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Presidente Kennedy</td>
+<td style="text-align: right;">4.2</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">49.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rio de Janeiro</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">51.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quissamã</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">52.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Itapemirim</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">54.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Casimiro de Abreu</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">55.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Angra dos Reis</td>
+<td style="text-align: right;">2.1</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">57.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">São Sebastião</td>
+<td style="text-align: right;">2.1</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">58.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Linhares</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">59.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Coari</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">60.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Armação dos Búzios</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">61.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Paraty</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">62.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Caraguatatuba</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">63.7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section></section><section id="desigualdade-na-distribuição-o-índice-de-gini" class="level2" data-number="3.5"><h2 data-number="3.5" class="anchored" data-anchor-id="desigualdade-na-distribuição-o-índice-de-gini">
+<span class="header-section-number">3.5</span> Desigualdade na distribuição: o Índice de Gini</h2>
+<p>Saber que os 10 maiores ficam com metade é uma forma de medir concentração. Mas para acompanhar a evolução da desigualdade ao longo do tempo — se ela está aumentando ou diminuindo — precisamos de uma medida mais precisa.</p>
+<p>O Índice de Gini, a medida de desigualdade mais usada na literatura, varia de 0 (distribuição perfeitamente igual) a 1 (concentração absoluta em uma única unidade). Um Gini de 0,983 ou mais indica uma distribuição muito próxima daquela em que um único município recebe tudo. O índice não diz que fração do dinheiro vai para quem; essa leitura está na tabela anterior. Boa parte do Gini vem dos municípios que a ANP não paga, que entram no cálculo com zero. Entre os que recebem, o índice ficou entre 0,90 e 0,94 ao longo do período, ainda muito alto.</p>
+<div class="cell">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">ineq</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># todos os municípios, com o zero que a ANP publica para quem não recebe</span></span>
+<span><span class="va">gini</span> <span class="op">&lt;-</span> <span class="va">anual_s3</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ano</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">summarise</span><span class="op">(</span>gini <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/ineq/man/ineq.html">Gini</a></span><span class="op">(</span><span class="va">rendas_petroleo</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">gini</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="fu">as_factor</span><span class="op">(</span><span class="va">ano</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">gini</span>, group <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">geom_line</span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1.5</span>, color <span class="op">=</span> <span class="st">"#0c3547"</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">geom_point</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span>, color <span class="op">=</span> <span class="st">"#c17f24"</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">""</span>, y <span class="op">=</span> <span class="st">"Índice de Gini"</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">coord_cartesian</span><span class="op">(</span>ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.975</span>, <span class="fl">0.995</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" loading="lazy" width="1050" alt="Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)"></a></p>
+<figcaption>Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Entre todos os municípios, o Gini ficou entre 0,983 e 0,992 em todo o período. Ele caiu de 0,992 em 2005 para 0,983 em 2016 e voltou a 0,984 em 2020. As variações são pequenas perto do nível.</p>
+</section><section id="quem-recebe-e-quem-fica-de-fora" class="level2" data-number="3.6"><h2 data-number="3.6" class="anchored" data-anchor-id="quem-recebe-e-quem-fica-de-fora">
+<span class="header-section-number">3.6</span> Quem recebe e quem fica de fora</h2>
+<p>Em 2020, a ANP pagou royalties ou participações especiais a 974 dos 5.570 municípios do país. Os outros 4.595 não receberam pagamento direto da ANP. Isso não quer dizer que não receberam nada: o fundo especial e a cota estadual chegam a eles por outros caminhos, em valores pequenos. Os pagamentos diretos se concentram em municípios do litoral do Rio de Janeiro, do Espírito Santo e de São Paulo e em municípios produtores do Nordeste.</p>
+</section><section id="evolução-longitudinal-da-petrodependência" class="level2" data-number="3.7"><h2 data-number="3.7" class="anchored" data-anchor-id="evolução-longitudinal-da-petrodependência">
+<span class="header-section-number">3.7</span> Evolução longitudinal da petrodependência</h2>
+<p>Concentração absoluta não significa que <em>todos</em> os beneficiários sejam igualmente dependentes. Um município que recebe R$ 500 milhões em royalties mas tem orçamento de R$ 2 bilhões depende menos do petróleo do que um que recebe R$ 50 milhões com orçamento de R$ 60 milhões.</p>
+<p>Por isso, a medida de petrodependência correta é o <strong>percentual das receitas orçamentárias totais</strong> que vem do petróleo — não o valor absoluto recebido. Essa proporção captura a real vulnerabilidade do município: qual seria o rombo no orçamento se os royalties secassem amanhã?</p>
+<div class="cell">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">anual_s3</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">perc_petro_anual</span> <span class="op">&gt;=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="fu">as_factor</span><span class="op">(</span><span class="va">ano</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">perc_petro_anual</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">geom_jitter</span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.25</span>, color <span class="op">=</span> <span class="st">"#1a6988"</span>, size <span class="op">=</span> <span class="fl">0.8</span>, position <span class="op">=</span> <span class="fu">position_jitter</span><span class="op">(</span>seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">geom_boxplot</span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.7</span>, fill <span class="op">=</span> <span class="st">"#eef1f4"</span>, color <span class="op">=</span> <span class="st">"#0c3547"</span>, outlier.shape <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">""</span>,</span>
+<span>       y <span class="op">=</span> <span class="st">"Percentual de royalties na receita (%)"</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" loading="lazy" width="1050" alt="Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)"></a></p>
+<figcaption>Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)</figcaption></figure>
+</div>
+</div>
+</div>
+<p>O boxplot mostra a distribuição do percentual de dependência em cada ano, para municípios que receberam ao menos 1% de royalties. Cada ponto é um município; a caixa representa a mediana e o intervalo interquartil. Dois padrões chamam atenção:</p>
+<ol type="1">
+<li>
+<strong>Valores extremos persistentes</strong>: em todos os anos há pelo menos um município com dependência acima de 50% da receita.</li>
+<li>
+<strong>Efeito da crise</strong>: a mediana caiu de 6,3% em 2014 para 4,5% em 2016 e voltou a 6,0% em 2020.</li>
+</ol>
+<div class="cell" data-tbl-cap="Estatísticas descritivas do percentual de dependência de royalties (municípios com ≥1%)">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="op">(</span><span class="va">royalties</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">anual_s3</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">perc_petro_anual</span> <span class="op">&gt;=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu">group_by</span><span class="op">(</span><span class="va">ano</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">get_summary_stats</span><span class="op">(</span><span class="va">perc_petro_anual</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="op">-</span><span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">kbl</span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">kable_classic</span><span class="op">(</span>full_width <span class="op">=</span> <span class="cn">F</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="lightable-classic caption-top table table-sm table-striped small">
+<caption>Estatísticas descritivas do percentual de dependência de royalties (municípios com ≥1%)</caption>
+<thead><tr class="header">
+<th style="text-align: right;" data-quarto-table-cell-role="th">ano</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">n</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">min</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">max</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">median</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">q1</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">q3</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">iqr</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">mean</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">sd</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">se</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">ci</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2005</td>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">71.2</td>
+<td style="text-align: right;">8.0</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">17.8</td>
+<td style="text-align: right;">16.2</td>
+<td style="text-align: right;">13.3</td>
+<td style="text-align: right;">14.6</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">2.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2006</td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">72.8</td>
+<td style="text-align: right;">9.3</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">17.4</td>
+<td style="text-align: right;">15.7</td>
+<td style="text-align: right;">13.0</td>
+<td style="text-align: right;">14.2</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">1.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2007</td>
+<td style="text-align: right;">251</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">66.2</td>
+<td style="text-align: right;">7.6</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">13.6</td>
+<td style="text-align: right;">11.2</td>
+<td style="text-align: right;">10.7</td>
+<td style="text-align: right;">11.7</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2008</td>
+<td style="text-align: right;">276</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">76.2</td>
+<td style="text-align: right;">6.8</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">15.3</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">12.7</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2009</td>
+<td style="text-align: right;">244</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">75.2</td>
+<td style="text-align: right;">7.0</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">12.6</td>
+<td style="text-align: right;">10.4</td>
+<td style="text-align: right;">10.6</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">1.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2010</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">78.4</td>
+<td style="text-align: right;">6.2</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">9.2</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">12.3</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2011</td>
+<td style="text-align: right;">262</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">82.0</td>
+<td style="text-align: right;">6.9</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">12.9</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">12.4</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2012</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">85.7</td>
+<td style="text-align: right;">7.3</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">14.0</td>
+<td style="text-align: right;">9.9</td>
+<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">13.3</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">1.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2013</td>
+<td style="text-align: right;">291</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">82.4</td>
+<td style="text-align: right;">6.9</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right;">13.9</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">13.0</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2014</td>
+<td style="text-align: right;">315</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">74.8</td>
+<td style="text-align: right;">6.3</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">12.9</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">11.2</td>
+<td style="text-align: right;">13.2</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2015</td>
+<td style="text-align: right;">326</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">63.9</td>
+<td style="text-align: right;">4.9</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">7.6</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">1.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2016</td>
+<td style="text-align: right;">315</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">57.8</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">9.5</td>
+<td style="text-align: right;">7.1</td>
+<td style="text-align: right;">8.3</td>
+<td style="text-align: right;">9.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2017</td>
+<td style="text-align: right;">339</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">71.7</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">12.4</td>
+<td style="text-align: right;">9.5</td>
+<td style="text-align: right;">9.7</td>
+<td style="text-align: right;">11.0</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">1.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2018</td>
+<td style="text-align: right;">352</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">78.6</td>
+<td style="text-align: right;">6.8</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">15.1</td>
+<td style="text-align: right;">11.7</td>
+<td style="text-align: right;">11.7</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">1.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2019</td>
+<td style="text-align: right;">370</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">74.2</td>
+<td style="text-align: right;">6.3</td>
+<td style="text-align: right;">3.1</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">10.7</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">1.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2020</td>
+<td style="text-align: right;">370</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">69.3</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">12.9</td>
+<td style="text-align: right;">10.3</td>
+<td style="text-align: right;">9.7</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section><section id="construção-da-variável-por-ciclos-políticos" class="level2" data-number="3.8"><h2 data-number="3.8" class="anchored" data-anchor-id="construção-da-variável-por-ciclos-políticos">
+<span class="header-section-number">3.8</span> Construção da variável por ciclos políticos</h2>
+<p>Um problema metodológico importante: o preço do petróleo oscila de ano para ano. Um município pode ser “extremamente dependente” em 2011 (preço alto) e “moderadamente dependente” em 2015 (preço baixo) — sem que nada tenha mudado na sua estrutura fiscal. Se usarmos dados anuais, estaremos medindo as flutuações do mercado de petróleo, não a dependência estrutural do município.</p>
+<p>A solução é calcular a dependência ao longo de <strong>ciclos de quatro anos</strong>, somando os valores de royalties e de receitas totais no período. Isso suaviza as flutuações anuais e captura o que realmente importa: a dependência <em>crônica</em>, aquela que persiste por um mandato inteiro de prefeito.</p>
+</section><section id="por-que-ciclos-de-quatro-anos" class="level2" data-number="3.9"><h2 data-number="3.9" class="anchored" data-anchor-id="por-que-ciclos-de-quatro-anos">
+<span class="header-section-number">3.9</span> Por que ciclos de quatro anos?</h2>
+<p>A escolha de ciclos quadrienais não é arbitrária — ela tem lógica política e econômica.</p>
+<p><strong>Politicamente</strong>: prefeitos brasileiros cumprem mandatos de exatamente quatro anos. Um prefeito que governa com royalties abundantes por quatro anos toma decisões (contratar pessoal, fazer obras, evitar impostos locais) que têm efeitos sobre seu eleitorado e seus sucessores. Faz sentido medir a dependência no mesmo período em que as decisões políticas são tomadas.</p>
+<p><strong>Economicamente</strong>: quatro anos é tempo suficiente para que uma dependência orçamentária se torne estrutural. Uma prefeitura que durante quatro anos consecutivos financiou 30% de seus gastos com royalties terá criado compromissos (salários, contratos, serviços) que não desaparecem no ano seguinte.</p>
+<p>Os quatro ciclos analisados são: 2005–2008, 2009–2012, 2013–2016 e 2017–2020 — cobrindo 16 anos e quatro mandatos completos de prefeito.</p>
+</section><section id="a-exclusão-de-cutias-do-amapá" class="level2" data-number="3.10"><h2 data-number="3.10" class="anchored" data-anchor-id="a-exclusão-de-cutias-do-amapá">
+<span class="header-section-number">3.10</span> A exclusão de Cutias do Amapá</h2>
+<p>O município de Cutias do Amapá (código IBGE 1600212) fica fora das análises de ciclos. Na série anterior deste projeto, montada com os royalties que as prefeituras declaravam ao Tesouro, ele aparecia com um percentual muito alto sobre um orçamento mínimo. Na série atual, a ANP não lhe pagou nada no período, e a exclusão não muda nenhum grupo de tratamento.</p>
+<div class="cell" data-tbl-cap="Percentual de dependência de royalties por ciclo político (municípios com ≥1%)">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ciclo_petrodependencia</span> <span class="op">&lt;-</span> <span class="fu">calcular_dependencia_ciclos</span><span class="op">(</span><span class="va">serie_s3</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>perc_dependencia <span class="op">=</span> <span class="va">perc_petrodependencia</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">ciclo_petrodependencia</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">ciclo</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">perc_dependencia</span> <span class="op">&gt;=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">get_summary_stats</span><span class="op">(</span><span class="va">perc_dependencia</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">select</span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="op">-</span><span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">kbl</span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">%&gt;%</span></span>
+<span>  <span class="fu">kable_classic</span><span class="op">(</span>full_width <span class="op">=</span> <span class="cn">F</span>, html_font <span class="op">=</span> <span class="st">"Cambria"</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="lightable-classic caption-top table table-sm table-striped small">
+<caption>Percentual de dependência de royalties por ciclo político (municípios com ≥1%)</caption>
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">ciclo</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">n</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">min</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">max</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">median</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">q1</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">q3</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">iqr</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">mean</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">sd</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">se</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">ci</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2005-2008</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">69.7</td>
+<td style="text-align: right;">6.7</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">14.9</td>
+<td style="text-align: right;">13.0</td>
+<td style="text-align: right;">11.1</td>
+<td style="text-align: right;">13.0</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2009-2012</td>
+<td style="text-align: right;">271</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">82.0</td>
+<td style="text-align: right;">6.5</td>
+<td style="text-align: right;">3.4</td>
+<td style="text-align: right;">13.2</td>
+<td style="text-align: right;">9.8</td>
+<td style="text-align: right;">11.1</td>
+<td style="text-align: right;">12.3</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2013-2016</td>
+<td style="text-align: right;">328</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">65.7</td>
+<td style="text-align: right;">5.6</td>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">12.1</td>
+<td style="text-align: right;">9.5</td>
+<td style="text-align: right;">9.9</td>
+<td style="text-align: right;">11.3</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">1.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2017-2020</td>
+<td style="text-align: right;">383</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">74.0</td>
+<td style="text-align: right;">5.6</td>
+<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">13.6</td>
+<td style="text-align: right;">10.6</td>
+<td style="text-align: right;">9.9</td>
+<td style="text-align: right;">10.7</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ciclo_petrodependencia</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">perc_dependencia</span> <span class="op">&gt;=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggbetweenstats</span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="va">ciclo</span>, y <span class="op">=</span> <span class="va">perc_dependencia</span>,</span>
+<span>    xlab <span class="op">=</span> <span class="st">"Ciclo político"</span>, ylab <span class="op">=</span> <span class="st">"% de royalties na receita"</span>,</span>
+<span>    ggtheme <span class="op">=</span> <span class="fu">theme_petro</span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    palette  <span class="op">=</span> <span class="st">"default_jama"</span>,</span>
+<span>    point.args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.3</span>, size <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" loading="lazy" width="1050" alt="Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)"></a></p>
+<figcaption>Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Os ciclos oscilam menos do que os anos. Entre os municípios com pelo menos 1%, a mediana da dependência foi de 6,7% em 2005–2008, 6,5% em 2009–2012, 5,6% em 2013–2016 e 5,6% em 2017–2020. O número desses municípios cresceu de 271 no ciclo 2009–2012 para 328 no ciclo 2013–2016. O ciclo da crise começa com 2013 e 2014, anos de pagamentos altos, e a receita dos municípios também caiu na crise, o que amortece a queda do percentual.</p>
+</section><section id="a-variável-categórica-de-petrodependência" class="level2" data-number="3.11"><h2 data-number="3.11" class="anchored" data-anchor-id="a-variável-categórica-de-petrodependência">
+<span class="header-section-number">3.11</span> A variável categórica de petrodependência</h2>
+<p>Com os ciclos calculados, o passo final é transformar o percentual contínuo em uma variável categórica ordinal. Isso serve a dois propósitos:</p>
+<ol type="1">
+<li>
+<strong>Simplificação analítica</strong>: agrupar municípios com graus similares de dependência facilita comparações e visualizações nos capítulos seguintes.</li>
+<li>
+<strong>Identificação de limiares</strong>: as categorias permitem testar se os efeitos sobre gastos sociais e eleições ocorrem <em>a partir de</em> determinados graus de dependência — ou seja, se há efeitos de limiar (<em>threshold effects</em>).</li>
+</ol>
+<div class="cell" data-tbl-cap="Distribuição dos municípios por grau de petrodependência e ciclo político">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ciclo_petrodependencia</span> <span class="op">&lt;-</span> <span class="va">ciclo_petrodependencia</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>grau_dependencia <span class="op">=</span> <span class="fu">categorizar_dependencia</span><span class="op">(</span><span class="va">perc_dependencia</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">ciclo_petrodependencia</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">perc_dependencia</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">select</span><span class="op">(</span><span class="va">grau_dependencia</span>, <span class="va">ciclo</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">tbl_summary</span><span class="op">(</span>by <span class="op">=</span> <span class="va">ciclo</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="ypfqlailuu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ypfqlailuu table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ypfqlailuu thead, #ypfqlailuu tbody, #ypfqlailuu tfoot, #ypfqlailuu tr, #ypfqlailuu td, #ypfqlailuu th {
+  border-style: none;
+}
+
+#ypfqlailuu p {
+  margin: 0;
+  padding: 0;
+}
+
+#ypfqlailuu .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ypfqlailuu .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ypfqlailuu .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ypfqlailuu .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ypfqlailuu .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ypfqlailuu .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ypfqlailuu .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ypfqlailuu .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ypfqlailuu .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ypfqlailuu .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ypfqlailuu .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ypfqlailuu .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ypfqlailuu .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ypfqlailuu .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ypfqlailuu .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ypfqlailuu .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ypfqlailuu .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ypfqlailuu .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ypfqlailuu .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ypfqlailuu .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ypfqlailuu .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ypfqlailuu .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ypfqlailuu .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ypfqlailuu .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ypfqlailuu .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ypfqlailuu .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ypfqlailuu .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ypfqlailuu .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ypfqlailuu .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ypfqlailuu .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ypfqlailuu .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ypfqlailuu .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ypfqlailuu .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ypfqlailuu .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ypfqlailuu .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ypfqlailuu .gt_left {
+  text-align: left;
+}
+
+#ypfqlailuu .gt_center {
+  text-align: center;
+}
+
+#ypfqlailuu .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ypfqlailuu .gt_font_normal {
+  font-weight: normal;
+}
+
+#ypfqlailuu .gt_font_bold {
+  font-weight: bold;
+}
+
+#ypfqlailuu .gt_font_italic {
+  font-style: italic;
+}
+
+#ypfqlailuu .gt_super {
+  font-size: 65%;
+}
+
+#ypfqlailuu .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ypfqlailuu .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ypfqlailuu .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ypfqlailuu .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ypfqlailuu .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ypfqlailuu .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ypfqlailuu .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ypfqlailuu .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ypfqlailuu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<caption>Distribuição dos municípios por grau de petrodependência e ciclo político</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead><tr class="gt_col_headings header">
+<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Characteristic</strong></th>
+<th id="stat_1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
+<strong>2005-2008</strong><br>
+N = 5,486<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+<th id="stat_2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
+<strong>2009-2012</strong><br>
+N = 5,507<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+<th id="stat_3" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
+<strong>2013-2016</strong><br>
+N = 5,527<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+<th id="stat_4" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
+<strong>2017-2020</strong><br>
+N = 5,563<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+</th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">grau_dependencia</td>
+<td class="gt_row gt_center" headers="stat_1"><br></td>
+<td class="gt_row gt_center" headers="stat_2"><br></td>
+<td class="gt_row gt_center" headers="stat_3"><br></td>
+<td class="gt_row gt_center" headers="stat_4"><br></td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Insignificante</td>
+<td class="gt_row gt_center" headers="stat_1">5,206 (95%)</td>
+<td class="gt_row gt_center" headers="stat_2">5,236 (95%)</td>
+<td class="gt_row gt_center" headers="stat_3">5,199 (94%)</td>
+<td class="gt_row gt_center" headers="stat_4">5,180 (93%)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Independente</td>
+<td class="gt_row gt_center" headers="stat_1">119 (2.2%)</td>
+<td class="gt_row gt_center" headers="stat_2">115 (2.1%)</td>
+<td class="gt_row gt_center" headers="stat_3">149 (2.7%)</td>
+<td class="gt_row gt_center" headers="stat_4">174 (3.1%)</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Baixa</td>
+<td class="gt_row gt_center" headers="stat_1">45 (0.8%)</td>
+<td class="gt_row gt_center" headers="stat_2">51 (0.9%)</td>
+<td class="gt_row gt_center" headers="stat_3">79 (1.4%)</td>
+<td class="gt_row gt_center" headers="stat_4">73 (1.3%)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Moderada</td>
+<td class="gt_row gt_center" headers="stat_1">47 (0.9%)</td>
+<td class="gt_row gt_center" headers="stat_2">52 (0.9%)</td>
+<td class="gt_row gt_center" headers="stat_3">38 (0.7%)</td>
+<td class="gt_row gt_center" headers="stat_4">58 (1.0%)</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Alta</td>
+<td class="gt_row gt_center" headers="stat_1">44 (0.8%)</td>
+<td class="gt_row gt_center" headers="stat_2">25 (0.5%)</td>
+<td class="gt_row gt_center" headers="stat_3">31 (0.6%)</td>
+<td class="gt_row gt_center" headers="stat_4">46 (0.8%)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Ext. Alta</td>
+<td class="gt_row gt_center" headers="stat_1">25 (0.5%)</td>
+<td class="gt_row gt_center" headers="stat_2">28 (0.5%)</td>
+<td class="gt_row gt_center" headers="stat_3">31 (0.6%)</td>
+<td class="gt_row gt_center" headers="stat_4">32 (0.6%)</td>
+</tr>
+</tbody>
+<tfoot><tr class="gt_footnotes odd">
+<td colspan="5" class="gt_footnote">
+<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span> n (%)</td>
+</tr></tfoot>
+</table>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ciclo_petrodependencia</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">perc_dependencia</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">aes</span><span class="op">(</span>fill <span class="op">=</span> <span class="va">ciclo</span>, y <span class="op">=</span> <span class="va">perc_dependencia</span>, x <span class="op">=</span> <span class="va">grau_dependencia</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_boxplot</span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#0c3547"</span>, alpha <span class="op">=</span> <span class="fl">0.85</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">scale_fill_manual</span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"2005-2008"</span> <span class="op">=</span> <span class="st">"#1a6988"</span>,</span>
+<span>    <span class="st">"2009-2012"</span> <span class="op">=</span> <span class="st">"#0c3547"</span>,</span>
+<span>    <span class="st">"2013-2016"</span> <span class="op">=</span> <span class="st">"#c17f24"</span>,</span>
+<span>    <span class="st">"2017-2020"</span> <span class="op">=</span> <span class="st">"#b54a2e"</span></span>
+<span>  <span class="op">)</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">theme</span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span>,</span>
+<span>        axis.text.x <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>angle <span class="op">=</span> <span class="fl">15</span>, hjust <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span>x <span class="op">=</span> <span class="st">""</span>, fill <span class="op">=</span> <span class="st">""</span>, y <span class="op">=</span> <span class="st">"% de royalties na receita"</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Distribuição dos graus de petrodependência por ciclo político"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" loading="lazy" width="1050" alt="Distribuição dos graus de petrodependência por ciclo político"></a></p>
+<figcaption>Distribuição dos graus de petrodependência por ciclo político</figcaption></figure>
+</div>
+</div>
+</div>
+<p>O boxplot por categoria e ciclo permite uma leitura intuitiva: dentro de cada grau de dependência, como a intensidade variou entre os quatro períodos? Alguns municípios de dependência alta no ciclo 2009–2012 passaram a graus menores no ciclo 2013–2016, mas a maioria ficou no mesmo grau ou subiu.</p>
+</section><section id="a-crise-reclassificou-poucos-municípios" class="level2" data-number="3.12"><h2 data-number="3.12" class="anchored" data-anchor-id="a-crise-reclassificou-poucos-municípios">
+<span class="header-section-number">3.12</span> A crise reclassificou poucos municípios</h2>
+<p>Seria de esperar que a queda dos pagamentos em 2015 e 2016 rebaixasse muitos municípios de grau. Não foi o que aconteceu. Do ciclo 2009–2012 para o 2013–2016, 117 municípios subiram de grau e 57 desceram. A média de quatro anos suaviza o choque, e o ciclo da crise começa com dois anos de pagamentos altos. Por isso os capítulos seguintes não usam a mudança de grau entre ciclos como variação: o capítulo 4 usa a dose medida antes do choque, na janela 2009–2013, e a queda dos pagamentos depois dela.</p>
+<p>Essa queda também não atingiu todos. Dos 62 municípios de dependência alta ou extremamente alta na janela 2009–2013, 20 receberam mais petro-rendas por habitante, em reais, na média de 2016–2020 do que na de 2009–2013. Para o grupo inteiro, a mediana da razão entre os dois períodos é de 0,71. Maricá é o caso mais visível: os pagamentos da ANP subiram de R$ 49 milhões em 2009 para R$ 256 milhões em 2013 e R$ 382 milhões em 2014, ficaram em R$ 417 milhões em 2016 e chegaram a R$ 1.829.615 milhões em 2018, quando equivaliam a 71,5% da receita. A dose mede a exposição antes do choque, e não a perda que cada município sofreu depois dele.</p>
+</section><section id="conclusão" class="level2" data-number="3.13"><h2 data-number="3.13" class="anchored" data-anchor-id="conclusão">
+<span class="header-section-number">3.13</span> Conclusão</h2>
+<p>A contribuição central deste capítulo é metodológica: a construção de uma variável que capta petrodependência como <strong>grau de exposição crônica</strong>, e não como evento binário. A distinção importa substantivamente. Municípios que receberam royalties apenas em anos de preços excepcionalmente altos são muito diferentes daqueles que estruturaram seus orçamentos em torno das petro-rendas ao longo de quatro mandatos consecutivos — e qualquer análise que os trate como equivalentes perderá precisamente a variação mais informativa para entender os efeitos políticos e fiscais dos royalties. O agrupamento em seis categorias calculadas por ciclos de quatro anos — coincidindo com mandatos eletivos — captura dependência estrutural, não flutuações conjunturais de preço.</p>
+<p>Os dados mostram uma distribuição muito concentrada. Em 16 anos, a ANP pagou aos municípios R$ 167 bilhões, e dez deles ficaram com 51% desse valor; o Gini entre todos os municípios nunca ficou abaixo de 0,983. A concentração segue a posição dos campos em relação à costa e as regras legais que definem os beneficiários. O numerador da dose depende, portanto, da geologia e da lei, e não de decisões dos gestores. O denominador é outra coisa: a receita depende também da arrecadação e do crédito que a prefeitura busca, e a classificação muda pouco quando se usa a receita corrente no lugar da orçamentária.</p>
+<p>A crise não reclassificou os municípios em massa, porque a média de quatro anos amortece a queda de 2015 e 2016. A variação que os capítulos seguintes usam é outra: a dose medida antes do choque, combinada com a queda dos pagamentos que veio depois. Essa queda chegou à maioria dos municípios de dose alta, mas não a todos, e quase um terço deles recebeu mais depois da crise do que antes.</p>
+</section><section id="síntese-do-capítulo" class="level2" data-number="3.14"><h2 data-number="3.14" class="anchored" data-anchor-id="síntese-do-capítulo">
+<span class="header-section-number">3.14</span> Síntese do capítulo</h2>
+<p>A contribuição central deste capítulo é a construção de uma variável que capta petrodependência como grau de exposição crônica — não como evento binário — e que será usada como variável explicativa central nos capítulos seguintes. A distribuição é muito concentrada: Gini acima de 0,98 entre todos os municípios e 51% dos R$ 167 bilhões pagos pela ANP em 16 anos com dez beneficiários. Quem recebe depende da geologia e da lei, o que protege o numerador da dose de decisões dos gestores. A variação que a análise causal usa é a dose medida antes de 2014 combinada com a queda dos pagamentos a partir de 2015, que atingiu a maioria dos municípios de dose alta, mas não todos.</p>
+
+
+</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script><nav class="page-navigation" aria-label="Página"><div class="nav-page nav-page-previous">
+      <a href="./02-revisao-literatura.html" class="pagination-link" aria-label="Revisão da Literatura">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Revisão da Literatura</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./04-gastos-sociais-sus.html" class="pagination-link" aria-label="Royalties e Saúde nos Municípios Brasileiros">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Royalties e Saúde nos Municípios Brasileiros</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p><em>Petro-rendas e Política Local</em> — UENF/FAPERJ (APQ1/2019)</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://osf.io/zjymd/">OSF</a></p>
+</div>
+  </div>
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

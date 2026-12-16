@@ -1,0 +1,16 @@
+# Dados não vão para o repositório (ver README_DADOS.md)
+/DADOS/
+/dados/
+/ANALISE/
+/saidas/
+*.csv
+*.rds
+*.RDS
+*.rda
+*.Rda
+.quarto/
+*_cache/
+.Rproj.user
+.Rhistory
+.RData
+__pycache__/

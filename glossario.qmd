@@ -1,0 +1,169 @@
+---
+title: "Glossário"
+---
+
+Este glossário reúne os principais termos técnicos utilizados ao longo do livro, com definições acessíveis para o leitor não especializado.
+
+---
+
+**Accountability eleitoral**
+Mecanismo pelo qual os cidadãos avaliam seus representantes em eleições e os recompensam (reelegendo) ou punem (não reelegendo) com base no desempenho no cargo. A possibilidade de reeleição é o principal incentivo para que governantes busquem boas políticas públicas.
+
+---
+
+**Análise comparada subnacional**
+Abordagem metodológica que compara unidades subnacionais — estados, municípios, províncias — dentro de um mesmo país, controlando fatores institucionais comuns (como a Constituição Federal) e permitindo variação nas variáveis de interesse.
+
+---
+
+**ANP (Agência Nacional do Petróleo)**
+Autarquia federal brasileira responsável por regular a indústria do petróleo, gás natural e biocombustíveis, incluindo a fiscalização da produção e a determinação dos valores das compensações financeiras.
+
+---
+
+**Bacia de Campos**
+Região geológica submarina ao largo da costa do norte do Estado do Rio de Janeiro, responsável pela maior parte da produção de petróleo offshore do Brasil. Seus royalties beneficiam principalmente os municípios do Norte Fluminense.
+
+---
+
+**CIDE (Contribuição de Intervenção no Domínio Econômico)**
+Tributo federal incidente sobre a importação e comercialização de petróleo. Parte de sua arrecadação é redistribuída a estados e municípios.
+
+---
+
+**Ciclo político-orçamentário** (*Political Business Cycle*)
+Teoria que prevê que governantes manipulam a política econômica e os gastos públicos próximo às eleições para aumentar suas chances de reeleição. Existe evidência mista para o Brasil — o efeito existe, mas varia com o tipo de gasto e o contexto político.
+
+---
+
+**COFINS-Petróleo**
+Contribuição Social sobre Faturamento incidente sobre a receita da exploração de petróleo, redistribuída ao FUNDES.
+
+---
+
+**Concessão**
+Regime jurídico de exploração de petróleo no qual a empresa paga royalties e participações especiais ao Estado e tem propriedade sobre o petróleo produzido após o pagamento dessas compensações. Vigou no Brasil desde 1997 até a criação da Partilha de Produção para o pré-sal em 2010.
+
+---
+
+**Discricionariedade fiscal**
+Grau de liberdade que um governante tem para alocar recursos orçamentários. Maior discricionariedade permite ao prefeito direcionar gastos para áreas com maior retorno eleitoral.
+
+---
+
+**Doença Holandesa** (*Dutch Disease*)
+Fenômeno econômico pelo qual a abundância de recursos naturais (como petróleo) causa apreciação da moeda local, tornando exportações de outros setores menos competitivas e inibindo a industrialização. O nome remete à Holanda, que experimentou este efeito após a descoberta de gás natural nos anos 1960.
+
+---
+
+**FINBRA / SICONFI**
+Bases de dados do Tesouro Nacional com as finanças dos municípios brasileiros. FINBRA (Finanças do Brasil) foi substituída pelo SICONFI (Sistema de Informações Contábeis e Fiscais do Setor Público Brasileiro) a partir de 2013.
+
+---
+
+**Fragmentação parlamentar**
+Medida da diversidade partidária em uma câmara legislativa. Alta fragmentação significa que muitos partidos têm representação e nenhum possui maioria. Calculada pelo índice de Laakso-Taagepera ou pelo índice de Herfindahl-Hirschman invertido.
+
+---
+
+**FUNDES (Fundo Social)**
+Fundo criado pela Lei 12.351/2010 para receber a parcela da União nas receitas do pré-sal, com foco em investimentos em educação e saúde.
+
+---
+
+**GLMER / GLM de efeitos mistos**
+Modelo estatístico de regressão logística que inclui tanto efeitos fixos (variáveis explicativas comuns) quanto efeitos aleatórios (variação entre grupos, como ciclos eleitorais e estados federativos). Utilizado no Capítulo 5 para analisar a reeleição em municípios petrodependentes.
+
+---
+
+**HGPE (Horário Gratuito de Propaganda Eleitoral)**
+Tempo de televisão gratuito garantido por lei a partidos políticos durante campanhas eleitorais, distribuído proporcionalmente à representação do partido na Câmara dos Deputados. É um dos principais recursos de campanha disponíveis aos candidatos.
+
+---
+
+**Índice de Gini**
+Medida de desigualdade que varia de 0 (igualdade perfeita) a 1 (desigualdade máxima). Utilizado neste livro para medir a distribuição desigual dos royalties entre os municípios brasileiros.
+
+---
+
+**Lei 12.858/2013**
+Lei que destina 75% das receitas de royalties e participações especiais de contratos celebrados a partir de 3 de dezembro de 2012 à educação e 25% à saúde, em acréscimo ao mínimo constitucional (art. 4º). Não inclui os royalties na base de cálculo do piso da EC 29.
+
+---
+
+**Marco Regulatório do Petróleo**
+Conjunto de leis que regula a exploração do petróleo no Brasil. O marco de 1997 (Lei 9.478) criou a ANP e o regime de concessão. O marco de 2010 (Leis 12.351 e 12.276) criou a Pré-Sal Petróleo S.A. (PPSA) e o regime de partilha de produção para o pré-sal.
+
+---
+
+**NEP (Número Efetivo de Partidos)**
+Indicador que mede quantos partidos competem de forma relevante em uma eleição, ponderando pelo tamanho de cada um. Formulado por Laakso e Taagepera (1979). Um NEP = 2 indica bipartidismo efetivo; NEP = 5 indica cinco partidos com peso equivalente.
+
+---
+
+**NOBs (Normas Operacionais Básicas do SUS)**
+Normas editadas pelo Ministério da Saúde que definem as responsabilidades de cada nível de governo na gestão do Sistema Único de Saúde. As NOBs de 1996 e 2001 expandiram as responsabilidades municipais na atenção básica à saúde.
+
+---
+
+**OLS (Ordinary Least Squares)**
+Método de estimação de regressão linear que minimiza a soma dos quadrados dos resíduos. Utilizado no Capítulo 8 para analisar os impactos da petrodependência sobre indicadores políticos.
+
+---
+
+**OSF (Open Science Framework)**
+Plataforma internacional de ciência aberta para o depósito de dados, códigos e materiais de pesquisa. O projeto mantém no OSF os PDFs e materiais de divulgação ([https://osf.io/zjymd/](https://osf.io/zjymd/)); o código e os scripts que reconstroem os bancos estão no GitHub ([github.com/moraespeixoto/petro-rendas-politica-local](https://github.com/moraespeixoto/petro-rendas-politica-local)), e os dados primários são obtidos nas fontes públicas citadas.
+
+---
+
+**Partilha de Produção**
+Regime jurídico criado para a exploração do pré-sal, no qual o Estado mantém propriedade sobre todo o petróleo produzido e paga à empresa exploradora seus custos de produção mais uma parcela dos lucros. Ao contrário da concessão, garante que uma parcela maior dos recursos petrolíferos fique com o Estado.
+
+---
+
+**Participações Especiais**
+Compensação financeira adicional paga pelas empresas de petróleo ao Estado quando a produção de um campo supera determinado volume. Complementa os royalties e é reservada para grandes campos produtores.
+
+---
+
+**Petrodependência**
+Situação em que um município depende das receitas de royalties de petróleo para equilibrar seu orçamento. Neste livro, é medida como o percentual da receita orçamentária total proveniente de royalties e participações especiais.
+
+| Grau | % Royalties na receita |
+|------|----------------------|
+| Insignificante | ≤ 1% |
+| Independente | 1% – 5% |
+| Baixa dependência | 5% – 10% |
+| Moderada dependência | 10% – 15% |
+| Alta dependência | 15% – 25% |
+| Extremamente alta dependência | ≥ 25% |
+
+---
+
+**Petro-rentismo**
+Fenômeno pelo qual a riqueza de uma nação ou município deriva predominantemente de rendas de recursos naturais (como o petróleo), em vez de atividade econômica produtiva. O termo tem origem no conceito econômico de "renda" (ou *rent*) — retorno obtido sem proporcional esforço produtivo.
+
+---
+
+**Pré-sal**
+Camada de petróleo localizada abaixo de uma espessa camada de sal no fundo do mar, ao longo da costa brasileira. As reservas do pré-sal foram descobertas em 2007 e representam uma das maiores descobertas de petróleo do mundo nas últimas décadas.
+
+---
+
+**Regressão logística**
+Técnica estatística utilizada quando a variável de interesse é binária (ex: reeleito/não reeleito). O modelo estima a probabilidade do evento ocorrer em função de um conjunto de variáveis explicativas.
+
+---
+
+**Royalties do petróleo**
+Compensações financeiras pagas pelas empresas de petróleo ao Estado pelo uso de recursos naturais não renováveis pertencentes à União. Calculados como percentual do valor da produção, são distribuídos entre União, estados e municípios conforme critérios estabelecidos em lei.
+
+---
+
+**SUS (Sistema Único de Saúde)**
+Sistema público de saúde criado pela Constituição de 1988, que garante atendimento universal e gratuito a todos os brasileiros. É financiado pelos três níveis de governo e gerido de forma descentralizada — com papel central dos municípios na atenção básica.
+
+---
+
+**Volatilidade eleitoral**
+Medida da transferência de votos entre partidos de uma eleição para a outra. Alta volatilidade indica que o eleitorado muda frequentemente de escolha, sinalizando fraco enraizamento dos partidos.

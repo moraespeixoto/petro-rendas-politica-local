@@ -1,0 +1,35 @@
+caminho_esperado_pelo_qmd	alvo_real	bytes	md5	origem
+~/osf_petro_rendas_faperj/bancos_base/banco_relatorio.Rda	~/dados_municipais/PETRO_RENDAS/banco_relatorio.Rda	11464383	bc701abf9b1272274ca6681fb3817432	FINBRA/SICONFI + royalties (banco original de 2024)
+~/osf_petro_rendas_faperj/bancos_base/socioeconomicas.sav	~/codigos_dissertacao_completos/banco_de_dados/bancos_base/pastas_fontes_de_dados_demograficas/socioeconomicas.sav	575380	eacd7eec489fed7eeed925bb5725b934	cópia íntegra (a de dados_municipais/28_BANCO... está corrompida)
+~/osf_petro_rendas_faperj/Petrorendas_reeleicao/bd_reeleicao.Rda	~/dados_municipais/REELEICAO/bd_reeleicao.Rda	70462	58e71ff1962ad54931d7a5a079020522	situação do prefeito 2000-2020 (TSE)
+~/osf_petro_rendas_faperj/bancos_base/estado.Rda	~/osf_petro_rendas_faperj/bancos_base/estado.Rda	1484962	98bc7243f6611609f25317e74d0b4644	RECONSTRUÍDO: geobr::read_state(2020)
+~/osf_petro_rendas_faperj/bancos_base/mapa_royalties.Rda	~/osf_petro_rendas_faperj/bancos_base/mapa_royalties.Rda	289482758	3fcb4b67fa7b22614ec5fce4bbfd7cd1	RECONSTRUÍDO: banco_relatorio + geobr::read_municipality(2020)
+~/osf_petro_rendas_faperj/bancos_base/pref_eleitos.Rda	~/osf_petro_rendas_faperj/bancos_base/pref_eleitos.Rda	555685	55f9452db48220fc9b0f2ec2ed07691f	RECONSTRUÍDO: eleitos 2004-2020 (HD petro_rendas)
+~/osf_petro_rendas_faperj/bancos_base/banco_modelo.Rda	~/osf_petro_rendas_faperj/bancos_base/banco_modelo.Rda	719624	99011843f08724420fe2ec75dd52e463	RECONSTRUÍDO: ver reconstrucao/construir_banco_modelo.R
+~/osf_petro_rendas_faperj/artigo_vertice/bancos/mapa_rj_2024.Rda	~/impactos_politicos_petrodependencia/Dados_brutos/mapa_rj_2024.Rda	257925	2aedace47c4dd9770fc5deb06c1fd9c4	mapa RJ 2024
+~/osf_petro_rendas_faperj/Relatorio Faperj/HGPE/banco-HGPE.csv	historico/relatorio_faperj_html/HGPE/banco-HGPE.csv	13051	6987864383887eaacef6ed5ac2d0c7d7	repo
+~/osf_petro_rendas_faperj/Relatorio Faperj/HGPE/disputas.csv	historico/relatorio_faperj_html/HGPE/disputas.csv	76	dac1a4202ef47c4c44ae632c89f9c36b	repo
+~/osf_petro_rendas_faperj/Relatorio Faperj/HGPE/dt_campos.Rda	historico/relatorio_faperj_html/HGPE/dt_campos.Rda	1000	77cb6445ee3699415cf28e37bbb0ffed	repo
+~/osf_petro_rendas_faperj/Relatorio Faperj/HGPE/banco_intencao.csv	historico/relatorio_faperj_html/HGPE/banco_intencao.csv	2175	aeb6399079421774e9f9371855bfe01f	repo
+~/osf_petro_rendas_faperj/Relatorio Faperj/HGPE/banco_familia.csv	historico/relatorio_faperj_html/HGPE/banco_familia.csv	1152	31c3ec0d9279fe61bae34947c6f02490	repo
+~/osf_petro_rendas_faperj/Relatorio Faperj/HGPE/tempo_tv.xlsx	historico/relatorio_faperj_html/HGPE/tempo_tv.xlsx	10271	569fd68d2790892be2be2f0dd85e6ff0	repo
+DADOS/PNUD_Atlas_municipal.Rda	~/dados_municipais/SOCIODEMOCRAFICAS/PNUD_Atlas_municipal.Rda	7523661	f8cc4ba62237000b5ee4d62fc247fcb6	PNUD Atlas 1991/2000/2010
+DADOS/banco_relatorio.Rda	~/dados_municipais/PETRO_RENDAS/banco_relatorio.Rda	11464383	bc701abf9b1272274ca6681fb3817432	cópia para o cap. 4
+DADOS/DADOS/processed/egestor_atencao_basica_municipio_ano.RDS	~/ideologia_hesitacao_vacinal/DADOS/processed/egestor_atencao_basica_municipio_ano.RDS	897474	10b10edc0588fb3318b6f5b863ae7151	e-Gestor APS (projeto doador de 2026)
+DADOS/DADOS/processed/mortalidade_infantil_municipio_ano.RDS	~/ideologia_hesitacao_vacinal/DADOS/processed/mortalidade_infantil_municipio_ano.RDS	704232	083cf83da1e6956785bc8617692cdc8f	SIM/SINASC (projeto doador)
+DADOS/DADOS/processed/sih_hosp_csap_municipio_ano.RDS	~/ideologia_hesitacao_vacinal/DADOS/processed/sih_hosp_csap_municipio_ano.RDS	1404284	8df1f5785c1e3fd99ef2e60407e978bc	SIH-SUS CSAP (projeto doador)
+DADOS/DADOS/processed/sim_mortalidade_csap_municipio_ano.RDS	~/ideologia_hesitacao_vacinal/DADOS/processed/sim_mortalidade_csap_municipio_ano.RDS	1232812	f0ab83c657ee87dcc38b999d3fe7e4d8	SIM CSAP (projeto doador)
+DADOS/DADOS/processed/cnes_oferta_aps_municipio_ano.RDS	~/ideologia_hesitacao_vacinal/DADOS/processed/cnes_oferta_aps_municipio_ano.RDS	2042728	191a7d74a1a6db46d652075f8b07577f	CNES (projeto doador)
+DADOS/DADOS/processed/ieps_workforce_municipio_ano.RDS	~/ideologia_hesitacao_vacinal/DADOS/processed/ieps_workforce_municipio_ano.RDS	1253753	e196046c926baf7119eeae8eb7711170	IEPS força de trabalho (projeto doador)
+DADOS/DADOS/processed/vacinas_completas.RDS	~/ideologia_hesitacao_vacinal/DADOS/processed/vacinas_completas.RDS	5252487	75ca74fe7cd0b4a4503b63f3c1bfe251	SI-PNI (projeto doador)
+~/impactos_politicos_petrodependencia/Dados_brutos/unificado_royalties_receitas.Rda	~/impactos_politicos_petrodependencia/Dados_brutos/unificado_royalties_receitas.Rda	871897	5e574da5edde9ce38246095bb2f7632f	cap. 8
+~/impactos_politicos_petrodependencia/Dados_brutos/resultados_finais_2024_rj.Rda	~/impactos_politicos_petrodependencia/Dados_brutos/resultados_finais_2024_rj.Rda	2047600	b55e854a42087c19fb503c71c62f8e62	cap. 8
+~/impactos_politicos_petrodependencia/Dados_brutos/ABS_98_24_pop_mun.Rda	~/impactos_politicos_petrodependencia/Dados_brutos/ABS_98_24_pop_mun.Rda	28054579	9be4cb9950dd4c2c31d923d537a5afe0	cap. 8
+~/impactos_politicos_petrodependencia/Dados_brutos/nep_96_24.Rda	~/impactos_politicos_petrodependencia/Dados_brutos/nep_96_24.Rda	2076959	679f9755591eed41ec3e5090d75204bc	cap. 8
+~/impactos_politicos_petrodependencia/Dados_brutos/fragmentacao_geral.Rda	~/impactos_politicos_petrodependencia/Dados_brutos/fragmentacao_geral.Rda	215682	9574a7249705bb6ce122d218b8727965	cap. 8
+DADOS/serie_s3/royalties_municipio_ano.csv	DADOS/serie_s3/royalties_municipio_ano.csv	3552490	a64fd2952dd152a43ccf0f0f7065e449	GERADO por R/dados/0*.R (série S3, Fase 1 da correção 2; 13/12/2026)
+DADOS/serie_s3/pe_municipio_ano.csv	DADOS/serie_s3/pe_municipio_ano.csv	34128	6662b5edc503da4991a8a75261b5bac3	GERADO por R/dados/0*.R (série S3, Fase 1 da correção 2; 13/12/2026)
+DADOS/serie_s3/receita_municipio_ano.csv	DADOS/serie_s3/receita_municipio_ano.csv	8138580	ff557b9f0ff1ed717c961b912253add1	GERADO por R/dados/0*.R (série S3, Fase 1 da correção 2; 13/12/2026)
+DADOS/serie_s3/serie_s3.csv	DADOS/serie_s3/serie_s3.csv	11175495	e5f95d1edf02bbcf15ee54e5e7cd0650	GERADO por R/dados/0*.R (série S3, Fase 1 da correção 2; 13/12/2026)
+DADOS/banco_modelo.Rda	DADOS/banco_modelo.Rda	1302479	6502cfa7d68ee2c6cdd26ed287ad035d	GERADO por reconstrucao/construir_banco_modelo.R a partir da série S3 (Fase 1 da correção 2; 14/12/2026: tratamento grau_alto e robustez grau_ext_alto; dose pré-eleitoral, NEP anterior e concorreu para o cap. 5)
+DADOS/objetos/csap_municipio_ano.csv	DADOS/objetos/csap_municipio_ano.csv	1955276	2593ebb281c39435ba63373e78664e95	GERADO por R/dados/10_csap_bd.R (SIH e SIM da Base dos Dados, 2009-2020; 15/12/2026)

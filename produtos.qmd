@@ -1,0 +1,46 @@
+---
+title: "Produtos Científicos"
+---
+
+Este projeto de pesquisa resultou em uma produção científica significativa, contribuindo para o avanço do conhecimento sobre o comportamento estratégico de atores políticos locais em contextos de abundância e restrição fiscal, com ênfase nas decisões de gasto público e seus efeitos sobre a competição eleitoral.
+
+A investigação proporcionou desdobramentos empíricos e teóricos relevantes, refletidos em publicações que abordam diferentes dimensões do problema analítico central: os determinantes da reeleição de prefeitos, os efeitos políticos da dependência de royalties do petróleo, e a provisão de políticas públicas em contextos de crise.
+
+## Formação acadêmica
+
+- **Supervisão de estágio pós-doutoral** — Renato Barreto de Souza, Programa de Pós-Graduação em Sociologia Política da UENF
+- **Orientação de dissertação de mestrado** — Rafael Soares Sales
+- **Orientações de Iniciação Científica**:
+  1. João Gabriel Pessanha Leal
+  2. Larissa Martins Marques
+  3. Matheus Harduim
+  4. Myllena Peres
+  5. Davi Athaydes Leite
+  6. Bruna Gomes de Oliveira
+
+## Artigos publicados
+
+**PEIXOTO, V. M.; LEAL, J. G.; SOUZA, R. B.; MACHADO, M. V. H.** (2022). Uma análise dos determinantes da reeleição de prefeitos nos municípios brasileiros em 2016. *Agenda Política*, 9, 86–117. <https://doi.org/10.31990/agenda.2021.3.3>
+
+**SOUZA, R. B.; LEAL, J. G.** (2023). Reeleição de prefeitos no Brasil: um balanço bibliográfico. *Terceiro Milênio – Revista Crítica de Sociologia e Política*, 20, 118–146. <https://revistaterceiromilenio.uenf.br/index.php/rtm/article/view/241>
+
+**PEIXOTO, V. M.; OLIVEIRA, B. G.; LEITE, D. A.** (2025). Impactos políticos da Petrodependência nos municípios fluminenses. *Revista Vértices*. (Aceito para publicação)
+
+## Capítulos de livro
+
+**PEIXOTO, V.; LEAL, J. G. R. P.; MARQUES, L. M.** Disputa entre herdeiros: a eleição de 2020 em Campos dos Goytacazes. In: Felipe Borba e Argelina Cheibub Figueiredo (Org.). *Política local no estado do Rio de Janeiro: disputa partidária e comportamento político nas eleições municipais de 2020*. Rio de Janeiro: EdUERJ, 2022. v. 1, p. 1–391.
+
+**PEIXOTO, V.** (2022). O ocaso Fluminense: partidos e competição eleitoral no Rio de Janeiro. In: Denise Paiva; Pedro A. Pietrafesa (Org.). *Sistemas Partidários, Partidos e Eleições 1998–2018*. Goiânia: Ed. da PUC Goiás, 2022. v. 1.
+
+## Monografias
+
+**LEAL, João Gabriel Ribeiro Pessanha.** (2019). *Rendas Petrolíferas e o SUS: O Impacto Da Crise Econômica No Provimento Do Sistema Único de Saúde Nos Municípios Do Estado Do Rio de Janeiro (2013–2017)*. Monografia (Bacharelado em Administração Pública) — UENF, Campos dos Goytacazes, RJ.
+
+## Dados e replicabilidade
+
+Todos os dados e scripts de análise desta pesquisa estão disponíveis publicamente em:
+
+- **OSF**: <https://osf.io/zjymd/> — PDFs e materiais de divulgação; scripts que reconstroem os bancos no GitHub
+- **GitHub** ([github.com/moraespeixoto/petro-rendas-politica-local](https://github.com/moraespeixoto/petro-rendas-politica-local)) — scripts de análise e manifesto de dados
+
+Em conformidade com os princípios de **Ciência Aberta** [@King_Keohane_Verba_2021], todos os procedimentos aqui descritos são replicáveis por qualquer pesquisador com acesso ao R e aos dados públicos indicados.

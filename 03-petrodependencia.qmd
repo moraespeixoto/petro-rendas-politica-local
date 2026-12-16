@@ -1,0 +1,355 @@
+---
+title: "Petrodependência: Conceito e Mensuração"
+---
+
+```{r setup-numeros, include=FALSE}
+source("R/00_numeros.R")
+```
+
+
+Como medir se um município depende *demais* do petróleo? A resposta a essa pergunta define o instrumento analítico central de todo o livro. Este capítulo a constrói em três etapas. A primeira distingue royalties de participações especiais e explica como a legislação brasileira determina quem recebe quanto. Quem recebe depende da geologia e da lei, não do mérito da gestão; o orçamento que serve de denominador, porém, depende também das escolhas da prefeitura. A segunda documenta a geometria da distribuição: entre `r numeros$c3_ano_ini` e `r numeros$c3_ano_fim`, a ANP pagou aos municípios R$ `r fmt(numeros$royalties_bi, 0)` bilhões em royalties e participações especiais, em reais de janeiro de 2023. A concentração é extrema: o Índice de Gini entre todos os municípios nunca ficou abaixo de `r fmt(numeros$gini, 3)`, e os dez maiores recebedores ficaram com `r fmt(numeros$conc_10, 0)`% do total. A terceira operacionaliza a petrodependência em seis graus de intensidade, calculados por ciclos de quatro anos coincidentes com os mandatos eletivos, de modo a capturar exposição crônica e não flutuações pontuais do preço do barril. Essa variável de dose será o tratamento em todos os capítulos empíricos seguintes.
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código (carregamento de pacotes e dados)"
+#| include: false
+
+pacman::p_load("tidyverse", "janitor", "ggthemes", "rstatix", "ggstatsplot",
+               "deflateBR", "kableExtra", "geobr", "ineq", "gtsummary")
+
+options(scipen = 9999)
+source("_setup.R")
+source("R/00_tratamento.R")
+serie_s3 <- carregar_serie_s3()
+theme_set(theme_petro())
+
+load("dados/osf/bancos_base/banco_relatorio.Rda")
+load("dados/osf/bancos_base/mapa_royalties.Rda")
+load("dados/osf/bancos_base/estado.Rda")
+
+# Mapas (correção F2 visual): funções do script de figuras e malhas projetadas
+# do mapa nacional. `source()` não renderiza nem grava nada; o runner do arquivo
+# só roda quando ele é executado com Rscript. Os objetos já carregados acima são
+# reaproveitados para não recarregar 289 MB de malha durante o render.
+source("R/figuras/mapas.R")
+# O arquivo mapa_royalties.Rda carrega o objeto com o nome interno
+# `mapa_royalites` (typo gravado no .Rda; é o nome que o chunk antigo do mapa
+# usava). A expressão aceita as duas grafias para não quebrar se o arquivo for
+# regravado com o nome corrigido.
+d_mapas <- prepara_mapas(
+  mapa_roy = if (exists("mapa_royalites", inherits = FALSE)) mapa_royalites else mapa_royalties,
+  banco = banco_relatorio,
+  estado = estado)
+```
+
+## Disponibilidade de dados e replicação
+
+Os scripts R deste capítulo, inclusive os que reconstroem os bancos, estão no repositório do projeto no GitHub: <https://github.com/moraespeixoto/petro-rendas-politica-local>. Os dados primários são públicos nas fontes citadas no texto (ANP, Tesouro Nacional, IBGE); o README de dados descreve o que pode ser redistribuído e o que deve ser obtido na origem.
+
+O capítulo anterior mostrou que a literatura acadêmica é consistente: royalties não se traduzem automaticamente em melhores serviços públicos ou maior bem-estar para os moradores. Mas para testar empiricamente essa hipótese com todos os municípios brasileiros, precisamos antes responder a uma pergunta metodológica fundamental: *como identificar quais municípios são, de fato, dependentes do petróleo?*
+
+Um município que recebeu R$ 10 milhões em royalties pode ser muito dependente ou completamente indiferente a esse valor — tudo depende do tamanho do seu orçamento total. Da mesma forma, um município que recebeu muito petrodinheiro em 2011 (ano de preços altos) mas voltou à normalidade em 2015 não deveria ser tratado da mesma forma que outro cuja receita petrolífera persistiu por quinze anos. Este capítulo constrói a ferramenta analítica central da pesquisa: uma variável de **petrodependência crônica**, calculada em ciclos de quatro anos, que permitirá comparar grupos de municípios nos capítulos seguintes.
+
+## Como os royalties chegam aos municípios
+
+Antes de medir a dependência, é preciso entender o que estamos medindo. O sistema brasileiro de compensação financeira pela exploração de petróleo tem dois componentes com lógicas distintas.
+
+Os royalties são cobrados de todas as empresas produtoras de petróleo e gás como compensação pelo uso de um recurso natural pertencente à União, com alíquotas que variam conforme o contrato, o volume produzido e o tipo de campo. As Participações Especiais, por sua vez, são uma sobretaxa cobrada exclusivamente de campos com grande volume de produção ou alta lucratividade — concentradas, portanto, nos maiores campos do país, o que explica por que a distribuição entre municípios é muito mais desigual do que a dos royalties básicos. Neste trabalho, os dois instrumentos são analisados conjuntamente como "petro-rendas", pois chegam ao orçamento municipal pelos mesmos canais e criam os mesmos incentivos — ou desincentivos — de gestão.
+
+A **Lei 9.478/1997** (Lei do Petróleo) estabelece as regras gerais de distribuição. Para campos *offshore* (marítimos), os maiores beneficiários são os municípios confrontantes — aqueles cuja costa faz frente às plataformas de exploração. Para campos *onshore* (terrestres), os beneficiados são os municípios onde a produção ocorre fisicamente. Isso explica a geografia da concentração: municípios do litoral do Rio de Janeiro, especialmente os da Bacia de Campos, são sistematicamente os maiores beneficiários do país.
+
+Nem toda petro-renda chega ao município pela ANP. Além dos royalties e das participações especiais que a ANP paga diretamente aos municípios confrontantes, produtores e com instalações de embarque, a Lei 7.990/1989 prevê dois canais indiretos. O primeiro é um fundo especial a ser distribuído entre os estados, territórios e municípios (art. 27, § 4º, da Lei 2.004/1953, na redação do art. 7º). O segundo é a cota que cada estado repassa aos seus municípios: 25% da parcela estadual, pelos critérios de distribuição do ICMS (art. 9º). O numerador desta pesquisa cobre só os pagamentos diretos da ANP. Os canais indiretos são pequenos perto deles. Entre 2009 e 2012, os `r format(numeros$c3_fora_anp_mun, big.mark = ".")` municípios sem pagamento direto da ANP que declararam royalties ao Tesouro somaram R$ `r fmt(numeros$c3_fora_anp_bi, 1)` bilhão, em reais de janeiro de 2023; os `r format(numeros$c3_tratados, big.mark = ".")` municípios de dependência alta ou extremamente alta declararam R$ `r fmt(numeros$c3_trat_fin_bi, 1)` bilhões no mesmo período. O grupo de comparação dos capítulos seguintes não é, portanto, um grupo sem petro-rendas: é um grupo em que elas são residuais. O registro desses canais também varia de estado para estado, de modo que um município que aparece com zero nos mapas deste capítulo é um município que não recebeu da ANP, não um que não recebeu nada.
+
+Nesta pesquisa, a petrodependência de um município numa janela de anos é a soma dos royalties e das participações especiais que a ANP lhe pagou, dividida pela soma da sua receita orçamentária líquida de deduções nos mesmos anos. Os anos em que o município não declarou receita ao Tesouro saem do numerador e do denominador, e a janela precisa de pelo menos metade dos anos com receita declarada. O denominador inclui receitas de capital, como operações de crédito, que dependem de decisões da prefeitura. Com a receita corrente líquida no lugar da orçamentária, a janela 2009–2013 classifica `r format(numeros$c3_corr_alta_cor, big.mark = ".")` municípios como de dependência alta ou extremamente alta, contra `r format(numeros$c3_corr_alta_orc, big.mark = ".")` com a receita orçamentária, e `r format(numeros$c3_corr_muda_alta, big.mark = ".")` municípios mudam de lado do corte de `r .limites_petro[4]`%. A classificação adotada é:
+
+| Grau de dependência | Royalties e participações especiais na receita | Interpretação |
+|---|---|---|
+| Insignificante | Até 1% | Royalties irrelevantes para o orçamento |
+| Independente | 1% a 5% | Contribuição marginal, sem efeito estrutural |
+| Baixa dependência | 5% a 10% | Royalties percebidos, mas não determinantes |
+| Moderada dependência | 10% a 15% | Royalties influenciam decisões orçamentárias |
+| Alta dependência | 15% a 25% | Orçamento estruturalmente ancorado no petróleo |
+| Extremamente alta dependência | Acima de 25% | Petróleo domina as finanças municipais |
+
+```{r}
+#| label: escala-limiares
+#| include: false
+# Medição dos limiares (F3): gerada por R/dados/07_escala_limiares.R
+lim <- read.delim("R/dados/saidas/escala_limiares.tsv")
+lim_t <- subset(lim, janela == "2009-2013")
+lim_c <- subset(lim, janela != "2009-2013")
+lim_v <- function(k, col) lim_t[[col]][lim_t$limite == k]
+L <- .limites_petro   # 1, 5, 10, 15, 25: os limites da escala, de R/00_tratamento.R
+```
+
+Os limiares são uma convenção deste livro. Eles não vêm da literatura discutida no capítulo anterior, que não usa esses cortes. São expressos como fração do orçamento porque é essa a grandeza que interessa aqui: quanto da receita desapareceria se as rendas do petróleo secassem. A medição mostra onde cada corte cai entre os municípios que recebem royalties ou participações especiais. Na janela de tratamento, 2009–2013, ficam acima de `r L[4]`% `r lim_v(15, "acima")` dos `r lim_t$recebedores[1]` recebedores, e acima de `r L[5]`% ficam `r lim_v(25, "acima")`. O corte de `r L[5]`% corresponde ao percentil `r fmt(lim_v(25, "percentil_entre_recebedores"), 1)` dos recebedores nessa janela e fica entre os percentis `r fmt(min(lim_c$percentil_entre_recebedores[lim_c$limite == 25]), 1)` e `r fmt(max(lim_c$percentil_entre_recebedores[lim_c$limite == 25]), 1)` nos quatro ciclos políticos, de modo que a escala separa estratos parecidos de recebedores ao longo do tempo. A fronteira de `r L[1]`% é a mais frágil: `r lim_v(1, "a_menos_de_1pp")` recebedores da janela de tratamento ficam a menos de um ponto percentual dela, e a distinção entre os graus Insignificante e Independente deve ser lida com essa ressalva. Um município com 30% de sua receita vinda de royalties, por exemplo, perde 15% do orçamento se o preço do petróleo cair pela metade.
+
+## Distribuição de royalties aos municípios (2005–2020)
+
+Para analisar a distribuição, utilizamos os valores de royalties e participações especiais **deflacionados pelo IPCA para janeiro de 2023**. A deflação é indispensável: comparar R$ 1 bilhão de 2004 com R$ 1 bilhão de 2020 sem corrigir pela inflação seria como comparar quilômetros com quilogramas — os números seriam iguais, mas mediriam coisas diferentes.
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código"
+#| fig-cap: "Royalties e participações especiais pagos pela ANP aos municípios brasileiros (em bilhões de reais de janeiro de 2023, 2005–2020)"
+#| fig-height: 6
+
+source("R/deflator_ipca.R")
+anual_s3 <- dependencia_anual(serie_s3)
+
+anual_s3 |>
+  left_join(deflator_ipca, by = "ano") |>
+  group_by(ano) |>
+  summarise(royalties_municipios = sum(rendas_petroleo * fator_ipca)) |>
+  ggplot() +
+  aes(x = ano, y = royalties_municipios/1000000000)+
+  geom_line(linewidth = 1.5, color = "#0c3547")+
+  geom_point(size = 2.5, color = "#c17f24")+
+  scale_x_continuous(breaks = seq(2005, 2020, 3))+
+  labs(y = "Bilhões de R$ de jan/2023",
+       x = "")
+```
+
+O gráfico mostra três movimentos. De 2005 a 2014, os pagamentos aos municípios passaram de R$ `r fmt(numeros$c3_real_2005, 1)` bilhões para R$ `r fmt(numeros$c3_real_2014, 1)` bilhões, com uma queda em 2009, quando o preço do barril recuou depois da crise financeira de 2008. O choque de preço de 2014 chegou ao caixa dos municípios em 2015, e não em 2014: o barril do tipo Brent caiu de US$ 115 em 19 de junho de 2014 para uma média de US$ 52 em 2015, segundo a agência de energia dos Estados Unidos (EIA), mas os pagamentos de 2014 ainda foram os mais altos até então. Em 2015 eles caíram `r pct_abs(numeros$c3_queda_2015, 0)`, e em 2016 mais `r pct_abs(numeros$c3_queda_2016, 0)`, para R$ `r fmt(numeros$c3_real_2016, 1)` bilhões, o menor valor da série. A recuperação começou em 2017. Em `r numeros$c3_pico_ano`, o total de R$ `r fmt(numeros$c3_real_2018, 1)` bilhões superou o de 2014, de modo que o ponto mais alto da série é posterior à crise. Os capítulos seguintes datam o choque em 2014, ano da queda do preço; o capítulo 4 discute a defasagem entre o preço e a receita.
+
+No total do período, a ANP pagou aos municípios **R$ `r fmt(numeros$royalties_bi, 0)` bilhões** em reais de janeiro de 2023.
+
+## Uma bonança e uma crise: o mesmo experimento natural
+
+A oscilação entre 2004 e 2020 não é apenas um dado estatístico: ela é o **coração metodológico** desta pesquisa. Ao observar como os mesmos municípios se comportaram em momentos radicalmente opostos — com dinheiro sobrando e com dinheiro faltando — podemos testar hipóteses causais sobre o efeito das petro-rendas na gestão pública e nos resultados eleitorais. Em linguagem de ciência política, temos um *experimento natural* em larga escala.
+
+### O mapa da concentração
+
+A distribuição geográfica dos royalties *per capita* mostra um padrão nítido: a riqueza petrolífera se concentra no litoral fluminense e em alguns municípios do Espírito Santo e Rio Grande do Norte, com o resto do país recebendo valores próximos de zero.
+
+```{r}
+#| label: fig-mapa-royalties
+#| code-fold: true
+#| code-summary: "Ver código"
+#| fig-cap: "Distribuição de royalties e participações especiais per capita nos municípios brasileiros, 2020 (R$ de jan/2023). Municípios sem pagamento da ANP em 2020 aparecem em cinza; os cinco maiores valores per capita estão rotulados. Projeção de Albers; classes geométricas de R$ 5, 25, 100, 500 e 1.000 por habitante. Fonte: ANP (royalties e participações especiais pagos aos municípios); IBGE, Censos de 2010 e 2022 (população interpolada para 2020)."
+#| fig-width: 6.1
+#| fig-height: 6.6
+
+mapa_brasil(d_mapas$brasil_a, d_mapas$estado_a)
+```
+
+O mapa mostra que a concentração ocorre entre estados e também dentro deles. Em 2020, a ANP pagou royalties ou participações especiais a `r format(numeros$c3_rj20_receb, big.mark = ".")` municípios fluminenses, e o valor mediano entre eles foi de R$ `r fmt(numeros$c3_rj20_pc_med, 0)` por habitante. Macaé recebeu R$ `r format(numeros$c3_rj20_pc_macae, big.mark = ".")` por habitante. Campos dos Goytacazes, o maior recebedor em valor total, recebeu R$ `r fmt(numeros$c3_rj20_pc_campos, 0)` por habitante, na mesma faixa de municípios do interior como Cambuci (R$ `r fmt(numeros$c3_rj20_pc_cambuci, 0)`) e Itaocara (R$ `r fmt(numeros$c3_rj20_pc_itaocara, 0)`). O valor por habitante depende tanto da regra de distribuição quanto da população, e por isso a análise usa a participação na receita, e não o valor recebido. Uma análise por estado esconderia essa variação.
+
+Entre `r numeros$c3_ano_ini` e `r numeros$c3_ano_fim`, `r format(numeros$recebedores, big.mark = ".")` dos `r format(numeros$municipios, big.mark = ".")` municípios receberam algum pagamento da ANP. Os vinte maiores recebedores ficaram com `r fmt(numeros$conc_20, 0)`% do total, e os dez maiores, com `r fmt(numeros$conc_10, 0)`%. Essa concentração não é acidental: ela decorre diretamente da regra legal de "confrontância" com campos offshore, em que Campos dos Goytacazes, por estar próximo à maior bacia produtora do país, herda naturalmente a maior fatia dos recursos.
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código"
+#| tbl-cap: "Os 20 municípios com maiores royalties e participações especiais acumulados (2005–2020, em bilhões R$ de jan/2023)"
+
+maiores_20 <- anual_s3 |>
+  left_join(deflator_ipca, by = "ano") |>
+  group_by(id_municipio, municipio) |>
+  summarise(total_royalties_bilhoes = sum(rendas_petroleo * fator_ipca)/1000000000) |>
+  ungroup() |>
+  mutate(total_geral = sum(total_royalties_bilhoes, na.rm = T),
+         perc_total = total_royalties_bilhoes/total_geral*100,
+         ranking = rank(total_royalties_bilhoes)) |>
+    arrange(desc(total_royalties_bilhoes)) %>%
+  head(20) |>
+  mutate(perc_acumulado = cumsum(perc_total))
+
+maiores_20 |>
+  select(2, 3, 5, 7) |>
+  kbl(digits = 1,
+      col.names = c("Município", "Total (bilhões R$)", "% do total", "% acumulado")) |>
+  kable_classic(full_width = F)
+```
+
+## Desigualdade na distribuição: o Índice de Gini
+
+Saber que os 10 maiores ficam com metade é uma forma de medir concentração. Mas para acompanhar a evolução da desigualdade ao longo do tempo — se ela está aumentando ou diminuindo — precisamos de uma medida mais precisa.
+
+O Índice de Gini, a medida de desigualdade mais usada na literatura, varia de 0 (distribuição perfeitamente igual) a 1 (concentração absoluta em uma única unidade). Um Gini de `r fmt(numeros$gini, 3)` ou mais indica uma distribuição muito próxima daquela em que um único município recebe tudo. O índice não diz que fração do dinheiro vai para quem; essa leitura está na tabela anterior. Boa parte do Gini vem dos municípios que a ANP não paga, que entram no cálculo com zero. Entre os que recebem, o índice ficou entre `r fmt(numeros$gini_rec_min, 2)` e `r fmt(numeros$gini_rec_max, 2)` ao longo do período, ainda muito alto.
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código"
+#| fig-cap: "Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)"
+#| fig-height: 6
+
+library(ineq)
+
+# todos os municípios, com o zero que a ANP publica para quem não recebe
+gini <- anual_s3 |>
+  group_by(ano) |>
+  summarise(gini = Gini(rendas_petroleo))
+
+ggplot(gini)+
+  aes(x = as_factor(ano), y = gini, group = 1)+
+  geom_line(linewidth = 1.5, color = "#0c3547")+
+  geom_point(size = 2.5, color = "#c17f24")+
+  labs(x = "", y = "Índice de Gini")+
+  coord_cartesian(ylim = c(0.975, 0.995))
+```
+
+Entre todos os municípios, o Gini ficou entre `r fmt(numeros$gini, 3)` e `r fmt(numeros$gini_max, 3)` em todo o período. Ele caiu de `r fmt(numeros$gini_2005, 3)` em 2005 para `r fmt(numeros$gini_2016, 3)` em 2016 e voltou a `r fmt(numeros$gini_2020, 3)` em 2020. As variações são pequenas perto do nível.
+
+## Quem recebe e quem fica de fora
+
+Em 2020, a ANP pagou royalties ou participações especiais a `r format(numeros$c3_receb_2020, big.mark = ".")` dos `r format(numeros$municipios, big.mark = ".")` municípios do país. Os outros `r format(numeros$sem_repasse_2020, big.mark = ".")` não receberam pagamento direto da ANP. Isso não quer dizer que não receberam nada: o fundo especial e a cota estadual chegam a eles por outros caminhos, em valores pequenos. Os pagamentos diretos se concentram em municípios do litoral do Rio de Janeiro, do Espírito Santo e de São Paulo e em municípios produtores do Nordeste.
+
+## Evolução longitudinal da petrodependência
+
+Concentração absoluta não significa que *todos* os beneficiários sejam igualmente dependentes. Um município que recebe R$ 500 milhões em royalties mas tem orçamento de R$ 2 bilhões depende menos do petróleo do que um que recebe R$ 50 milhões com orçamento de R$ 60 milhões.
+
+Por isso, a medida de petrodependência correta é o **percentual das receitas orçamentárias totais** que vem do petróleo — não o valor absoluto recebido. Essa proporção captura a real vulnerabilidade do município: qual seria o rombo no orçamento se os royalties secassem amanhã?
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código"
+#| fig-cap: "Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)"
+#| fig-height: 7
+
+anual_s3 |>
+  filter(perc_petro_anual >= 1) |>
+  ggplot()+
+  aes(x = as_factor(ano), y = perc_petro_anual)+
+  geom_jitter(alpha = 0.25, color = "#1a6988", size = 0.8, position = position_jitter(seed = 42))+
+  geom_boxplot(alpha = 0.7, fill = "#eef1f4", color = "#0c3547", outlier.shape = NA)+
+  labs(x = "",
+       y = "Percentual de royalties na receita (%)")
+```
+
+O boxplot mostra a distribuição do percentual de dependência em cada ano, para municípios que receberam ao menos 1% de royalties. Cada ponto é um município; a caixa representa a mediana e o intervalo interquartil. Dois padrões chamam atenção:
+
+1. **Valores extremos persistentes**: em todos os anos há pelo menos um município com dependência acima de 50% da receita.
+2. **Efeito da crise**: a mediana caiu de `r fmt(numeros$c3_med_2014, 1)`% em 2014 para `r fmt(numeros$c3_med_2016, 1)`% em 2016 e voltou a `r fmt(numeros$c3_med_2020, 1)`% em 2020.
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código"
+#| tbl-cap: "Estatísticas descritivas do percentual de dependência de royalties (municípios com ≥1%)"
+
+(royalties <- as.data.frame(anual_s3) |>
+  filter(perc_petro_anual >= 1) |>
+    group_by(ano) |>
+  get_summary_stats(perc_petro_anual)) |>
+  select(-2, -10) |>
+  kbl(digits = 1) |>
+  kable_classic(full_width = F)
+```
+
+## Construção da variável por ciclos políticos
+
+Um problema metodológico importante: o preço do petróleo oscila de ano para ano. Um município pode ser "extremamente dependente" em 2011 (preço alto) e "moderadamente dependente" em 2015 (preço baixo) — sem que nada tenha mudado na sua estrutura fiscal. Se usarmos dados anuais, estaremos medindo as flutuações do mercado de petróleo, não a dependência estrutural do município.
+
+A solução é calcular a dependência ao longo de **ciclos de quatro anos**, somando os valores de royalties e de receitas totais no período. Isso suaviza as flutuações anuais e captura o que realmente importa: a dependência *crônica*, aquela que persiste por um mandato inteiro de prefeito.
+
+## Por que ciclos de quatro anos?
+
+A escolha de ciclos quadrienais não é arbitrária — ela tem lógica política e econômica.
+
+**Politicamente**: prefeitos brasileiros cumprem mandatos de exatamente quatro anos. Um prefeito que governa com royalties abundantes por quatro anos toma decisões (contratar pessoal, fazer obras, evitar impostos locais) que têm efeitos sobre seu eleitorado e seus sucessores. Faz sentido medir a dependência no mesmo período em que as decisões políticas são tomadas.
+
+**Economicamente**: quatro anos é tempo suficiente para que uma dependência orçamentária se torne estrutural. Uma prefeitura que durante quatro anos consecutivos financiou 30% de seus gastos com royalties terá criado compromissos (salários, contratos, serviços) que não desaparecem no ano seguinte.
+
+Os quatro ciclos analisados são: 2005–2008, 2009–2012, 2013–2016 e 2017–2020 — cobrindo 16 anos e quatro mandatos completos de prefeito.
+
+## A exclusão de Cutias do Amapá
+
+O município de Cutias do Amapá (código IBGE `r .excluidos_padrao`) fica fora das análises de ciclos. Na série anterior deste projeto, montada com os royalties que as prefeituras declaravam ao Tesouro, ele aparecia com um percentual muito alto sobre um orçamento mínimo. Na série atual, a ANP não lhe pagou nada no período, e a exclusão não muda nenhum grupo de tratamento.
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código"
+#| tbl-cap: "Percentual de dependência de royalties por ciclo político (municípios com ≥1%)"
+
+ciclo_petrodependencia <- calcular_dependencia_ciclos(serie_s3) |>
+  dplyr::rename(perc_dependencia = perc_petrodependencia)
+
+as.data.frame(ciclo_petrodependencia) |>
+  group_by(ciclo) |>
+  filter(perc_dependencia >= 1) |>
+  get_summary_stats(perc_dependencia) |>
+  select(-2, -10) |>
+  kbl(digits = 1) %>%
+  kable_classic(full_width = F, html_font = "Cambria")
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código"
+#| fig-cap: "Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)"
+#| fig-height: 8
+
+ciclo_petrodependencia |>
+  filter(perc_dependencia >= 1) |>
+  ggbetweenstats(
+    x = ciclo, y = perc_dependencia,
+    xlab = "Ciclo político", ylab = "% de royalties na receita",
+    ggtheme = theme_petro(),
+    palette  = "default_jama",
+    point.args = list(alpha = 0.3, size = 1.5)
+  )
+```
+
+Os ciclos oscilam menos do que os anos. Entre os municípios com pelo menos `r .limites_petro[1]`%, a mediana da dependência foi de `r fmt(numeros$c3_ciclo_med_0508, 1)`% em 2005–2008, `r fmt(numeros$c3_ciclo_med_0912, 1)`% em 2009–2012, `r fmt(numeros$c3_ciclo_med_1316, 1)`% em 2013–2016 e `r fmt(numeros$c3_ciclo_med_1720, 1)`% em 2017–2020. O número desses municípios cresceu de `r format(numeros$c3_ciclo_n1_0912, big.mark = ".")` no ciclo 2009–2012 para `r format(numeros$c3_ciclo_n1_1316, big.mark = ".")` no ciclo 2013–2016. O ciclo da crise começa com 2013 e 2014, anos de pagamentos altos, e a receita dos municípios também caiu na crise, o que amortece a queda do percentual.
+
+## A variável categórica de petrodependência
+
+Com os ciclos calculados, o passo final é transformar o percentual contínuo em uma variável categórica ordinal. Isso serve a dois propósitos:
+
+1. **Simplificação analítica**: agrupar municípios com graus similares de dependência facilita comparações e visualizações nos capítulos seguintes.
+2. **Identificação de limiares**: as categorias permitem testar se os efeitos sobre gastos sociais e eleições ocorrem *a partir de* determinados graus de dependência — ou seja, se há efeitos de limiar (*threshold effects*).
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código"
+#| tbl-cap: "Distribuição dos municípios por grau de petrodependência e ciclo político"
+
+ciclo_petrodependencia <- ciclo_petrodependencia |>
+  dplyr::mutate(grau_dependencia = categorizar_dependencia(perc_dependencia))
+
+as.data.frame(ciclo_petrodependencia) |>
+   filter(!is.na(perc_dependencia)) |>
+   select(grau_dependencia, ciclo) |>
+   tbl_summary(by = ciclo)
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código"
+#| fig-cap: "Distribuição dos graus de petrodependência por ciclo político"
+#| fig-height: 7
+
+ciclo_petrodependencia |>
+  filter(!is.na(perc_dependencia)) |>
+  ggplot()+
+  aes(fill = ciclo, y = perc_dependencia, x = grau_dependencia) +
+  geom_boxplot(color = "#0c3547", alpha = 0.85)+
+  scale_fill_manual(values = c(
+    "2005-2008" = "#1a6988",
+    "2009-2012" = "#0c3547",
+    "2013-2016" = "#c17f24",
+    "2017-2020" = "#b54a2e"
+  ))+
+  theme(legend.position = "bottom",
+        axis.text.x = element_text(angle = 15, hjust = 1))+
+  labs(x = "", fill = "", y = "% de royalties na receita")
+```
+
+O boxplot por categoria e ciclo permite uma leitura intuitiva: dentro de cada grau de dependência, como a intensidade variou entre os quatro períodos? Alguns municípios de dependência alta no ciclo 2009–2012 passaram a graus menores no ciclo 2013–2016, mas a maioria ficou no mesmo grau ou subiu.
+
+## A crise reclassificou poucos municípios
+
+Seria de esperar que a queda dos pagamentos em 2015 e 2016 rebaixasse muitos municípios de grau. Não foi o que aconteceu. Do ciclo 2009–2012 para o 2013–2016, `r format(numeros$c3_ciclo_sobem, big.mark = ".")` municípios subiram de grau e `r format(numeros$c3_ciclo_descem, big.mark = ".")` desceram. A média de quatro anos suaviza o choque, e o ciclo da crise começa com dois anos de pagamentos altos. Por isso os capítulos seguintes não usam a mudança de grau entre ciclos como variação: o capítulo 4 usa a dose medida antes do choque, na janela 2009–2013, e a queda dos pagamentos depois dela.
+
+Essa queda também não atingiu todos. Dos `r format(numeros$c3_tratados, big.mark = ".")` municípios de dependência alta ou extremamente alta na janela 2009–2013, `r format(numeros$c3_trat_subiram, big.mark = ".")` receberam mais petro-rendas por habitante, em reais, na média de 2016–2020 do que na de 2009–2013. Para o grupo inteiro, a mediana da razão entre os dois períodos é de `r fmt(numeros$c3_trat_razao_med, 2)`. Maricá é o caso mais visível: os pagamentos da ANP subiram de R$ `r fmt(numeros$c3_marica_2009, 0)` milhões em 2009 para R$ `r fmt(numeros$c3_marica_2013, 0)` milhões em 2013 e R$ `r fmt(numeros$c3_marica_2014, 0)` milhões em 2014, ficaram em R$ `r fmt(numeros$c3_marica_2016, 0)` milhões em 2016 e chegaram a R$ `r format(numeros$c3_marica_2018, big.mark = ".")` milhões em 2018, quando equivaliam a `r fmt(numeros$c3_marica_perc_2018, 1)`% da receita. A dose mede a exposição antes do choque, e não a perda que cada município sofreu depois dele.
+
+## Conclusão
+
+A contribuição central deste capítulo é metodológica: a construção de uma variável que capta petrodependência como **grau de exposição crônica**, e não como evento binário. A distinção importa substantivamente. Municípios que receberam royalties apenas em anos de preços excepcionalmente altos são muito diferentes daqueles que estruturaram seus orçamentos em torno das petro-rendas ao longo de quatro mandatos consecutivos — e qualquer análise que os trate como equivalentes perderá precisamente a variação mais informativa para entender os efeitos políticos e fiscais dos royalties. O agrupamento em seis categorias calculadas por ciclos de quatro anos — coincidindo com mandatos eletivos — captura dependência estrutural, não flutuações conjunturais de preço.
+
+Os dados mostram uma distribuição muito concentrada. Em `r format(numeros$c3_n_anos, big.mark = ".")` anos, a ANP pagou aos municípios R$ `r fmt(numeros$royalties_bi, 0)` bilhões, e dez deles ficaram com `r fmt(numeros$conc_10, 0)`% desse valor; o Gini entre todos os municípios nunca ficou abaixo de `r fmt(numeros$gini, 3)`. A concentração segue a posição dos campos em relação à costa e as regras legais que definem os beneficiários. O numerador da dose depende, portanto, da geologia e da lei, e não de decisões dos gestores. O denominador é outra coisa: a receita depende também da arrecadação e do crédito que a prefeitura busca, e a classificação muda pouco quando se usa a receita corrente no lugar da orçamentária.
+
+A crise não reclassificou os municípios em massa, porque a média de quatro anos amortece a queda de 2015 e 2016. A variação que os capítulos seguintes usam é outra: a dose medida antes do choque, combinada com a queda dos pagamentos que veio depois. Essa queda chegou à maioria dos municípios de dose alta, mas não a todos, e quase um terço deles recebeu mais depois da crise do que antes.
+
+## Síntese do capítulo
+
+A contribuição central deste capítulo é a construção de uma variável que capta petrodependência como grau de exposição crônica — não como evento binário — e que será usada como variável explicativa central nos capítulos seguintes. A distribuição é muito concentrada: Gini acima de `r fmt(numeros$gini, 2)` entre todos os municípios e `r fmt(numeros$conc_10, 0)`% dos R$ `r fmt(numeros$royalties_bi, 0)` bilhões pagos pela ANP em `r format(numeros$c3_n_anos, big.mark = ".")` anos com dez beneficiários. Quem recebe depende da geologia e da lei, o que protege o numerador da dose de decisões dos gestores. A variação que a análise causal usa é a dose medida antes de 2014 combinada com a queda dos pagamentos a partir de 2015, que atingiu a maioria dos municípios de dose alta, mas não todos.

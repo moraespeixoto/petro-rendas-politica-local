@@ -1,0 +1,96 @@
+---
+title: "Competição e Sistema Partidário no Rio de Janeiro"
+---
+
+```{r setup-numeros, include=FALSE}
+source("R/00_numeros.R")
+```
+
+
+O Estado do Rio de Janeiro ocupa uma posição singular no sistema político brasileiro: PT e PSDB, que organizaram as disputas presidenciais por mais de duas décadas e construíram bases sólidas em São Paulo e Minas Gerais, nunca conseguiram enraizar-se em terras fluminenses. O que preencheu esse espaço foram grupos regionais e famílias políticas que mudam de sigla sem perder seu eleitorado — um padrão que este capítulo documenta com os indicadores clássicos da ciência política comparada: número efetivo de partidos, volatilidade eleitoral e fragmentação parlamentar. O argumento central é que a petrodependência amplifica essa lógica de concentração: municípios onde os royalties fluem com abundância apresentam menos partidos competitivos, câmaras menos fragmentadas e eleitores menos voláteis — não porque a gestão seja melhor, mas porque os recursos do petróleo blindam o incumbente e desestimulam a entrada de competidores. O capítulo examina também a crise política de 2016–2018 — com dois governadores presos e o colapso fiscal do Estado — como expressão estadual do mesmo mecanismo que os capítulos anteriores documentaram no nível municipal.
+
+*Este capítulo originou-se do artigo: [@peixoto_o_2022].*
+
+O capítulo anterior analisou Campos dos Goytacazes como um laboratório para entender a política petrolífera. Um dos seus achados mais reveladores foi que as disputas locais se organizam não em torno de partidos, mas em torno de **famílias** — Garotinho, Vianna, Barbosa/Diniz. Esse fenômeno não é particular a Campos: é um traço estrutural do sistema político fluminense. Para entendê-lo, é preciso olhar para o nível estadual.
+
+## Por que o Rio de Janeiro é um caso privilegiado?
+
+Uma das características que fazem do Estado do Rio de Janeiro um caso privilegiado de análise é a total fraqueza dos dois principais partidos políticos do Brasil pós-1988. PT e PSDB, que dominaram as disputas presidenciais entre 1994 e 2018 e construíram bases sólidas em São Paulo, Minas Gerais e Rio Grande do Sul, nunca foram capazes de enraizar-se no Rio de Janeiro — seja nas disputas para governador, seja na Assembleia Legislativa (ALERJ), seja nas prefeituras do interior.
+
+Essa ausência não criou um vácuo. No lugar dos grandes partidos nacionais, o sistema fluminense foi preenchido por **partidos de médio porte com fortes lideranças personalizadas**: o PDT de Brizola, o PMDB (hoje MDB) de Garotinho, o PSB, o PL e uma série de partidos que funcionam mais como veículos de candidatos individuais do que como organizações com identidade programática estável.
+
+O resultado é um sistema altamente volátil — no qual os eleitores mudam de partido com frequência — e paradoxalmente estável nas *lideranças*, que migram de partido em partido sem perder suas bases eleitorais pessoais.
+
+A literatura sobre sistemas partidários tem enfatizado as dificuldades do enraizamento partidário na sociedade brasileira. A concepção clássica de Barry Ames e Scott Mainwaring diagnosticou um sistema com partidos fracos, descentralizados e indisciplinados. Pesquisas posteriores mostraram que o comportamento parlamentar federal é mais disciplinado do que parecia [@figueiredo_partidos_1995] — mas isso não elimina a heterogeneidade estadual. Cada estado tem seu próprio subsistema partidário, com lógicas que podem diferir significativamente do quadro nacional. O Estado do Rio de Janeiro é um dos exemplos mais extremos dessa lógica própria: o que organiza a política fluminense não são os partidos, mas grupos regionais, famílias e projetos pessoais.
+
+## O contexto histórico-político do Rio de Janeiro
+
+Para entender o sistema partidário fluminense atual, é necessário situar historicamente suas especificidades. Após a traumática transferência da Capital para Brasília (1960) e a fusão do estado da Guanabara com o estado do Rio de Janeiro em 1975, o Rio viveu décadas de declínio político e econômico relativo. Pesquisadores constataram uma queda abrupta da participação fluminense no Governo Federal a partir do Regime Militar [@Amorim_Santos_2013].
+
+Na década de 1980 e início dos anos 1990, o estado era uma das piores unidades da federação em desempenho econômico, com alto desemprego e violência crescente. A política estadual foi dominada pelos governos PDT de Leonel Brizola (1983–1987; 1991–1994), que construíram uma base eleitoral personalista sem conseguir institucionalizar o partido como força organizadora estável.
+
+A partir dos anos 2000, o estado passou por uma **virada fiscal impulsionada diretamente pelas receitas de petróleo**. O início da produção em larga escala na Bacia de Campos e, posteriormente, no pré-sal transformou as contas públicas estaduais e de vários municípios — mas sem necessariamente fortalecer as instituições políticas.
+
+> *"A organização federativa, nas suas dimensões legal, fiscal e militar, fizeram dos estados as unidades básicas da política brasileira. A oficialização dessas condições e sua transformação em política, chamada de política dos governadores, foi feita por Campos Sales, que preferia chamá-la de política dos estados."* [@Soares_2001, p. 13]
+
+A herança da Primeira República — em que o poder econômico dos estados condicionava o sistema político nacional [@Carvalho_2001] — ressoa na política fluminense contemporânea: o acesso a recursos (petrorendas, cargos, contratos) substitui a identidade partidária como moeda de organização política.
+
+## Indicadores de competição eleitoral
+
+Este capítulo mobiliza quatro indicadores clássicos da ciência política comparada para medir a estrutura da competição. O Número Efetivo de Partidos (NEP) captura quantos partidos efetivamente disputam, ponderando pelo tamanho de cada um — um NEP de 2 indica disputa bipolar, enquanto um NEP de 5 indica cinco partidos com força real. A volatilidade eleitoral, calculada pelo índice de Pedersen, mede a transferência de votos entre partidos de uma eleição para a seguinte: alta volatilidade significa eleitorado que muda de partido com frequência, o que no Rio de Janeiro coincide com a mudança de partido de seus líderes pessoais. A fragmentação parlamentar, medida pelo índice de Rae, avalia a concentração de cadeiras na Assembleia Legislativa — valores próximos a 1 indicam muitos partidos com representação sem maioria clara. Por fim, o índice de desproporcionalidade de Gallagher mede o quanto o sistema eleitoral distorce votos em cadeiras, evidenciando sobre-representações sistemáticas de partidos maiores em sistemas majoritários.
+
+## Principais achados
+
+A análise das disputas partidárias no Estado do Rio de Janeiro nos últimos 20 anos revela um sistema com características singulares no cenário nacional. Os achados podem ser organizados em torno de quatro padrões:
+
+**1. Fraqueza estrutural dos partidos nacionais**
+
+PT e PSDB, que estruturaram a competição presidencial por mais de duas décadas, nunca construíram raízes no Rio de Janeiro. A ausência é explicável historicamente: quando PT e PSDB se fortaleciam no Sudeste (anos 1980–1990), o Rio de Janeiro vivia sob a hegemonia do PDT de Brizola — que ocupou o espaço de centro-esquerda que o PT ocupou em outros estados. O PSDB, de base paulista e mineira, nunca conseguiu se diferenciar suficientemente do PMDB fluminense para criar uma identidade própria no estado.
+
+**2. Alta volatilidade eleitoral**
+
+O eleitorado fluminense é notavelmente instável. A volatilidade eleitoral entre eleições consecutivas está entre as mais altas do Brasil — o que reflete tanto a debilidade do enraizamento partidário quanto a lógica personalista do sistema: quando o líder muda de partido, seu eleitorado o segue.
+
+**3. Fragmentação parlamentar intensa**
+
+O número efetivo de partidos nas disputas para a ALERJ é alto, com muitos partidos de médio porte competindo por cadeiras. O resultado são legislativos muito fragmentados, nos quais maiorias dependem de grandes coalinhamentos inter-partidários e o poder de agenda se concentra no executivo.
+
+**4. Polarização por grupos, não por ideologia**
+
+O espectro político fluminense foi historicamente organizado não pela clivagem esquerda-direita (como no plano nacional), mas por dinâmicas de grupos regionais e famílias políticas. O Capítulo 6 documentou este padrão em Campos dos Goytacazes; ele se repete, com variações, em todo o estado.
+
+## A crise política do Estado (2016–2018)
+
+O Rio de Janeiro vivenciou entre 2016 e 2018 uma das piores crises políticas de uma unidade federativa brasileira na história recente. O estado chegou à situação de não conseguir pagar salários de servidores públicos, custeando o mais básico com empréstimos emergenciais. A Operação Lava Jato e investigações conexas resultaram na prisão do governador Sérgio Cabral (2016) e de seu sucessor Luiz Fernando Pezão (2018) — dois governadores presos consecutivos, um feito sem precedente na república brasileira. A crise fiscal não foi apenas produto de má gestão, embora essa componente não possa ser descartada: foi impulsionada diretamente pela queda das transferências de petróleo a partir de 2014, que desarticulou um modelo de finanças públicas construído sobre receitas estruturalmente voláteis.
+
+## A dimensão fluminense da petrodependência
+
+A crise política e fiscal do Estado do Rio de Janeiro entre 2016 e 2018 é a expressão estadual do mesmo fenômeno que este livro analisa para os municípios: a **petrodependência**.
+
+O governo Sérgio Cabral expandiu gastos — infraestrutura, Copa do Mundo, Olimpíadas — custeando com receitas de royalties que não eram estruturalmente sustentáveis. Quando os preços do petróleo caíram e as transferências de royalties diminuíram, o estado não tinha base fiscal alternativa para honrar seus compromissos.
+
+O mecanismo é idêntico ao identificado nos municípios: abundância de royalties → expansão fiscal além da capacidade estrutural → crise quando os royalties caem → contágio político (escândalos, prisões, perda de legitimidade). A diferença é apenas de escala: no município, perde-se o Cheque Cidadão; no estado, perde-se o salário dos servidores públicos.
+
+## Petrodependência e competição eleitoral
+
+A questão central para os objetivos deste livro é: **a dependência de royalties afeta a competição eleitoral nos municípios fluminenses?**
+
+A hipótese teórica é que sim — e na direção de redução da competição. Royalties ampliam os recursos do incumbente. O Capítulo 5 mostrou que, nos municípios petrodependentes, os prefeitos tentam mais a reeleição (chances `r pct_aumento(numeros$reel_tenta_or)` maiores de concorrer); entre os que tentam, a vantagem na urna é de `r pct_aumento(numeros$reel_vence_or)`, com intervalo que inclui a ausência de efeito. Se o titular tem vantagem, potenciais desafiantes podem fazer cálculos racionais e desistir de entrar na disputa, reduzindo o número efetivo de partidos competitivos e, por consequência, diminuindo a pressão de accountability sobre o governante. Este mecanismo — **royalties reduzindo a competição e, por consequência, a accountability** — cria um círculo vicioso: quanto mais os royalties blindam o incumbente eleitoralmente, menos pressão ele tem para converter os royalties em resultados efetivos para a população. Isso ajuda a explicar o paradoxo do Capítulo 2: royalties chegam, royalties não viram bem-estar — em parte porque a blindagem eleitoral reduz os incentivos para a eficiência.
+
+## Rentismo político e accountability
+
+A literatura internacional sobre **resource curse** (maldição dos recursos) identificou que países e regiões dependentes de recursos naturais tendem a ter menor democracia e menor accountability — não apenas por corrupção, mas porque os recursos permitem ao governante desconectar-se da tributação da população [@postaliPetroleumRoyaltiesRegional2009].
+
+No Brasil, a conexão é indireta: o prefeito petrodependente não deixa de depender dos votos, mas suas chances eleitorais ficam tão protegidas pelos royalties que a pressão para converter recursos em resultados diminui. Campos dos Goytacazes, no pico da bonança, era ao mesmo tempo o município mais rico de royalties e um dos que menos melhorava seus indicadores sociais. Não é coincidência.
+
+## Conclusão
+
+A análise do sistema partidário fluminense revelou um padrão que a literatura nacional raramente trata com a profundidade que merece: a política subnacional no Brasil pode funcionar de forma radicalmente diferente da política nacional, com atores, lógicas e estruturas de competição próprias. No Rio de Janeiro, a ausência de enraizamento dos grandes partidos nacionais não é uma anomalia — é o resultado de décadas de organização política em torno de grupos familiares e redes regionais que precedem os próprios partidos e com frequência mudam de legenda sem perder seu eleitorado. Esse contexto torna o estado um laboratório privilegiado para estudar como recursos externos — como os royalties — interagem com sistemas políticos já predispostos à personalização e à concentração.
+
+O achado central deste capítulo é que a petrodependência atua como amplificador das tendências já existentes de concentração do poder político. Municípios onde os royalties fluem com abundância têm menos partidos relevantes, câmaras menos fragmentadas e eleitores menos voláteis — não necessariamente porque a gestão pública é melhor, mas porque os recursos permitem ao incumbente manter uma rede de apoio que desestimula a entrada de competidores. O petróleo não cria a política de famílias no Rio de Janeiro, mas a financia e estabiliza — tornando-a mais resistente aos ciclos eleitorais normais e mais vulnerável quando o fluxo de recursos se interrompe.
+
+A crise de 2016–2018, com dois governadores presos e o colapso fiscal do Estado do Rio de Janeiro, é a expressão estadual do mesmo mecanismo que este livro documenta no nível municipal. O modelo petrodependente fluminense — que permitia ao governo estadual operar com déficits crescentes enquanto os royalties cobriam o rombo — entrou em colapso precisamente quando os royalties estaduais desapareceram. O que os dados municipais mostram de forma difusa e gradual, o caso estadual mostrou de forma concentrada e aguda, tornando o Rio de Janeiro um caso extremo de uma fragilidade que é estrutural, não acidental.
+
+## Síntese do capítulo
+
+O que distingue o sistema político fluminense não é a ausência de competição eleitoral formal, mas a estrutura dessa competição: partidos fracos, lideranças personalistas, eleitorado que segue o líder independentemente da sigla, e uma crise política estadual de 2016–2018 que é a expressão mais acabada em escala estadual do que este livro documenta para os municípios. A petrodependência não cria esses traços — eles precedem o boom do petróleo —, mas os amplifica e os estabiliza: quanto mais royalties fluem para o incumbente, mais difícil fica para a oposição competir de forma efetiva, e menos pressão o governante tem para converter recursos em resultados. Esse é o elo final do argumento: royalties chegam, não viram bem-estar, e parte da explicação está precisamente nessa blindagem eleitoral que desonera o incumbente da necessidade de eficiência.

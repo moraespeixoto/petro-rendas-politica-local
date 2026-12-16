@@ -1,0 +1,180 @@
+---
+title: "Estudo de Caso: Campos dos Goytacazes"
+---
+
+```{r setup-numeros, include=FALSE}
+source("R/00_numeros.R")
+```
+
+
+Campos dos Goytacazes acumulou, ao longo de duas décadas de bonança petrolífera, a combinação mais extrema de royalties e concentração política já registrada em um município brasileiro. Por isso mesmo, a eleição municipal de 2020 ali — disputada em plena crise fiscal provocada pelo colapso dos preços do barril — oferece um laboratório singular para entender como a renda do petróleo sustenta hegemonias políticas e o que acontece quando ela desaparece. O capítulo analisa essa eleição a partir de dois ângulos complementares: o estrutural, que examina como as famílias Garotinho, Vianna e Barbosa/Diniz construíram e mantiveram o controle da política campista por décadas e qual foi o papel dos royalties nessa dinâmica; e o comportamental, que parte de uma análise sistemática do Horário Gratuito de Propaganda Eleitoral para mostrar quais temas dominaram a campanha, o que os candidatos preferiram não dizer sobre a crise fiscal e o que essa escolha revela sobre a percepção política da petrodependência. O desfecho — o fracasso inédito do prefeito em alcançar o segundo turno — confirma a hipótese que os capítulos anteriores construíram por via estatística: royalties protegem incumbentes, e sua ausência os expõe.
+
+*Este capítulo foi originalmente publicado no livro organizado por @borba_politica_2022, em coautoria com Larissa Martins Marques.*
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código (carregamento de dados)"
+#| include: false
+
+library(tidyverse)
+library(ggthemes)
+library(ggpubr)
+library(readxl)
+library(ggrepel)
+library(sjPlot)
+library(patchwork)
+library(stringr)
+library(lubridate)
+
+source("_setup.R")
+theme_set(theme_petro())
+
+tempo_tv <- read_excel("dados/osf/Relatorio Faperj/HGPE/tempo_tv.xlsx")
+banco_hgpe <- read_csv("dados/osf/Relatorio Faperj/HGPE/banco-HGPE.csv",
+    col_types = cols(Data = col_date(format = "%d/%m/%Y")))
+disputas <- read_csv("dados/osf/Relatorio Faperj/HGPE/disputas.csv")
+load("dados/osf/Relatorio Faperj/HGPE/dt_campos.Rda")
+banco_intencao <- read_csv("dados/osf/Relatorio Faperj/HGPE/banco_intencao.csv")
+banco_familia <- read_csv("dados/osf/Relatorio Faperj/HGPE/banco_familia.csv")
+```
+
+Os capítulos anteriores estabeleceram o quadro geral: royalties ampliam a capacidade fiscal dos municípios, e, nos municípios petrodependentes, os prefeitos tentam mais a reeleição (chances `r pct_aumento(numeros$reel_tenta_or)` maiores de concorrer, segundo o Capítulo 5) e, na crise de 2013–2016, venceram mais quando tentaram. O reverso é igualmente verdadeiro — e é sobre o reverso que este capítulo trata.
+
+Quando os royalties colapsam, o que acontece eleitoralmente? Campos dos Goytacazes em 2020 oferece a resposta mais clara disponível. O município que por décadas foi o maior receptor absoluto de royalties no Brasil vivia, em 2020, o terceiro ano consecutivo de crise fiscal severa provocada pela queda do preço do petróleo. O candidato à reeleição — que governou a escassez depois de uma era de abundância — **não chegou nem ao segundo turno**. É a expressão mais extrema das dinâmicas que este livro analisa.
+
+Campos dos Goytacazes não é apenas mais um município produtor de petróleo. Localizado no Norte Fluminense, às margens da Bacia de Campos, é o município que por mais tempo e em maiores volumes absolutos recebeu royalties no Brasil. No auge da bonança, chegou a ter mais de 60% de seu orçamento total proveniente de royalties — uma dependência sem precedentes no país. Quando os preços caíram em 2014, a queda foi proporcional: de mais de R$ 1 bilhão em 2013 para menos de R$ 400 milhões em 2016, redução de 60% em apenas três anos. Campos é, portanto, a expressão mais extrema de tudo que este livro discute: a maior bonança, a maior dependência, a maior crise. Estudar Campos é como usar um microscópio de alta resolução nos fenômenos que, em escala menor, aparecem nos demais municípios petrodependentes do Brasil.
+
+O ano de 2020 impôs desafios adicionais ao exercício democrático. As eleições municipais aconteceram em plena pandemia de COVID-19, exigindo do TSE e do Congresso adaptações institucionais inéditas. Em Campos, o cenário era ainda mais complexo: a crise sanitária se somava a uma crise fiscal já instalada há quatro anos.
+
+## A política campista: hegemonia familiar de longa duração
+
+Para entender 2020, é preciso entender a estrutura da política campista. A disputa eleitoral de 2020 foi protagonizada por herdeiros de três famílias políticas que, juntas, detêm **dez mandatos do executivo municipal** e dominam as disputas desde pelo menos 1988.
+
+**Rafael Diniz** (Cidadania), candidato à reeleição, é neto de Zezé Barbosa (†2011), que governou o município por três mandatos entre 1967 e 1988. Após um hiato de 28 anos da família no executivo, Diniz venceu em 2016 numa eleição marcada pelo antipolitismo e pela derrota do grupo Garotinho envolvido em escândalos.
+
+**Wladimir Garotinho** (PSD) carrega o sobrenome que mais dominou a política do município. Filho de Anthony Garotinho e Rosinha Garotinho — que juntos governaram o estado do Rio de Janeiro e o município de Campos por múltiplos mandatos — Wladimir disputava numa conjuntura adversa: seus pais acumulavam processos judiciais, condenações e prisões.
+
+**Caio Vianna** (PDT), filho de Arnaldo Vianna (prefeito por dois mandatos, 1998–2004) e ex-aliado dos Garotinhos, chegava à sua segunda disputa. Em 2016 havia ficado em terceiro lugar; em 2020, tentava capitalizar o desgaste de Diniz e a vulnerabilidade dos Garotinhos.
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código"
+#| fig-cap: "Percentual de votos dos grupos políticos em Campos dos Goytacazes nas eleições municipais (1988–2020)"
+#| fig-height: 8
+#| fig-width: 18
+
+banco_familia %>%
+  filter(ano_eleitoral >= 1988) %>%
+ggplot(aes(x=as.numeric(ano_eleitoral)))+
+  geom_rect(aes(xmin = 1988, xmax = 2002, ymin = -Inf, ymax = Inf),
+            col = "#fef3c7", fill = "#fef3c7", alpha = 0.04)+
+  geom_rect(aes(xmin = 2008, xmax = 2016, ymin = -Inf, ymax = Inf),
+            col = "#fef3c7", fill = "#fef3c7", alpha = 0.04)+
+  geom_rect(aes(xmin = 2020, xmax = Inf, ymin = -Inf, ymax = Inf),
+            col = "#fef3c7", fill = "#fef3c7", alpha = 0.04)+
+  geom_line(aes(y=percent_votos, group = apoiador, col = apoiador),
+            stat = "identity", linewidth = 2, alpha = 0.8)+
+  geom_point(aes(y=percent_votos, group = apoiador, col = apoiador),
+             stat = "identity", size = 3, alpha = 0.8)+
+  geom_label_repel(aes(y=percent_votos, label = candidato, col= apoiador), seed = 42,
+                   size = 4.5, box.padding = 0.35, point.padding = 0.5,
+                   fill = "#f8f6f1", label.size = 0.3)+
+  scale_x_continuous(breaks = c(1982, 1988, 1992, 1996, 2000, 2004, 2006, 2008, 2012, 2016, 2020))+
+  scale_y_continuous(labels=function(x) paste0(x,"%"), limits = c(0, 100))+
+  scale_color_manual(values = c("#c17f24", "#1a6988"))+
+  ylab("Percentual de votos")+ xlab("")+
+  labs(title = NULL, color = NULL, fill = "")+
+  theme(legend.position = "none")
+```
+
+O gráfico mostra a trajetória dos grupos políticos nas disputas municipais. As faixas em rosa destacam os períodos em que o grupo Garotinho esteve no poder. A linha azul representa o grupo rival — Vianna e, mais recentemente, Barbosa/Diniz. A preponderância do grupo Garotinho é visível: desde 1988, todo candidato apoiado pela família chegou pelo menos ao segundo lugar. Mesmo nas eleições em que não vencem, nunca saem do páreo cedo.
+
+A eleição de 2016 (primeira fora do padrão histórico) é a exceção: sem a proteção dos royalties e com os aliados presos pela Operação Chequinho, o grupo Garotinho perdeu pela primeira vez de forma expressiva. Diniz venceu aproveitando o antipolitismo e a desmoralização do adversário — mas herdou uma prefeitura sem dinheiro.
+
+## O contexto da campanha eleitoral de 2020
+
+O ciclo 2013–2016 foi marcado pela maior crise financeira já registrada em Campos. A queda de R$ 1 bilhão para menos de R$ 400 milhões em royalties forçou a então prefeita **Rosinha Garotinho** a adotar o que a imprensa local chamou de **"venda do futuro"**: empréstimos junto à Caixa Econômica Federal com garantia dos royalties a receber — antecipando receitas futuras para cobrir déficits presentes.
+
+Em setembro de 2016, a **Operação Chequinho** revelou um esquema de compra de votos via programa social Cheque Cidadão. Às vésperas do primeiro turno, a operação prendeu o próprio Anthony Garotinho, ex-secretários e vereadores ligados ao grupo. O candidato que representava o governo Rosinha (Dr. Chicão) foi derrotado de forma acachapante.
+
+Rafael Diniz assumiu em 2017 uma prefeitura em crise aguda. Foi obrigado a descontinuar os principais programas sociais do período anterior: o **Morar Feliz** (habitação), o **Cheque Cidadão** (transferência de renda), o **Cartão de Transporte** e o **Restaurante Popular**. Eleito num ambiente de antipolitismo com um secretariado formado por técnicos sem carreira partidária, Diniz entrou em 2020 tentando a reeleição como prefeito impopular de um governo de austeridade.
+
+A campanha de 2020 começou com **11 candidatos** — número muito superior às disputas anteriores, em parte por conta da proibição das coligações partidárias nas eleições proporcionais, que incentivou mais partidos a lançar candidatos próprios ao executivo para ampliar o tempo de HGPE e a visibilidade nos proporcionais.
+
+O Horário Gratuito de Propaganda Eleitoral (HGPE) é o espaço de televisão garantido por lei a partidos políticos durante campanhas eleitorais, distribuído proporcionalmente à representação do partido na Câmara dos Deputados. Analisar seu conteúdo permite identificar com precisão quais temas cada candidato priorizou e como construiu sua imagem perante o eleitorado. Para este capítulo, foram codificados os 37 dias de HGPE dos turnos da eleição de 2020 em Campos, totalizando aproximadamente seis horas de conteúdo, com 32 categorias temáticas — do âmbito familiar a propostas de saúde, de críticas ao governo anterior a ações simbólicas de campanha.
+
+## Análise dos temas do HGPE
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código (análise de temas por candidato)"
+
+# Banco de codificação do HGPE gerado pelos scripts do projeto (ver README de dados)
+# Análise detalhada por candidato e por rodada (1º e 2º turno) é produzida pelos scripts do capítulo
+```
+
+A análise temática do HGPE revela que a eleição de 2020 em Campos foi, fundamentalmente, uma eleição sobre o *passado*. Os quatro temas mais frequentes foram:
+
+| Tema | % do tempo total |
+|------|-----------------|
+| Âmbito familiar (vínculo com ex-prefeitos) | 9,0% |
+| Crítica ao governo atual (Diniz) | 8,2% |
+| Saúde (propostas e críticas) | — |
+| Crítica aos governos anteriores (pais dos herdeiros) | 8,0% |
+
+Juntos, esses quatro temas ocuparam **33,5% de todo o tempo de TV** — um terço da campanha dedicado a debater heranças, legados e culpas de governos anteriores.
+
+## A família domina o debate eleitoral
+
+A proeminência do tema "família" como o mais debatido no HGPE revela algo estrutural sobre a política campista: em um município onde as disputas eleitorais são, há décadas, disputas entre grupos familiares, a herança política é simultaneamente um **recurso** (garante reconhecimento e bases eleitorais consolidadas) e um **ônus** (associa o candidato aos erros dos antecessores).
+
+O candidato à reeleição Rafael Diniz — formalmente o representante da "renovação" que venceu em 2016 justamente prometendo romper com o ciclo familiar — também evocou constantemente a herança do avô Zezé Barbosa. Quando os recursos escasseiam e a gestão fica difícil, até o candidato da renovação busca refúgio no passado.
+
+### As estratégias dos candidatos
+
+**Wladimir Garotinho** detinha o maior tempo de TV: 2 minutos e 37 segundos por bloco (**26,2% do HGPE total**). Sua estratégia combinou três pilares:
+
+1. *Vinculação positiva ao legado dos pais* — apresentou os governos Anthony Garotinho (1989–1994) e Rosinha Garotinho (2009–2016) como períodos de bonança e programas sociais bem-sucedidos
+2. *Compromisso de retomada das políticas cortadas por Diniz* — o Cheque Cidadão, o Morar Feliz e o Restaurante Popular foram promessas centrais
+3. *Distanciamento das acusações* — evitou mencionar diretamente os escândalos judiciais dos pais, apostando que o eleitorado separaria o candidato da família
+
+**Caio Vianna** optou pela estratégia do candidato "limpo" — competente e afastado de escândalos. Filho de Arnaldo Vianna (1998–2004), período anterior aos maiores escândalos e ao pico da crise, pôde apresentar a herança familiar como virtuosa sem o peso das polêmicas recentes. Concorria pela segunda vez após o terceiro lugar em 2016.
+
+**Dr. Bruno** — médico sem carreira política — apresentou-se como alternativa às disputas familiares. Apoiado pela família Bacellar (outro grupo político local, mas de menor peso), argumentava ser a "terceira via" entre as famílias que "se revezam no poder há décadas". Obteve votação expressiva para um estreante, indicando que parte do eleitorado buscava efetivamente sair do ciclo familiar.
+
+**Rafael Diniz** apostou na narrativa do gestor que "colocou as contas no lugar" e pediu desculpas por ter se afastado da população ao longo do mandato. O problema: o eleitorado que sofreu os cortes não precisava de desculpas — precisava das políticas sociais de volta. A narrativa da responsabilidade fiscal não mobilizou bases suficientes.
+
+## Royalties na campanha: a crise como tema invisível
+
+Chama atenção a **quase ausência do tema "royalties" no HGPE**. A crise fiscal que motivou todos os cortes sociais de Diniz tinha uma causa estrutural clara — a queda das petro-rendas. Mas nenhum candidato articulou publicamente a cadeia causal: *petróleo caiu → royalties caíram → serviços foram cortados*.
+
+O silêncio é politicamente compreensível: admitir que Campos depende de royalties significa admitir vulnerabilidade estrutural que nenhum candidato queria assumir como agenda. Em vez disso, a crise foi enquadrada como falha *do governo Diniz* (pelos adversários) ou como vitória *da responsabilidade fiscal* (pelo próprio Diniz). A petrodependência estava em toda parte e em parte alguma da campanha.
+
+## O resultado: ruptura com o padrão histórico
+
+O primeiro turno de 2020 produziu o resultado mais incomum da história política recente de Campos: o **candidato à reeleição ficou em terceiro lugar** e não avançou para o segundo turno. Wladimir Garotinho e Caio Vianna disputaram o segundo turno — reunindo dois herdeiros de grupos rivais numa disputa que replicou a divisão histórica da política campista.
+
+O segundo turno opôs o legado Garotinho (royalties da bonança, programas sociais, mas também escândalos) ao legado Vianna (competência administrativa, menos polêmicas, mas menor base eleitoral consolidada). Wladimir Garotinho venceu, assumindo a prefeitura em janeiro de 2021.
+
+## O que o caso de Campos ensina?
+
+A derrota de Diniz no primeiro turno é diretamente interpretável à luz da crise dos royalties e da cadeia de incentivos estabelecida no Capítulo 5:
+
+1. **A crise fiscal forçou cortes nas políticas mais eleitoralmente relevantes**: o Cheque Cidadão e o Morar Feliz eram exatamente o tipo de política social visível que o Capítulo 5 mostrou ser crucial para a reeleição. Sem royalties, sem políticas; sem políticas, sem votos
+2. **A descontinuação dos serviços reverteu o mecanismo de accountability eleitoral positivo**: prefeitos são recompensados quando entregam serviços (Capítulo 5). Diniz cortou serviços — foi punido
+3. **A competição fragmentada amplificou o efeito**: com 11 candidatos, bases eleitorais sólidas (como as das famílias) foram mais eficientes que bases difusas (como a de um governo impopular)
+4. **O efeito de seleção operou às avessas**: enquanto o Capítulo 5 mostrou que prefeitos em municípios ricos de petróleo *decidem concorrer mais* por confiança, Diniz decidiu concorrer apesar da impopularidade — e perdeu
+
+Campos em 2020 é, portanto, não uma contradição do modelo, mas sua **confirmação pelo negativo**: os royalties ajudam a reeleger quando chegam; quando somem, a relação se inverte.
+
+## Conclusão
+
+O estudo de caso de Campos dos Goytacazes cumpre no livro a função que apenas a análise qualitativa aprofundada pode desempenhar: mostrar *como* os mecanismos identificados estatisticamente se manifestam em decisões concretas de atores reais em um contexto específico. A análise do HGPE de 2020 revelou que a campanha foi organizada em torno de narrativas familiares — os candidatos se apresentaram como herdeiros ou rupturistas em relação às famílias Garotinho, Vianna e Barbosa/Diniz —, enquanto a crise fiscal provocada pelo colapso dos royalties permaneceu quase completamente ausente do debate público. A causa da crise foi invisibilizada; apenas seus efeitos foram usados retoricamente pelos desafiantes. Essa invisibilidade da estrutura é, ela própria, um achado politicamente relevante: municípios que chegam à crise sem o vocabulário para diagnosticá-la têm muito mais dificuldade de construir soluções.
+
+O achado mais significativo para o argumento geral do livro é o fracasso inédito do candidato à reeleição em avançar ao segundo turno. Em um município onde a reeleição era praticamente automática durante a era de ouro dos royalties, a crise fiscal converteu a maior vantagem do incumbente — o controle dos recursos públicos — em seu principal passivo eleitoral. O prefeito não pôde entregar o que a população havia se acostumado a receber. O mecanismo pelo qual royalties protegem incumbentes, identificado quantitativamente no capítulo anterior, aparece aqui invertido com precisão: a ausência de royalties expõe o incumbente a uma responsabilização que a bonança tornava desnecessária, ilustrando o caráter contingente e frágil da vantagem eleitoral que os royalties conferem.
+
+Do ponto de vista acadêmico, o caso contribui para a literatura sobre elites políticas locais e recursos naturais ao documentar empiricamente — via análise de conteúdo do HGPE — o mecanismo de naturalização da petrodependência. Para os moradores de Campos, os royalties são o cenário de fundo da política, não uma variável a ser gerenciada. Essa naturalização, mais do que qualquer escolha intencional dos candidatos, explica por que a crise foi debatida como uma catástrofe externa e não como a consequência de décadas de dependência voluntária de uma única fonte de receita. Reconhecer esse padrão é o primeiro passo para romper com ele.
+
+## Síntese do capítulo
+
+Campos dos Goytacazes em 2020 ofereceu ao pesquisador um resultado raro: o experimento de política natural com desfecho claramente observável. A maior bonança de royalties do Brasil produziu a maior dependência fiscal e, quando o barril caiu, produziu também a maior crise — e, no ciclo eleitoral seguinte, o fracasso inédito do incumbente em chegar ao segundo turno. O que a análise do HGPE acrescenta a esse resultado é o mecanismo cognitivo que o sustenta: a petrodependência é tão profundamente naturalizada na política campista que seus próprios atores políticos não a percebem como uma escolha reversível. A crise virou clima, não decisão; o petróleo virou destino, não contingência. O caso confirma pelo negativo a hipótese que os capítulos anteriores construíram: royalties ajudam eleitoralmente quando chegam e punem quando somem — e a magnitude do efeito negativo é proporcional à magnitude da dependência construída durante os anos de abundância.

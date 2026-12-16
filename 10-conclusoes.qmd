@@ -1,0 +1,261 @@
+---
+title: "Conclusões: Petróleo, Democracia e o Paradoxo da Abundância"
+---
+```{r setup-numeros, include=FALSE}
+source("R/00_numeros.R")
+source("R/00_tratamento.R")
+# Petrodependentes do RJ pela regra única (graus Alta e Ext. Alta, 2009-2013)
+pd_rj <- lista_tratados(carregar_serie_s3()) |>
+  dplyr::filter(sigla_uf == "RJ", grau_alto(categoria_dose) %in% TRUE)
+registrar_lista_tratados("cap10_texto", pd_rj$id_municipio, uf = "RJ")
+exemplos_rj <- c("Campos dos Goytacazes", "Macaé", "Quissamã", "Maricá", "Guapimirim", "Paraty")
+if (!all(exemplos_rj %in% pd_rj$municipio))
+  stop("exemplo citado na conclusão fora da lista de petrodependentes: ",
+       paste(setdiff(exemplos_rj, pd_rj$municipio), collapse = ", "))
+```
+
+
+Chegamos ao fim de uma longa investigação. Ao longo de oito capítulos, examinamos como os royalties do petróleo moldam a política e as políticas públicas nos municípios brasileiros — com ênfase no Estado do Rio de Janeiro e no período 2004–2020, com a cross-section eleitoral de 2024 no capítulo 9. O argumento não era simples de antemão: a relação entre recursos naturais e democracia é controversa na literatura internacional, e o Brasil oferece um contexto institucional específico que pode produzir efeitos distintos dos observados em países com estruturas políticas diferentes.
+
+A evidência acumulada ao longo dos capítulos permite, agora, articular um argumento coerente e testado empiricamente. Antes de fazê-lo, vale retomar o que cada capítulo revelou.
+
+---
+
+## Capítulo a capítulo: o que aprendemos
+
+### Capítulo 1 — O problema e a perspectiva analítica
+
+A introdução estabeleceu o problema central: municípios brasileiros recebem royalties do petróleo como compensação pela extração de um recurso não renovável que pertence, constitucionalmente, à União. Esses royalties chegam ao orçamento municipal como uma receita exógena — que não depende da capacidade de tributar a população local nem do desempenho econômico do município.
+
+Essa característica é fundamental. Diferente de impostos (que dependem da atividade econômica) ou de transferências federais vinculadas (que exigem contrapartidas), os royalties chegam praticamente sem condições. Isso cria um contexto institucional específico: o prefeito que governa com royalties abundantes tem recursos que não extraiu da sua população e que pode gastar com grau relativamente alto de discricionariedade.
+
+A introdução também situou o estudo no debate mais amplo da ciência política sobre a **maldição dos recursos** (*resource curse*) — a hipótese de que países e regiões ricas em recursos naturais tendem a ter piores desempenhos econômicos, políticos e sociais do que regiões sem recursos. Não é uma lei, mas é um padrão documentado em múltiplos contextos. O Brasil nos permite testá-la no nível subnacional, com vantagens metodológicas consideráveis: os municípios compartilham as mesmas instituições federais, o mesmo ordenamento jurídico, a mesma moeda, mas recebem volumes muito distintos de royalties.
+
+O capítulo descreveu a evolução do marco regulatório brasileiro — da Lei 2.004/1953, que criou a Petrobras e o monopólio estatal, até a Lei 12.858/2013, que destinou 75% das receitas de royalties e participações especiais de contratos celebrados a partir de dezembro de 2012 à educação e 25% à saúde, em acréscimo ao mínimo constitucional (art. 4º). Essa trajetória legislativa revela um padrão: ao longo de sete décadas, as regras de distribuição foram sendo progressivamente ampliadas para incluir mais municípios e mais destinações — sem que isso gerasse, necessariamente, mais prestação de contas sobre o uso dos recursos.
+
+### Capítulo 2 — O que a literatura internacional revela
+
+A revisão da literatura internacional trouxe um conjunto de achados que, em sua maioria, contraria a expectativa otimista de que recursos naturais se traduzem automaticamente em desenvolvimento. Os treze estudos compilados no Quadro 1 convergem em torno de um achado perturbador: **os municípios petrolíferos crescem menos, não mais**, do que municípios comparáveis sem petróleo.
+
+O achado mais preciso vem de Postali (2009) [@postaliPetroleumRoyaltiesRegional2009]: cada R$1 per capita adicional em royalties reduz a taxa de crescimento econômico do município receptor em 0,002 pontos percentuais. O efeito é pequeno por unidade, mas acumula-se sobre montantes grandes. A lógica por trás do número é a da **doença holandesa** [@bresser-pereiraDoencaHolandesa2009]: recursos externos valorizam a moeda e os preços locais, encarecendo setores produtivos que poderiam gerar crescimento autossustentado.
+
+Caselli e Michaels (2013) [@caselliOilWindfallsImprove2013] adicionaram uma camada ainda mais inquietante: os municípios petrolíferos brasileiros *reportam* mais gastos do que realmente entregam em bem-estar. Os autores documentaram que a presença de royalties está associada a mais operações da polícia federal — um proxy para irregularidades — e que as casas dos funcionários públicos municipais crescem, enquanto as dos cidadãos comuns não. É o que os autores chamaram de "gasto fantasma": o dinheiro existe no orçamento, circula como patronagem e privilégio, mas não chega como serviço ao cidadão médio.
+
+O capítulo também resgatou o debate sobre o papel político dos royalties — como recurso de patronagem, como fator de reeleição, como gerador de dependência eleitoral. Esse debate prepara o terreno para os capítulos empíricos que se seguem.
+
+### Capítulo 3 — A petrodependência no Brasil
+
+O terceiro capítulo operacionalizou o conceito central do livro: **petrodependência**. A pergunta não é simplesmente "o município recebe royalties?", mas "qual proporção da receita do município depende dos royalties?". Um município que recebe R$50 milhões em royalties e tem orçamento de R$200 milhões tem perfil fiscal completamente diferente de um que recebe os mesmos R$50 milhões mas tem orçamento de R$2 bilhões.
+
+O capítulo revelou que a distribuição dos royalties entre os municípios brasileiros é de uma concentração excepcional. O **Índice de Gini** dos pagamentos da ANP entre todos os municípios nunca ficou abaixo de **`r fmt(numeros$gini, 3)`**, perto do máximo teórico de 1, e os dez maiores recebedores ficaram com `r fmt(numeros$conc_10, 0)`% do total pago entre `r numeros$c3_ano_ini` e `r numeros$c3_ano_fim`.
+
+A série anual dos pagamentos, em reais de janeiro de 2023, tem três momentos:
+
+1. **2005–2014 (crescimento)**: os pagamentos passaram de R$ `r fmt(numeros$c3_real_2005, 1)` bilhões para R$ `r fmt(numeros$c3_real_2014, 1)` bilhões
+2. **2015–2016 (crise)**: o preço caiu em 2014, mas os pagamentos só caíram em 2015 (`r pct_abs(numeros$c3_queda_2015, 0)`) e em 2016 (mais `r pct_abs(numeros$c3_queda_2016, 0)`); a média por ciclo amortece essa queda, e do ciclo 2009–2012 para o 2013–2016 mais municípios subiram de grau (`r numeros$c3_ciclo_sobem`) do que desceram (`r numeros$c3_ciclo_descem`)
+3. **2017–2020 (recuperação)**: em `r numeros$c3_pico_ano`, o total superou o de 2014
+
+A **crise de 2014** funciona, analiticamente, como um **experimento natural**: o choque de preços foi exógeno (determinado pelo mercado internacional) e afetou de forma heterogênea os municípios brasileiros segundo seu nível de dependência prévia. A maioria dos municípios de dose alta perdeu receita, mas `r numeros$c3_trat_subiram` dos `r numeros$c3_tratados` receberam mais por habitante em 2016–2020 do que em 2009–2013, como Maricá. A dose mede a exposição antes do choque, e não a perda.
+
+O capítulo também apresentou a variável categórica de petrodependência — Insignificante, Independente, Baixa, Moderada, Alta e Extremamente Alta — que organiza os municípios por grau de exposição ao choque. Essa variável é usada em todos os capítulos empíricos subsequentes.
+
+### Capítulo 4 — Royalties e gastos com saúde
+
+O quarto capítulo examinou o canal mais direto pelo qual royalties afetam o bem-estar: os gastos municipais em saúde. O contexto institucional é decisivo, mas não é o que a leitura corrente da EC 29 sugere: o piso municipal de 15% incide sobre impostos e transferências constitucionais, **não** sobre royalties (LC 141/2012, art. 7º). A Lei 12.858/2013, por sua vez, vincula 25% de uma parcela das receitas de royalties e participações especiais à saúde **em acréscimo** ao piso (art. 4º). O canal entre petróleo e saúde é o gasto adicional e a folga orçamentária, não uma ligação automática.
+
+Na bonança, esse adicional financia mais gasto em saúde do que o piso exige; na crise, a queda da receita reduz o adicional e a folga, ainda que o piso legal continue a ser cumprido. O problema é que as necessidades de saúde da população **não caem quando os royalties caem**. A infraestrutura construída durante a bonança — postos, equipamentos, pessoal — permanece, mas a capacidade de custeá-la se reduz.
+
+O achado do capítulo é mais modesto do que a leitura corrente sugere. Depois do choque, os municípios de dose alta perderam petro-rendas, mas o gasto total deles em saúde não caiu em relação ao dos demais; ele deixou de crescer mais depressa, como crescia na bonança. O gasto por habitante caiu `r fmt(abs(numeros$c4_pc_ano), 1)`% entre os extremos da escala de dose na comparação nacional, porque a população desses municípios continuou a crescer, e fica perto de zero (`r fmt(numeros$c4_pc_uf, 1)`%) na comparação entre municípios do mesmo estado, em que o gasto total dos municípios de dose alta cresce mais do que o dos demais. Esse crescimento populacional vem de antes da bonança e segue a indústria do petróleo e a expansão do litoral, e não o tamanho das petro-rendas de cada município. Não há colapso. Na atenção básica, a cobertura vacinal caiu nos municípios de dose alta além da tendência anterior ao choque; a cobertura da Estratégia Saúde da Família perdeu terreno numa trajetória que vinha de antes; e nenhum desfecho de saúde piorou de um modo atribuível ao choque.
+
+A atenção básica é a porta de entrada do SUS e responsabilidade preponderantemente municipal, e é por ela que um corte do gasto municipal chegaria à população sem acesso ao sistema privado. O capítulo não encontrou esse corte no gasto total. Entre os insumos de atenção básica, o que caiu além da tendência foi a vacinação infantil.
+
+A dinâmica das **NOBs** (Normas Operacionais Básicas do SUS) aprofundou o paradoxo: ao longo dos anos 1990, elas descentralizaram para os municípios a responsabilidade pela saúde — o que foi um avanço histórico. Mas criaram um compromisso estrutural de gasto que muitos municípios só conseguiam honrar graças aos royalties. Quando os royalties sumiram, os compromissos permaneceram; a receita, não.
+
+### Capítulo 5 — Royalties, gastos públicos e reeleição
+
+O quinto capítulo uniu o marco teórico da reeleição ao teste empírico direto do efeito dos royalties sobre as urnas. A premissa de partida é a **EC 16/1997**, que permitiu a reeleição de prefeitos para um único mandato consecutivo — inaugurando, pela primeira vez, um incentivo institucional uniforme de accountability eleitoral em todos os níveis de governo.
+
+A revisão da literatura sobre reeleição municipal revelou um conjunto de achados aparentemente contraditórios que precisam ser reconciliados:
+
+- Barreto (2014) encontrou que 60,6% dos prefeitos que tentam a reeleição vencem — sugerindo forte vantagem do titular
+- Brambor e Ceneviva (2012), usando regressão descontínua, encontraram que a vantagem do titular desaparece quando se controla adequadamente pelas características preexistentes do candidato
+- A reconciliação: as altas taxas de reeleição observadas refletem *seleção* — apenas os prefeitos com confiança suficiente tentam a reeleição, e candidatos confiantes ganham mais
+
+O capítulo também revisou a literatura sobre **ciclos político-orçamentários**: prefeitos manipulam gastos próximo às eleições. A evidência brasileira mostra que o ciclo existe mas é moderado — gastar mais ao longo do mandato ajuda; gastar imprudentemente só no último ano, não.
+
+O achado mais relevante para este livro veio do modelo das eleições de 2016: **entre os prefeitos que concorreram, um gasto em saúde por habitante `r pct_num(numeros$r2016_passo, 0)` maior se associa a chances `r pct_aumento(numeros$r2016_saude_or, 1)` maiores de reeleição; o gasto em educação por aluno não mostra associação do mesmo tamanho**. Uma explicação é institucional: saúde básica tem atribuição clara ao município (o eleitor sabe quem é responsável); educação tem responsabilidade compartilhada entre os três entes federativos (o eleitor não sabe a quem atribuir crédito ou culpa).
+
+Esse resultado teórico conecta os dois canais do livro: royalties ampliam a folga orçamentária, e o gasto em saúde pode render retorno eleitoral ao incumbente. Os capítulos 4 e 5 testam cada elo separadamente — o fiscal e o político —, mas o livro não estima a mediação entre eles.
+
+A resposta à pergunta central — os royalties ajudam prefeitos a se reeleger? — depende de qual decisão se olha. Nos municípios em que as rendas do petróleo superam `r .limites_petro[4]`% da receita, a regra do livro, os prefeitos têm chances **`r pct_aumento(numeros$reel_tenta_or)` maiores de tentar a reeleição** (razão de chances de `r fmt(numeros$reel_tenta_or)`, IC 95%: `r fmt_ic(numeros$reel_tenta_ic)`), controlando por tamanho populacional, desigualdade, IDH, competição na eleição anterior e gênero. Entre os que tentam, as chances de vencer são `r pct_aumento(numeros$reel_vence_or)` maiores, com intervalo (`r fmt_ic(numeros$reel_vence_ic)`) que inclui a ausência de efeito. No grau mais alto da escala, acima de `r .limites_petro[5]`%, as estimativas são maiores nas duas decisões e mais imprecisas.
+
+O resultado foi estimado via regressão logística multinível com efeitos aleatórios por ciclo e unidade federativa — uma especificação que captura tanto as diferenças entre municípios quanto as variações ao longo do tempo, e que neutraliza o efeito dos diferentes contextos macroeconômicos de cada ciclo eleitoral. A dependência é medida nos anos do mandato anteriores ao ano da eleição, e a competição, na eleição anterior, para que a exposição e os controles não se confundam com o desfecho. Na decisão de vencer, a estimativa é positiva nas três formas de operacionalizar a petrodependência (a regra do livro, o grau Ext. Alta sozinho e as rendas do petróleo per capita), e os três intervalos incluem 1.
+
+Três aspectos do resultado merecem destaque especial:
+
+**Primeiro**, as duas decisões se comportam de modo diferente ao longo do tempo. A propensão a concorrer é maior nos municípios petrodependentes em todos os ciclos. A vantagem na urna, entre os que concorreram, quase não aparece na bonança de 2009–2012 e é maior na crise de 2013–2016. Mesmo na crise, os municípios petrodependentes continuaram gastando mais em saúde por habitante do que os demais; a diferença encolheu, mas não sumiu. Isso é compatível com um amortecimento fiscal: o prefeito que corta menos do que os vizinhos numa crise geral sai melhor na comparação.
+
+**Segundo**, o resultado mede um **efeito de seleção**: nos municípios petrodependentes, a diferença está mais em quem *decide entrar* na disputa do que em quem *vence* nela. A taxa de reeleição entre todos os que podiam concorrer é maior ali, em boa parte, porque mais prefeitos concorrem. Por que eles concorrem mais (confiança na própria popularidade, ou o valor maior do cargo onde há royalties para administrar) o livro não estabelece.
+
+**Terceiro**, o achado cria um **paradoxo democrático** que atravessa todo o livro: o Capítulo 2 mostrou que royalties não melhoram indicadores sociais proporcionalmente ao recurso recebido, ao passo que este capítulo mostra que royalties ajudam prefeitos a se reeleger. A reconciliação: o mecanismo de conexão entre royalties e reeleição é *político* (visibilidade de obras, patronagem, empregos públicos), não *técnico* (efetividade dos serviços). O eleitorado recompensa o que é visível, não o que é efetivo.
+
+### Capítulo 6 — Campos dos Goytacazes: o laboratório extremo
+
+O sexto capítulo aprofundou a análise com o estudo de caso do município que, por mais tempo e em maior volume, recebeu royalties no Brasil. Campos dos Goytacazes chegou a receber mais de **R$ 1 bilhão por ano** em royalties no auge da bonança — valor correspondente a mais de 60% do orçamento total.
+
+Quando os preços do petróleo caíram em 2014, a queda foi proporcional à dependência: de R$1 bilhão para menos de R$400 milhões em apenas três anos. O município que havia expandido agressivamente seus serviços sociais — o Morar Feliz (habitação), o Cheque Cidadão (transferência de renda), o Restaurante Popular, o Cartão de Transporte — viu-se obrigado a descontinuá-los.
+
+A eleição de 2020 documenta empiricamente o que o Capítulo 5 predisse teoricamente: quando os royalties somem e as políticas são cortadas, o mecanismo de reeleição se inverte. O prefeito Rafael Diniz, que havia vencido em 2016 com a promessa de renovação, governou a escassez — e **não chegou ao segundo turno** em 2020. É o primeiro caso na história política recente de Campos em que o candidato à reeleição não avançou sequer à segunda rodada.
+
+A análise do HGPE (Horário Gratuito de Propaganda Eleitoral) revelou um achado adicional, de natureza qualitativa: **os royalties estiveram quase completamente ausentes do debate da campanha**. Nenhum candidato articulou publicamente a cadeia causal — petróleo caiu → royalties caíram → serviços foram cortados. Em vez disso, a crise foi enquadrada como falha pessoal do prefeito Diniz ou como legado dos governos anteriores. A petrodependência era a causa estrutural de tudo, mas permaneceu invisível no discurso político.
+
+O capítulo também mapeou a estrutura política de longa duração de Campos: três famílias (Garotinho, Vianna, Barbosa/Diniz) controlam dez mandatos do executivo municipal desde 1988. O petróleo não criou esse padrão, mas o consolidou: famílias que controlam a prefeitura controlam o acesso aos royalties, o que financia novas vitórias, que garantem novo acesso, num ciclo que se autorreproduz.
+
+### Capítulo 7 — O sistema partidário fluminense
+
+O sétimo capítulo situou a análise em escala estadual, descrevendo o sistema partidário do Rio de Janeiro como um caso singular no cenário nacional. A característica mais marcante: PT e PSDB — que organizaram a competição presidencial brasileira por mais de duas décadas — têm presença mínima no estado. O Rio de Janeiro nunca produziu um ciclo de dominância de nenhum desses partidos, nem no legislativo estadual nem nas prefeituras.
+
+O vácuo foi preenchido por partidos de médio porte com lideranças fortemente personalizadas — PDT de Brizola, PMDB/MDB de Garotinho, PSB, mais recentemente PL e partidos de direita. O resultado é um sistema com **alta volatilidade eleitoral** (o eleitorado muda de partido com frequência, mas segue o líder) e **alta fragmentação parlamentar** (muitos partidos com representação na ALERJ, sem maioria clara).
+
+A crise política de 2016–2018 — com dois governadores presos consecutivos (Sérgio Cabral e Luiz Fernando Pezão) e o estado incapaz de pagar salários de servidores — é a expressão estadual do mesmo fenômeno que este livro documenta para os municípios: **petrodependência no nível do estado**. O governo Cabral expandiu gastos com a Copa do Mundo, as Olimpíadas e infraestrutura, custeados com royalties que não eram sustentáveis. Quando os preços caíram, o estado não tinha base fiscal alternativa.
+
+O capítulo propôs ainda um mecanismo de retroalimentação entre royalties e qualidade democrática: royalties ampliam os recursos do incumbente → incumbente tem maior vantagem eleitoral → potenciais challengers desistem de competir → NEP cai → competição reduzida → menor pressão de accountability → menor incentivo para converter royalties em resultados. O círculo se fecha: a abundância cria a condição para que ela própria não precise ser justificada.
+
+### Capítulo 8 — Os impactos políticos nas eleições de 2024
+
+O oitavo capítulo fechou o ciclo empírico com a análise mais abrangente dos efeitos dos royalties sobre a democracia local, usando as eleições municipais de 2024 no Estado do Rio de Janeiro. Os `r nrow(pd_rj)` municípios classificados como petrodependentes, nos graus Alta e Extremamente Alta da escala (royalties e participações especiais acima de `r .limites_petro[4]`% da receita em 2009–2013), incluem tanto casos esperados (Campos, Macaé, Quissamã) quanto casos que revelam a extensão do fenômeno para além da Bacia de Campos (Maricá, Guapimirim, Paraty).
+
+Os modelos OLS com controle por tamanho populacional revelaram cinco resultados:
+
+1. **Competição reduzida**: a petrodependência reduz o Número Efetivo de Partidos em `r fmt(abs(numeros$nep_vereador), 2)` unidades nas eleições para vereador — um efeito grande e estatisticamente robusto. As câmaras municipais também ficam menos fragmentadas.
+
+2. **Comparecimento inalterado**: a petrodependência não afeta o comparecimento às urnas. O eleitor do município petrolífero vai votar tanto quanto qualquer outro — derrubando a hipótese de que a riqueza do petróleo gera apatia.
+
+3. **Menos votos brancos e nulos**: municípios petrodependentes têm *menos* votos protestatários, apesar de terem *menos* opções. Isso contraria a expectativa teórica de que menos competição gera mais protesto eleitoral.
+
+4. **Gênero: nenhum efeito**: a petrodependência não altera a proporção de candidaturas femininas nem de vereadoras eleitas. A barreira de gênero na política local é estrutural e independente dos royalties.
+
+5. **O paradoxo democrático**: a combinação de menos competição com menos protesto eleitoral cria uma "democracia engajada, porém concentrada" — o procedimento democrático funciona, mas a pluralidade que lhe dá sentido é sistematicamente reduzida.
+
+---
+
+## Uma síntese interpretativa (não uma mediação estimada)
+
+Retomando todos os fios, o argumento do livro pode ser descrito como uma síntese interpretativa com múltiplos elos:
+
+```
+Royalties chegam ao município
+        ↓
+Ampliam a receita disponível
+        ↓
+Permitem mais gastos em serviços visíveis (saúde, obras, empregos públicos)
+        ↓
+Levam mais prefeitos a tentar a reeleição
+        ↓
+Reduzem a competição eleitoral (NEP –1,3; menos alternância)
+        ↓
+Reduzem a pressão de accountability sobre o governante
+        ↓
+Royalties não se convertem em melhoria proporcional dos indicadores sociais
+        ↓
+(Quando os preços caem) → crise fiscal → cortes nos serviços → crise política
+```
+
+A cadeia é uma **síntese interpretativa** do argumento, não uma mediação estimada: cada elo tem um capítulo e um teste próprios, e a força da cadeia depende da força de cada elo. Ela combina dois mecanismos distintos que compartilham a mesma exposição — um **fiscal** (caps. 3 e 4: a volatilidade das petro-rendas, a vinculação adicional da Lei 12.858/2013 e o gasto em saúde) e um **político** (caps. 5 a 9: incumbência, competição e participação) —, e o livro apresenta as evidências de cada um sem estimar o elo entre eles. A cadeia como um todo é o que a literatura internacional chama de **armadilha da riqueza**: o recurso que deveria ser uma benção cria as condições para que ele próprio não seja bem administrado.
+
+## O paradoxo central do livro
+
+Os royalties do petróleo são, simultaneamente:
+
+- Um **recurso fiscal** que amplia a capacidade dos municípios de prestar serviços
+- Um **mecanismo eleitoral** que protege os incumbentes da competição
+- Uma **fonte de fragilidade** que torna os municípios vulneráveis a choques externos
+- Um **distorsor democrático** que concentra o poder e reduz a pluralidade
+
+Nenhuma dessas dimensões anula as outras. Os royalties fazem bem *e* fazem mal ao mesmo tempo, em dimensões diferentes. A pergunta de política pública é: como maximizar o bem e minimizar o mal?
+
+---
+
+## O que o Brasil pode aprender
+
+### A lição da crise de 2014
+
+A crise de 2014 foi dolorosa, mas reveladora. Ela demonstrou, de forma empírica e incontestável, o que era previsível teoricamente: municípios que construíram seus serviços públicos sobre a areia dos royalties não tinham base para sustentá-los quando os preços mudaram.
+
+A lição não é que os royalties são ruins — é que **royalties não deveriam financiar gastos correntes**. Gastos com saúde, educação, folha de pessoal e programas de transferência de renda exigem fontes estáveis e previsíveis. Royalties são, por definição, voláteis (dependem de preços internacionais), temporários (o petróleo se esgota) e concentrados (chegam a poucos municípios em grandes volumes).
+
+Uma regra fiscal simples resolveria o problema estrutural: royalties financiam investimentos (obras, equipamentos, infraestrutura) mas não gastos correntes. Os investimentos permanecem mesmo quando os royalties param; os gastos correntes criam obrigações que não podem ser descontinuadas sem consequências sociais e políticas.
+
+### A questão da concentração política
+
+Os achados sobre competição eleitoral têm implicações para a governança democrática que vão além da política petrolífera. Qualquer fonte de recursos exógenos e discricionários — não apenas royalties, mas grandes transferências voluntárias, convênios federais concentrados ou receitas de concessões — pode gerar o mesmo efeito de blindagem eleitoral e concentração de poder.
+
+A redistribuição mais ampla dos royalties do pré-sal — uma política implementada pela Lei 12.858/2013 e pela distribuição via Fundo Social — tem, portanto, um benefício democrático além do fiscal: ao distribuir os recursos para mais municípios e em menores volumes, reduz o diferencial de patronagem entre incumbentes e challengers, potencialmente aumentando a competição.
+
+### A transparência como antídoto parcial
+
+Um dado curioso do Capítulo 6 — a invisibilidade do tema "royalties" no HGPE de Campos 2020 — sugere que parte do problema é de informação pública. Candidatos e eleitores não debateram a petrodependência porque nenhum ator político tinha interesse em nomeá-la: o incumbente não queria admitir que a crise vinha de um modelo dependente que ele herdou; os challengers não queriam prometer o que não sabiam como entregar.
+
+A transparência fiscal sobre a origem e o destino dos royalties — quanto entra, quanto vai para quê, quanto seria a receita sem royalties — permitiria que eleitores e candidatos tomassem decisões mais informadas. Alguns estados já avançam nessa direção; o nível municipal ainda tem muito espaço a percorrer.
+
+## Recomendações de política pública
+
+Com base nos achados deste livro, quatro recomendações se destacam:
+
+**1. Separar royalties de gastos correntes por lei**
+Municípios petrodependentes deveriam ser obrigados a constituir Fundos de Estabilização que absorvam as receitas de royalties e as liberem de forma suavizada ao longo do tempo — nos moldes do Fundo de Riqueza Soberana norueguês, adaptado para a realidade municipal brasileira.
+
+**2. Vincular royalties a investimentos, não a programas sociais**
+A EC 29/2000 vinculou a saúde à receita de impostos e transferências, e os royalties estão fora dessa base; o canal pró-cíclico está na vinculação adicional da Lei 12.858/2013 e na folga orçamentária. Uma revisão poderia (i) reforçar o enforcement da aplicação adicional, (ii) criar um fundo de estabilização das petro-rendas e (iii) calcular o piso sobre média móvel, suavizando oscilações sem confundir royalties com receita de impostos.
+
+**3. Ampliar a redistribuição entre municípios**
+A maior distribuição de royalties do pré-sal entre municípios não produtores reduz a concentração política documentada neste livro. Regras de redistribuição mais amplas têm custos para os municípios produtores, mas benefícios sistêmicos para a democracia.
+
+**4. Exigir transparência ativa sobre a origem dos recursos**
+Municípios com mais de 10% da receita em royalties deveriam ser obrigados a publicar simulações de orçamento sem royalties — deixando claro para o eleitorado qual seria a situação fiscal real do município na ausência do petróleo.
+
+---
+
+## Agenda para pesquisa futura
+
+Este livro documentou padrões e mecanismos, mas abriu mais perguntas do que respondeu. Algumas agendas merecem desenvolvimento específico:
+
+**O pré-sal redistribuiu o poder?** A mudança no modelo de distribuição — mais amplo e menos concentrado do que o sistema anterior — pode ter atenuado os efeitos de concentração política documentados aqui. Maricá é um caso emblemático: em 2023, tornou-se o maior recebedor de royalties do pré-sal no estado, replicando em pouco tempo a trajetória de dependência que Campos levou décadas para construir. O que Maricá revelará nos próximos ciclos?
+
+**E o legislativo estadual?** Este livro focou no municipalismo. Os efeitos dos royalties sobre a ALERJ e sobre as assembleias legislativas dos estados produtores (Espírito Santo, São Paulo) merecem análise específica. A hipótese de concentração política deveria operar também no nível estadual.
+
+**O mecanismo clientelista pode ser testado diretamente?** A hipótese de que royalties criam redes de patronagem que explicam a redução de votos brancos e nulos precisa de dados de survey para ser verificada — perguntas diretas aos eleitores de municípios petrodependentes sobre suas relações com o poder público. Surveys de opinião pública nesses municípios são um próximo passo natural.
+
+**Qual é o efeito sobre a qualidade da representação?** Este livro mediu a *quantidade* de competição (NEP, fragmentação), mas não a *qualidade* da representação (coerência programática dos partidos eleitos, responsividade das câmaras às demandas locais). A democracia concentrada é, também, uma democracia menos responsiva?
+
+**O que acontece quando acaba?** A pergunta mais urgente não é sobre o passado, mas sobre o futuro. Maricá, Campos, Macaé e os demais municípios fluminenses estão construindo hoje políticas públicas que dependerão, por décadas, de uma receita que a transição energética tornará progressivamente menor. A preparação para esse cenário — a "decolagem" do desenvolvimento além do petróleo — é a questão que a ciência política, a economia e o planejamento urbano precisarão responder juntos.
+
+---
+
+## A transição energética e o futuro dos municípios petrolíferos
+
+Há uma dimensão que transcende a análise político-eleitoral deste livro: **a sustentabilidade da transição energética global**. O petróleo é um recurso finito, e as pressões internacionais pela redução das emissões de carbono estão acelerando a transição para energias renováveis. Municípios petrodependentes estão, portanto, dependendo de uma receita que tende estruturalmente a declinar.
+
+A crise de 2014, com toda a sua dureza, foi um ensaio involuntário do que pode ser um fenômeno muito mais amplo. Em 2014, os preços do petróleo caíram por razões de mercado (excesso de oferta pelo shale americano) — e se recuperaram anos depois. A transição energética em curso é diferente em natureza: não é uma oscilação de preços, é uma mudança estrutural de demanda. Quando os mercados começarem a precificar sistematicamente a redução do consumo de combustíveis fósseis, os preços não voltarão.
+
+Campos dos Goytacazes em 2020 — com serviços cortados, prefeito derrotado, população empobrecida — pode ser o passado de Maricá em 2040 se a gestão dos royalties não mudar fundamentalmente. A diferença entre um e outro cenário não está no petróleo, mas nas escolhas institucionais que os municípios fazem enquanto o petróleo ainda flui.
+
+---
+
+## Contribuição acadêmica e limitações
+
+Este livro faz quatro contribuições específicas à literatura de ciência política e economia política subnacional. A primeira é metodológica: a construção da variável de petrodependência por grau e ciclo, que capta exposição crônica em vez de tratamento binário e permite testar hipóteses de dose-resposta com variação contínua. A segunda é de identificação causal: o uso do choque exógeno de 2014 como quase-experimento, com event studies que testam as tendências paralelas antes do choque e um DiD por doses com exposição contínua (`contdid`). A terceira é substantiva: a documentação dos dois canais — o fiscal (royalties → gasto adicional em saúde) e o político (reeleição → competição → participação) — com evidências próprias em cada capítulo, sem estimar a mediação entre eles, e combinando a análise agregada de `r format(numeros$municipios, big.mark = ".")` municípios com o estudo de caso de Campos dos Goytacazes. A quarta é normativa: a articulação de um paradoxo democrático — recursos que financiam serviços e simultaneamente corroem a competição — que desafia tanto o otimismo ingênuo sobre petrodólares quanto o pessimismo fatalista sobre a maldição dos recursos.
+
+O livro tem limitações que as análises futuras deverão endereçar. A dependência de dados administrativos — FINBRA, e-Gestor, SIH-SUS — introduz riscos de subnotificação e inconsistência que os procedimentos de validação cruzada reduzem mas não eliminam. A análise eleitoral cobre quatro ciclos para a dimensão de reeleição e um ciclo (2024) para os impactos políticos — uma janela temporal que futuros estudos deverão ampliar. O estudo de caso de Campos oferece profundidade mas limita a generalização para outros municípios com trajetórias distintas de petrodependência. E a análise de gênero, embora presente, merece uma investigação dedicada que este livro não tem condições de oferecer plenamente.
+
+Essas limitações não invalidam os achados — eles são robustos a múltiplas especificações e métodos alternativos. Mas demarcam o espaço em que a pesquisa futura pode e deve avançar. A agenda identificada no capítulo anterior — desde a extensão temporal dos dados até os mecanismos específicos da assimetria de gênero e os efeitos da transição energética — é mais do que um convite retórico: é o mapa do que ainda não sabemos sobre petróleo, política e democracia nos municípios brasileiros.
+
+## Palavra final: o que este livro diz sobre democracia e recursos
+
+O argumento central deste livro é, no fundo, simples: **recursos exógenos não substituem política**. Os royalties do petróleo chegam ao município independentemente de quem governa, de quão competente é o gestor, de quão organizada é a sociedade civil. Mas a forma como são gastos, quem se beneficia deles, quem os controla politicamente e o que acontece quando somem — tudo isso é profundamente político.
+
+A ciência política contribui para esse debate não porque tenha soluções prontas, mas porque é capaz de identificar padrões, mecanismos e consequências que não são óbvios à observação imediata. A reeleição facilitada pelos royalties é visível quando se olha para um prefeito específico, mas invisível quando se compara sistematicamente milhares de municípios. A concentração de poder nas câmaras é sentida pelos habitantes de Campos, mas só mensurável com ferramentas estatísticas que isolem o efeito dos royalties de outros fatores.
+
+O paradoxo da abundância — royalties que ajudam e atrapalham ao mesmo tempo, que financiam serviços e concentram poder, que reelegem prefeitos e expõem municípios a crises — não é um defeito da política brasileira. É uma regularidade empírica documentada em múltiplos contextos internacionais e que, agora, tem evidências sólidas também para o nível subnacional brasileiro.
+
+A boa notícia é que paradoxos têm solução. Eles precisam ser reconhecidos antes de serem enfrentados. E reconhecê-los é exatamente o que este livro buscou fazer.

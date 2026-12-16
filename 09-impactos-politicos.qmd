@@ -1,0 +1,217 @@
+---
+title: "Impactos Políticos da Petrodependência"
+---
+
+O que acontece com a democracia local quando um município depende demais do petróleo? A pergunta condensa o paradoxo que os capítulos anteriores foram construindo: royalties aumentam as chances de reeleição dos prefeitos, reduzem a competição partidária e concentram o poder nos incumbentes — mas os eleitores continuam comparecendo às urnas. Este capítulo examina os impactos da petrodependência sobre a participação eleitoral, a competição partidária, a fragmentação das câmaras e a representação de gênero nas eleições de 2024 no Estado do Rio de Janeiro, usando modelos OLS bivariados aplicados a todos os municípios fluminenses. O achado é paradoxal mas interpretável: royalties diminuem a competição efetiva, mas também diminuem votos brancos e nulos — sem alterar o comparecimento. O padrão que emerge pode ser descrito como uma democracia engajada, porém concentrada: os eleitores vão às urnas, mas encontram menos opções genuínas, e o campo mais estreito de candidatos competitivos é, ele próprio, um produto da dependência fiscal do petróleo.
+
+*Este capítulo originou-se do artigo: [@peixoto_oliveira_leite_2025], aceito para publicação na Revista Vértices.*
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código (carregamento de pacotes e dados)"
+#| include: false
+
+
+pacman::p_load(tidyverse, haven, readxl, ggspatial, ggthemes,
+                viridis, geobr, ggrepel, ggpubr, ggstatsplot, gtsummary, sjPlot)
+
+source("_setup.R")
+source("R/00_tratamento.R")
+serie_s3 <- carregar_serie_s3()
+theme_set(theme_petro())
+
+load("dados/impactos/unificado_royalties_receitas.Rda")
+load("dados/impactos/resultados_finais_2024_rj.Rda")
+load("dados/impactos/ABS_98_24_pop_mun.Rda")
+load("dados/impactos/nep_96_24.Rda")
+load("dados/impactos/fragmentacao_geral.Rda")
+load("dados/osf/bancos_base/banco_relatorio.Rda")
+
+dose_bonanca_rj <- calcular_dependencia(serie_s3, 2009:2013) |>
+  adicionar_dose() |>
+  dplyr::filter(sigla_uf == "RJ") |>
+  dplyr::mutate(id_municipio = as.integer(id_municipio))
+
+# Figuras não-mapa: um script, modelos estimados UMA vez (base validada do capítulo)
+source("R/viz_tema.R")
+theme_set(tema_livro())
+source("R/figuras/00_util.R")
+source("R/figuras/08_fig_cap9.R")
+dados_fig9 <- prepara_ch9()
+# Mapa do RJ (correção visual): funções e malhas projetadas
+source("R/figuras/mapas.R")
+d_mapas_rj <- prepara_mapas(banco = banco_relatorio)
+```
+
+Os capítulos anteriores documentaram que, nos municípios petrodependentes, mais prefeitos tentam a reeleição (Capítulo 5) e que o sistema político fluminense se organiza em torno de grupos regionais com baixa competição partidária (Capítulo 7). A hipótese implícita é que petrodependência e concentração de poder caminham juntas — não apenas no executivo, mas em toda a arena eleitoral. Este capítulo testa essa hipótese diretamente, usando as eleições de 2024 no Estado do Rio de Janeiro como laboratório e expandindo a análise para o **legislativo municipal** — uma dimensão até agora negligenciada pela literatura.
+
+A literatura sobre os efeitos das receitas de royalties concentra-se nos impactos macroeconômicos — doença holandesa [@bresser-pereiraDoencaHolandesa2009], crescimento econômico — e nos efeitos sobre o executivo municipal. Este capítulo propõe uma perspectiva distinta: em vez de se concentrar nos gestores, examina como as receitas de royalties moldam o **cenário eleitoral** — competição, comparecimento, votos brancos e nulos, representação feminina.
+
+A literatura aponta que os efeitos dos royalties sobre a política municipal são assimétricos dependendo do que se mede. Sobre a reeleição, o Capítulo 5 mostrou que, nos municípios petrodependentes, os prefeitos tentam mais a reeleição (chances `r pct_aumento(numeros$reel_tenta_or)` maiores de concorrer), enquanto a vantagem na urna, entre os que tentam, é incerta (chances `r pct_aumento(numeros$reel_vence_or)` maiores, com intervalo que inclui a ausência de efeito). Sobre a competição eleitoral, o efeito é negativo: municípios com mais royalties têm menos partidos competindo efetivamente, o que o Capítulo 7 examinou para o caso do estado do Rio de Janeiro. Sobre as candidaturas ao executivo, recursos exógenos mais abundantes atraem mais concorrentes — mas principalmente quando o incumbente não está no páreo, sinalizando que os royalties são o prêmio da disputa, não apenas um fator de gestão pública. Este capítulo expande a análise para o legislativo municipal — as câmaras de vereadores, arena de representação proporcional e pluralismo político mais direta nos municípios —, testando se os padrões identificados no executivo se replicam na dimensão legislativa da democracia local.
+
+## Os municípios petrodependentes fluminenses
+
+O critério é a regra única do livro, apresentada no Capítulo 3: a soma dos royalties e das participações especiais pagos pela ANP ao município em 2009–2013, dividida pela soma da receita orçamentária líquida dos mesmos anos. São petrodependentes os municípios nos dois graus mais altos da escala do livro, Alta e Extremamente Alta, ou seja, com dependência acima de 15%. A mesma lista entra no texto, no mapa e nos modelos.
+
+```{r}
+#| code-fold: true
+#| code-summary: "Ver código (identificação dos municípios petrodependentes)"
+
+ranking <- dose_bonanca_rj |>
+  dplyr::filter(grau_alto(categoria_dose) %in% TRUE) |>
+  dplyr::arrange(dplyr::desc(perc_petrodependencia))
+registrar_lista_tratados("cap9_texto", ranking$id_municipio, uf = "RJ", serie = serie_s3)
+sem_dose_rj <- dose_bonanca_rj |>
+  dplyr::filter(is.na(perc_petrodependencia), rendas_sem_receita > 0)
+lista_pt <- function(x) {
+  x <- sort(x)
+  if (length(x) < 2) return(x)
+  paste0(paste(x[-length(x)], collapse = ", "), " e ", x[length(x)])
+}
+```
+
+Foram classificados como petrodependentes **`r nrow(ranking)` municípios**: `r lista_pt(ranking$municipio)`. `r lista_pt(sem_dose_rj$municipio)` recebe royalties, mas fica fora da comparação, porque não declarou receita na maior parte da janela e por isso não tem dependência medida.
+
+A lista inclui alguns nomes esperados (Campos dos Goytacazes, Macaé, Quissamã) e outros surpreendentes à primeira vista. **Maricá** entrou no grupo por conta da produção crescente na Bacia de Santos e dos contratos de royalties do Campo de Lula, que a tornaram um dos municípios de maior crescimento de receita petrolifera do país no período. **Niterói** e **Guapimirim** aparecem em função da estrutura de distribuição prevista na Lei 9.478/1997: municípios limítrofes a áreas produtoras recebem participações mesmo sem poços próprios no território.
+
+```{r}
+#| label: fig-mapa-rj
+#| code-fold: true
+#| code-summary: "Ver código (mapa dos municípios petrodependentes)"
+#| fig-cap: "Dependência de royalties e participações especiais nos municípios do Rio de Janeiro, 2009–2013 (% da receita orçamentária líquida). Contorno: os municípios petrodependentes do capítulo (graus Alta e Extremamente Alta). Classes: os seis graus de dependência do livro. Projeção de Albers. Fonte: ANP e SICONFI, série do livro."
+#| fig-width: 6.1
+#| fig-height: 5.5
+
+mapa_rj(d_mapas_rj$rj_a)
+```
+
+O mapa mostra claramente a concentração geográfica da petrodependência: os municípios mais dependentes de royalties formam um arco que acompanha a Bacia de Campos (litoral norte fluminense) e se estende até a Baixada Litorânea. O interior do estado — Noroeste, Centro e Sul Fluminense — tem dependência mínima, o que cria um contraste natural perfeito para análise comparativa.
+
+## Estratégia metodológica
+
+Para analisar os efeitos dos royalties sobre os indicadores políticos, foram estimados modelos de mínimos quadrados ordinários (OLS) com dois preditores: o log da população, que controla o tamanho do município — todas as variáveis políticas estudadas variam sistematicamente com o porte populacional —, e uma dummy de petrodependência, a variável de interesse, que indica se o município pertence ao grupo com dependência média igual ou superior a 25% da receita.
+
+## Por que OLS com apenas dois preditores?
+
+A escolha metodológica é deliberada e transparente. Modelos com muitas variáveis de controle podem mascarar o efeito real ao "controlar" variáveis que são, elas próprias, consequência da petrodependência — o chamado problema de *overcontrol*.
+
+Por exemplo: se petrodependência *causa* maior IDH, e IDH *causa* maior competição, incluir IDH como controle removeria parte do efeito real dos royalties. O modelo parcimonioso com apenas população e dummy de petrodependência estima o **efeito total** dos royalties sobre os indicadores políticos — incluindo os canais mediados por desenvolvimento econômico.
+
+## Comparecimento eleitoral
+
+```{r}
+#| label: fig-comparecimento
+#| fig-cap: "Evolução do comparecimento eleitoral nos municípios do RJ (1998–2024) por nível da eleição e grau de petrodependência. Ciclo rotulado pelos anos de eleição que contém."
+#| code-fold: true
+#| code-summary: "Ver código (evolução do comparecimento 1998–2024)"
+#| fig-width: 7.0
+#| fig-height: 4.4
+
+faz_fig_comparecimento(dados_fig9, salvar = FALSE)
+```
+
+O gráfico mostra a evolução do comparecimento entre 1998 e 2024, separando eleições nacionais (presidenciais) e locais (prefeito), e comparando municípios petrodependentes com os demais.
+
+Dois padrões se destacam. Primeiro: o comparecimento é **sistematicamente maior nas eleições nacionais** — a mobilização presidencial é mais intensa do que a municipal em todo o estado, independentemente do nível de petrodependência. Segundo: **a petrodependência não altera o comparecimento** — os boxplots dos municípios petrodependentes e dos demais são praticamente sobrepostos ao longo de todo o período. O eleitor de município petrolífero vai às urnas na mesma proporção que os demais.
+
+Isso descarta a hipótese mais simples — de que royalties criam apatia eleitoral ("o governo vai funcionar de qualquer jeito"). O engajamento eleitoral é robusto mesmo em municípios com abundância de recursos.
+
+## Votos brancos e nulos
+
+```{r}
+#| label: fig-brancos-nulos
+#| fig-cap: "Distribuição de votos brancos e nulos nos municípios fluminenses por grau de petrodependência (eleições 2024). Linhas tracejadas: média do estado no cargo; r de Pearson declarado."
+#| code-fold: true
+#| code-summary: "Ver código (votos brancos e nulos em 2024)"
+#| fig-width: 7.0
+#| fig-height: 4.6
+
+faz_fig_brancos_nulos(dados_fig9, salvar = FALSE)
+```
+
+O gráfico plota cada município como um ponto no espaço (votos nulos × votos brancos), com as linhas tracejadas indicando as médias estaduais. Os municípios petrodependentes tendem a se concentrar **abaixo e à esquerda da média** — ou seja, com menos votos brancos *e* menos votos nulos.
+
+Há ainda uma correlação positiva entre os dois tipos de voto protestatário: municípios com mais votos nulos tendem a ter mais votos brancos, formando um gradiente que vai do engajamento ao desengajamento. Os municípios petrodependentes ficam sistematicamente na ponta do engajamento.
+
+## O que votos brancos e nulos medem?
+
+Votos brancos e nulos são frequentemente interpretados como sinais de **absenteísmo qualitativo** — o eleitor que comparece mas recusa os candidatos disponíveis. São indicadores de insatisfação com a oferta política, descrença nas opções disponíveis ou protesto contra o sistema.
+
+A descoberta de que municípios petrodependentes têm *menos* votos brancos e nulos, apesar de terem *menos* competição, é contraintuitiva: mesmo com menos opções, os eleitores escolhem menos em branco. Uma interpretação possível é que os grupos políticos dominantes nesses municípios têm redes clientelistas mais densas que mobilizam o voto positivo — o eleitor não vai ao branco/nulo porque tem vínculos concretos com algum candidato.
+
+## Competição eleitoral e fragmentação
+
+```{r}
+#| label: fig-ols-cap9
+#| fig-cap: "Coeficientes dos modelos OLS: efeito da petrodependência sobre indicadores políticos (eleições RJ 2024). Efeito padronizado pelo desvio-padrão do desfecho; IC 95%."
+#| code-fold: true
+#| code-summary: "Ver código (modelos econométricos)"
+#| fig-width: 7.2
+#| fig-height: 5.2
+
+faz_fig_ols(dados_fig9, salvar = FALSE)
+```
+
+O gráfico de coeficientes mostra o efeito da dummy de petrodependência sobre cada indicador político, controlando pelo tamanho populacional. Pontos à **esquerda de zero** indicam efeito redutor da petrodependência; à **direita**, efeito amplificador. Barras de confiança que cruzam o zero indicam ausência de significância estatística.
+
+### Competição partidária (NEP e Fragmentação)
+
+O achado mais robusto do capítulo: municípios petrodependentes têm **competição eleitoral sistematicamente menor**, tanto no executivo quanto no legislativo. O impacto é maior nas eleições proporcionais: a **redução de `r fmt(abs(numeros$nep_vereador), 2)` no NEP de vereador** é economicamente substantiva — significa que municípios petrodependentes têm, em média, pouco mais de dois partidos efetivamente competindo nas câmaras, contra quatro ou mais nos municípios sem royalties relevantes.
+
+A influência negativa da petrodependência no NEP de vereador indica que as rendas do petróleo podem favorecer a **concentração partidária**, restringindo a pluralidade no legislativo local. O impacto também é negativo nas eleições majoritárias, mas em menor grau — o que faz sentido: a corrida ao executivo atrai mais candidatos pelo prêmio (o controle dos royalties), mas o incumbente ainda leva vantagem.
+
+Quanto à **fragmentação das câmaras**, o padrão se repete: municípios petrodependentes apresentam menor diversidade partidária na composição das câmaras — mais cadeiras concentradas em menos partidos, dificultando a formação de uma oposição efetiva ao executivo.
+
+## Por que royalties concentram o poder?
+
+Dois mecanismos complementares explicam a redução de competição em municípios petrodependentes:
+
+**Mecanismo 1 — Patronagem**: em municípios com royalties, o prefeito controla um volume muito maior de recursos para empregos públicos, contratos e programas. Candidatos e partidos menores ficam economicamente dependentes do incumbente, desincentivando a competição direta.
+
+**Mecanismo 2 — Captura do Estado local**: os grupos que controlam a prefeitura têm interesse em consolidar o poder para garantir o acesso continuado aos royalties. Investem nas câmaras (eleição de vereadores aliados), na cooptação de potenciais rivais e na construção de coalizões que dificultam alternâncias. O recurso mineral *vale ser controlado*, o que amplifica os incentivos para concentração.
+
+Os dois mecanismos se reforçam: patronagem reduz a capacidade de candidatos independentes de competir; captura do Estado reduz as possibilidades de alternância mesmo quando a competição existe formalmente.
+
+### Comparecimento eleitoral
+
+A petrodependência **não apresentou efeito estatisticamente significativo** sobre o comparecimento. O tamanho populacional tem impacto negativo — municípios maiores tendem a registrar menor comparecimento nas eleições municipais, padrão bem documentado na literatura. Mas o ponto central é que petrodependência não mobiliza nem desmobiliza o eleitorado: os eleitores de municípios petrolíferos comparecem às urnas na mesma proporção que os demais.
+
+### Votos brancos e nulos
+
+Municípios petrodependentes apresentam **menor proporção de votos brancos e nulos**, tanto nas disputas para vereador quanto para prefeito. O tamanho populacional tem efeito contrário — cidades maiores têm mais votos protestatários. O achado reforça a interpretação clientelista: redes densas de patronagem geram vínculos suficientemente concretos para que o eleitor não recorra ao branco/nulo como protesto.
+
+### Representação de gênero
+
+**Não foram encontrados efeitos estatisticamente significativos** da petrodependência sobre a proporção de candidaturas femininas ou de mulheres eleitas. A barreira de gênero na política local fluminense é robusta e uniforme — ela não é amplificada nem atenuada pela presença de royalties. As barreiras estruturais que dificultam candidaturas femininas são anteriores e independentes da questão da petrodependência.
+
+## O paradoxo da democracia petrodependente: engajada, porém concentrada
+
+Os resultados revelam um paradoxo que merece atenção especial:
+
+| Dimensão | Efeito da petrodependência |
+|----------|--------------------------|
+| Comparecimento | Nenhum |
+| Competição (NEP) | Redução significativa |
+| Fragmentação das câmaras | Redução significativa |
+| Votos brancos e nulos | Redução significativa |
+| Representação feminina | Nenhum |
+
+O paradoxo está na combinação de **menos competição com menos protesto eleitoral**. A teoria preveria o oposto: quando há menos opções, mais eleitores deveriam votar em branco ou nulo como protesto. Em municípios petrodependentes, o inverso ocorre — há menos opções *e* menos protesto.
+
+Uma interpretação possível: os royalties geram municípios onde os eleitores comparecem às urnas mobilizados por vínculos clientelistas com grupos dominantes — votam em alguém porque têm uma relação concreta (emprego, programa social, serviço) com aquele candidato. A escolha não é ideológica ou programática: é relacional. E relações concretas não produzem votos brancos.
+
+O resultado é uma "democracia engajada, porém concentrada": alta participação formal (comparecimento, voto válido), mas baixa pluralidade (menos partidos, menos alternância, câmaras menos fragmentadas). O procedimento democrático funciona; a competição que lhe dá sentido, não.
+
+Este capítulo confirma, para o legislativo municipal, o padrão que os capítulos anteriores documentaram para o executivo: petrodependência é eleitoralmente vantajosa para quem já está no poder e estruturalmente desvantajosa para a pluralidade democrática. O capítulo seguinte retoma esses fios para construir a síntese geral do livro.
+
+## Conclusão
+
+Este capítulo fechou a análise empírica do livro com um paradoxo que a teoria democrática convencional tem dificuldade de acomodar. Os municípios petrodependentes fluminenses não são democracias deficientes no sentido eleitoral mínimo: os cidadãos comparecem às urnas, as eleições ocorrem conforme o calendário, os candidatos competem e os derrotados aceitam os resultados. O que os dados mostram é diferente e mais sutil: a petrodependência reduz a *pluralidade efetiva* do processo político, encolhendo o número de atores com chances reais de disputa e concentrando o poder em incumbentes protegidos pelos recursos do petróleo. A democracia funciona — mas funciona com menos opções reais para o eleitor.
+
+A redução dos votos brancos e nulos nos municípios petrodependentes parece, à primeira vista, um sinal de engajamento cívico superior. Mas combinada à redução da competição eleitoral, ganha outra interpretação: o eleitor vota em alguém porque há menos opções genuínas disponíveis, não porque está mais satisfeito com as disponíveis. A distinção entre engajamento por confiança e engajamento por ausência de alternativa é fundamental para entender o que a petrodependência faz com a democracia local — e os dados sozinhos não permitem resolvê-la, demandando pesquisa qualitativa complementar que o estudo de caso de Campos começa a oferecer.
+
+A contribuição deste capítulo à literatura sobre democracia e recursos naturais é documentar empiricamente, para o nível municipal brasileiro, o que a teoria predizia mas raramente media com precisão: os recursos naturais não destroem as democracias eleitorais, mas corroem a qualidade da competição que lhes dá sentido. A "democracia engajada, porém concentrada" não é uma categoria teórica abstrata — é uma descrição empírica de doze municípios fluminenses nas eleições de 2024, com números que permitem medir o fenômeno e compará-lo com contextos sem petrodependência. Esse é o tipo de contribuição que só a combinação de teoria rigorosa com dados administrativos de qualidade torna possível.
+
+## Síntese do capítulo
+
+Os `r nrow(ranking)` municípios petrodependentes fluminenses analisados nas eleições de 2024 oferecem um retrato empiricamente preciso do que o petróleo faz com a democracia local: não a suprime, não altera o comparecimento eleitoral, não cria barreiras à participação feminina que já não existam em qualquer outro lugar — mas reduz sistematicamente o número de atores com chances reais de disputa e concentra o poder em incumbentes protegidos pelos recursos do petróleo. A redução do NEP em `r fmt(abs(numeros$nep_vereador), 2)` unidades para vereadores e a menor fragmentação das câmaras municipais são a medida precisa dessa concentração. O paradoxo dos votos brancos e nulos menores em municípios petrodependentes completa o quadro: menos opções genuínas geram menos protesto, não mais. A petrodependência não destrói as democracias eleitorais — corroe a qualidade da competição que lhes dá sentido.

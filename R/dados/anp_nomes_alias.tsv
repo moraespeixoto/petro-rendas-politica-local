@@ -1,0 +1,9 @@
+# Grafias da ANP que diferem do nome do IBGE no arquivo-ponte.
+# chave_anp = nome normalizado (A-Z) + '-' + UF, como em chave_nome(); uma linha por grafia, conferida à mão.
+chave_anp	id_municipio	nome_ibge	nota
+PARATI-RJ	3303807	Paraty	grafia antiga usada pela ANP nas tabelas de royalties e de PE
+TRAJANODEMORAIS-RJ	3305901	Trajano de Moraes	grafia da ANP com "i"
+EMBU-SP	3515004	Embu das Artes	nome anterior a 2011 (Lei estadual SP 14.537/2011); Embu-Guaçu é outro município e casa pelo próprio nome
+MOJIDASCRUZES-SP	3530607	Mogi das Cruzes	grafia com "j" na ANP
+QUELUZITA-MG	3153806	Queluzito	grafia da ANP com "a"; único homônimo em MG (Queluz é SP)
+SATNTOANTONIODOSLOPES-MA	2110302	Santo Antônio dos Lopes	erro de digitação no Anuário, edição 2018, tabela 2.18

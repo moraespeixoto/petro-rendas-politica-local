@@ -1,0 +1,16 @@
+# Divergências medidas (13/12/2026) entre a soma municipal das tabelas mensais da ANP e o
+# Anuário Estatístico (municípios por UF, R$ mil). As tabelas mensais "dez-AAAA" (versão
+# antiga, projeto finbra_royalties) e "jan-dez-AAAA" (versão vigente) são idênticas
+# município a município em 2016 (RJ, SE, SP conferidos); a diferença está no Anuário, cuja
+# edição 2018 e 2021 concordam entre si. A série usa a tabela mensal da ANP.
+# O script para se aparecer divergência fora desta lista, ou se o valor de uma daqui mudar
+# mais de R$ 1 mil.
+ano	uf	dif_mil	nota
+2008	SP	948.5	tabela mensal acima do Anuário em 0,54%
+2013	PR	91.0	diferença absoluta pequena (5% de R$ 1,8 mi)
+2013	RN	1455.7	0,61%
+2016	MG	25.1	0,21%
+2016	PB	33.4	0,14%
+2016	RJ	4790.8	0,23%
+2016	SE	5576.4	4,1%; maior divergência relativa entre UFs relevantes
+2020	AP	9.8	diferença absoluta pequena (R$ 9,8 mil)

@@ -1,0 +1,134 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - assets/fonts/OFL.txt
+    - assets/mathjax/**
+  post-render: _pos_render.py
+
+book:
+  title: "Petro-rendas e Política Local"
+  subtitle: "Competição eleitoral e políticas públicas em municípios produtores de petróleo"
+  author:
+    - name: "Vitor de Moraes Peixoto"
+      affiliation: "UENF – Universidade Estadual do Norte Fluminense Darcy Ribeiro"
+  date: "2026-01-01"
+  date-format: "YYYY"
+  search: true
+  downloads: [pdf]
+  page-navigation: true
+  back-to-top-navigation: true
+  open-graph: true
+  twitter-card: true
+  navbar:
+    background: "#0c3547"
+    foreground: light
+  sidebar:
+    style: "docked"
+  page-footer:
+    left: |
+      *Petro-rendas e Política Local* — UENF/FAPERJ (APQ1/2019)
+    right: |
+      [OSF](https://osf.io/zjymd/)
+  chapters:
+    - index.qmd
+    - 01-introducao.qmd
+    - 02-revisao-literatura.qmd
+    - 03-petrodependencia.qmd
+    - 04-gastos-sociais-sus.qmd
+    - 05-reeleicao-petro.qmd
+    - 07-campos-goytacazes.qmd
+    - 08-competicao-partidaria.qmd
+    - 09-impactos-politicos.qmd
+    - 10-conclusoes.qmd
+  appendices:
+    - glossario.qmd
+    - sobre-autores.qmd
+    - produtos.qmd
+    - references.qmd
+
+bibliography: bibliography/book.bib
+csl: bibliography/abnt.csl
+lang: pt-BR
+
+crossref:
+  fig-title: "Figura"
+  tbl-title: "Tabela"
+  eq-title: "Equação"
+  fig-prefix: "Figura"
+  tbl-prefix: "Tabela"
+  eq-prefix: "Equação"
+  sec-prefix: "Seção"
+  chapters: true
+
+format:
+  html:
+    html-math-method:
+      method: mathjax
+      url: "assets/mathjax/tex-chtml.js"
+    execute:
+      echo: true
+    theme:
+      light: [cosmo, custom-light.scss, custom.scss]
+      dark: [slate, custom-dark.scss, custom.scss]
+    respect-user-color-scheme: true
+    grid:
+      sidebar-width: 270px
+      body-width: 840px
+      margin-width: 230px
+      gutter-width: 2rem
+    filters:
+      - assets/filtros/imagem-lazy.lua
+    lightbox: auto
+    code-link: true
+    code-overflow: wrap
+    code-copy: true
+    code-tools:
+      toggle: true
+      source: false
+    citations-hover: true
+    crossrefs-hover: true
+    toc: true
+    toc-depth: 3
+    toc-title: "Neste capítulo"
+    number-sections: true
+    number-depth: 3
+    fig-align: center
+    fig-dpi: 150
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    smooth-scroll: true
+    df-print: paged
+    footnotes-hover: true
+  pdf:
+    documentclass: scrbook
+    papersize: a4
+    fontsize: 12pt
+    linestretch: 1.5
+    geometry:
+      - top=3cm
+      - bottom=2.5cm
+      - left=3cm
+      - right=2.5cm
+    include-in-header:
+      text: |
+        \usepackage{indentfirst}
+        \setlength\parindent{24pt}
+        \setlength\parskip{0pt}
+        \usepackage{microtype}
+        \usepackage{newunicodechar}
+        \newunicodechar{≥}{\ensuremath{\geq}}
+        \newunicodechar{≤}{\ensuremath{\leq}}
+        \newunicodechar{−}{\ensuremath{-}}
+        \newunicodechar{±}{\ensuremath{\pm}}
+        \newunicodechar{×}{\ensuremath{\times}}
+        \newunicodechar{°}{\ensuremath{^{\circ}}}
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  error: false
+  code-fold: true
+  code-summary: "Ver código"
+  cache: false

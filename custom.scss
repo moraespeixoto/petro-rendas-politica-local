@@ -1,0 +1,953 @@
+// Regras do tema do ebook (só HTML). Vale para os dois modos.
+// Nenhuma cor fixa aqui: toda cor vem de var(--petro-*), definida em
+// custom-light.scss e custom-dark.scss. Os defaults abaixo são só tipografia.
+
+/*-- scss:defaults --*/
+
+$font-family-sans-serif: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+$font-family-base:       'Crimson Pro', Georgia, 'Times New Roman', serif;
+$headings-font-family:   'Barlow', 'Helvetica Neue', Arial, sans-serif;
+$font-family-monospace:  'JetBrains Mono', 'Courier New', monospace;
+$font-family-code:       'JetBrains Mono', 'Courier New', monospace;
+$font-weight-bold:       600;
+$headings-font-weight:   600;
+$line-height-base:       1.6;
+$headings-line-height:   1.25;
+
+/*-- scss:rules --*/
+
+// ─── FONTES SERVIDAS PELO SITE (OFL; ver assets/fonts/OFL.txt) ───────────────
+// Caminho relativo a este arquivo: o Quarto copia os woff2 e reescreve o url().
+$petro-latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+$petro-latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+
+@mixin petro-face($family, $file, $weight, $style) {
+  @font-face {
+    font-family: $family;
+    font-style: $style;
+    font-weight: $weight;
+    font-display: swap;
+    src: url("assets/fonts/#{$file}-latin-#{$weight}-#{$style}.woff2") format("woff2");
+    unicode-range: $petro-latin;
+  }
+  @font-face {
+    font-family: $family;
+    font-style: $style;
+    font-weight: $weight;
+    font-display: swap;
+    src: url("assets/fonts/#{$file}-latin-ext-#{$weight}-#{$style}.woff2") format("woff2");
+    unicode-range: $petro-latin-ext;
+  }
+}
+
+@include petro-face('Crimson Pro', 'crimson-pro', 400, normal);
+@include petro-face('Crimson Pro', 'crimson-pro', 400, italic);
+@include petro-face('Crimson Pro', 'crimson-pro', 600, normal);
+@include petro-face('Crimson Pro', 'crimson-pro', 600, italic);
+@include petro-face('Barlow', 'barlow', 400, normal);
+@include petro-face('Barlow', 'barlow', 500, normal);
+@include petro-face('Barlow', 'barlow', 600, normal);
+@include petro-face('JetBrains Mono', 'jetbrains-mono', 400, normal);
+
+$ui: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+$mono: 'JetBrains Mono', 'Courier New', monospace;
+$h1-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+
+// ─── CORPO ────────────────────────────────────────────────────────────────────
+body {
+  background-color: var(--petro-bg);
+  color: var(--petro-text);
+  font-size: clamp(18px, 16px + 0.4vw, 20px);   // 18 a 20 px
+  line-height: 1.6;
+  text-align: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+main.content {
+  // Medida de leitura: o texto corrido fica em 58ch; figuras, tabelas e código
+  // usam a coluna inteira.
+  > p, > ul, > ol, > dl, > blockquote,
+  section > p, section > ul, section > ol, section > dl, section > blockquote,
+  .callout, .leitor-panel p {
+    max-width: 58ch;
+  }
+
+  p, li, dd, .csl-entry, figcaption {
+    overflow-wrap: anywhere;
+  }
+
+  p { margin-bottom: 0.9em; }
+}
+
+@media (max-width: 767.98px) {
+  body { line-height: 1.55; }
+}
+
+strong, b { font-weight: 600; }
+
+// ─── TÍTULOS ──────────────────────────────────────────────────────────────────
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4 {
+  font-family: $ui;
+  color: var(--petro-heading);
+  text-align: left;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  text-wrap: balance;
+}
+
+// Filete azul de abertura de capítulo
+.quarto-title-block .quarto-title::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background-color: var(--petro-rule);
+  border-radius: 1px;
+  margin-bottom: 1.1rem;
+}
+
+h1.title {
+  font-size: $h1-size;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--petro-heading);
+  border: 0;
+  margin-bottom: 0.4rem;
+
+  // Filete âmbar curto embaixo do título
+  &::after {
+    content: "";
+    display: block;
+    width: 4rem;
+    height: 2px;
+    background-color: var(--petro-amber);
+    margin-top: 0.9rem;
+  }
+}
+
+// "CAPÍTULO 4" acima do título; o &nbsp; entre número e título some
+h1.title:has(.chapter-number) { font-size: 0; }
+
+h1.title .chapter-number {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--petro-amber-text);
+  margin-bottom: 0.55rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums lining-nums;
+
+  &::before { content: "Capítulo "; }
+}
+
+h1.title .chapter-title {
+  display: block;
+  font-size: $h1-size;
+  line-height: 1.15;
+}
+
+// Botão "Código" (mostrar/esconder todo o código) ao lado do título
+.quarto-title .quarto-title-block > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.25rem 1rem;
+
+  > h1.title { flex: 1 1 14rem; min-width: 0; }
+}
+
+.code-tools-button {
+  font-family: $ui;
+  font-size: 0.85rem;
+  color: var(--petro-muted);
+  min-height: 44px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 767.98px) {
+  .quarto-title .code-tools-button { order: -1; margin-left: auto; }
+}
+
+h1.title, h2, h3 { overflow-wrap: break-word; }
+
+.quarto-title .subtitle {
+  font-family: $ui;
+  color: var(--petro-muted);
+}
+
+main h1:not(.title) {
+  font-size: $h1-size;
+  line-height: 1.15;
+  margin-top: 2.5rem;
+  padding-top: 0.8rem;
+  border-top: 4px solid var(--petro-rule);
+}
+
+h2 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin-top: 3rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--petro-border);
+}
+
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--petro-link);
+  margin-top: 2rem;
+}
+
+h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--petro-muted);
+}
+
+.header-section-number {
+  font-family: $ui;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--petro-amber-text);
+  margin-right: 0.35em;
+}
+
+// ─── LINKS E FOCO ────────────────────────────────────────────────────────────
+a {
+  color: var(--petro-link);
+  transition: color 0.15s, text-decoration-color 0.15s;
+
+  &:hover { color: var(--petro-link-hover); }
+}
+
+main.content a:not(.btn):not(.anchorjs-link):not(.lightbox):not(.capa-botao):not(.pagination-link),
+.nav-footer a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--petro-link-underline);
+  border-bottom: 0;
+
+  &:hover { text-decoration-color: var(--petro-amber); }
+}
+
+.anchorjs-link { text-decoration: none; }
+
+:focus-visible,
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--petro-focus) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+.navbar :focus-visible,
+.capa :focus-visible {
+  outline-color: var(--petro-amber-on-navy) !important;
+}
+
+.footnote-ref,
+a.footnote-ref,
+.footnote-ref sup {
+  color: var(--petro-amber-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.citation { color: inherit; }
+
+// ─── CITAÇÃO EM BLOCO ────────────────────────────────────────────────────────
+blockquote,
+.blockquote {
+  border-left: 3px solid var(--petro-amber);
+  padding: 0.2em 1.2em;
+  margin: 1.5em 0;
+  color: var(--petro-text);
+  font-style: italic;
+  font-size: 1.05em;
+  background: transparent;
+}
+
+// ─── CÓDIGO ──────────────────────────────────────────────────────────────────
+code {
+  font-family: $mono;
+  font-size: 0.85em;
+  font-variant-ligatures: none;
+  background-color: var(--petro-code-bg);
+  color: var(--petro-code-text);
+  padding: 0.12em 0.32em;
+  border-radius: 3px;
+}
+
+pre code,
+div.sourceCode code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+}
+
+main div.sourceCode,
+main pre.sourceCode {
+  background-color: var(--petro-pre-bg);
+  border: 0;
+  border-left: 3px solid var(--petro-link);
+  border-radius: 0 4px 4px 0;
+}
+
+main pre {
+  font-family: $mono;
+  font-size: 0.82em;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--petro-text);
+}
+
+main pre:not(.sourceCode) {
+  background-color: var(--petro-pre-bg);
+  border: 1px solid var(--petro-border);
+  border-radius: 4px;
+  padding: 0.8em 1em;
+}
+
+// "Ver código": rótulo discreto (contraste do secundário ≥ 6,8:1)
+details.code-fold > summary {
+  font-family: $ui;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--petro-muted);
+  cursor: pointer;
+  min-height: 24px;
+
+  &:hover {
+    color: var(--petro-link);
+    text-decoration: underline;
+    text-decoration-color: var(--petro-link-underline);
+  }
+}
+
+// Saída de console: resultado, não código
+main .cell-output-stdout pre,
+main .cell-output-stderr pre {
+  background: transparent;
+  border: 0;
+  border-left: 2px dotted var(--petro-border);
+  border-radius: 0;
+  padding: 0.2em 0 0.2em 0.9em;
+  font-size: 0.8em;
+  color: var(--petro-muted);
+
+  code { color: inherit; }
+}
+
+.code-copy-button { color: var(--petro-muted); }
+
+// ─── CALLOUTS (prontos para os dois modos) ───────────────────────────────────
+@mixin petro-callout($cor, $texto) {
+  border-left: 4px solid var(#{$cor}) !important;
+  background-color: var(--petro-surface) !important;
+  border-radius: 0 4px 4px 0;
+
+  .callout-header { background-color: transparent !important; }
+
+  .callout-title-container {
+    color: var(#{$texto}) !important;
+    font-family: $ui;
+    font-weight: 600;
+  }
+
+  .callout-icon::before { color: var(#{$cor}) !important; }
+}
+
+.callout { border-color: var(--petro-border) !important; color: var(--petro-text); }
+.callout-note      { @include petro-callout(--petro-link, --petro-heading); }
+.callout-tip       { @include petro-callout(--petro-green, --petro-green-text); }
+.callout-important { @include petro-callout(--petro-amber, --petro-amber-text); }
+.callout-warning   { @include petro-callout(--petro-terra, --petro-terra-text); }
+.callout-caution   { @include petro-callout(--petro-terra, --petro-terra-text); }
+
+// ─── TABELAS: estilo booktabs único (markdown, kable, lightable, gt) ─────────
+main table,
+main .table,
+main .lightable-classic,
+main .gt_table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--petro-text);
+  --bs-table-striped-bg: transparent;
+  --bs-table-striped-color: var(--petro-text);
+  --bs-table-hover-bg: transparent;
+  --bs-table-border-color: var(--petro-border);
+  --bs-table-accent-bg: transparent;
+  font-family: $ui !important;
+  font-size: 0.9rem !important;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--petro-text) !important;
+  background-color: transparent !important;
+  border-collapse: collapse;
+  border-top: 2px solid var(--petro-rule) !important;
+  border-bottom: 2px solid var(--petro-rule) !important;
+  margin: 1.2em 0 1.6em;
+  text-align: left;
+  hyphens: manual;
+}
+
+main table > :not(caption) > * > *,
+main .table > :not(caption) > * > * {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit;
+}
+
+main table th,
+main .lightable-classic thead th,
+main .gt_table .gt_col_heading,
+main .gt_table .gt_column_spanner {
+  font-weight: 600 !important;
+  color: var(--petro-heading) !important;
+  background-color: transparent !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--petro-rule) !important;
+  padding: 0.5em 0.7em !important;
+  vertical-align: bottom;
+}
+
+main table td,
+main .gt_table .gt_row {
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--petro-border) !important;
+  padding: 0.42em 0.7em !important;
+  vertical-align: top;
+  color: var(--petro-text) !important;
+  background-color: transparent !important;
+  overflow-wrap: break-word;
+}
+
+main table tbody tr:last-child td { border-bottom: 0 !important; }
+
+main .gt_table *,
+main .gt_table .gt_heading,
+main .gt_table .gt_title,
+main .gt_table .gt_subtitle,
+main .gt_table .gt_sourcenote,
+main .gt_table .gt_footnote,
+main .gt_table .gt_group_heading,
+main .gt_table .gt_col_headings,
+main .gt_table .gt_table_body,
+main .gt_table .gt_footnotes,
+main .gt_table .gt_sourcenotes {
+  background-color: transparent !important;
+  border-color: var(--petro-border) !important;
+  color: inherit;
+}
+
+main .gt_table .gt_col_headings { border-top: 0 !important; }
+main .gt_table .gt_sourcenote,
+main .gt_table .gt_footnote { color: var(--petro-muted) !important; font-size: 0.82rem !important; }
+
+// Coluna numérica à direita onde o gerador marca
+main table td.gt_right,
+main table td[style*="right"] { font-variant-numeric: tabular-nums lining-nums; }
+
+main caption,
+main .table-caption,
+main .quarto-float-caption-top {
+  caption-side: top;
+  text-align: left !important;
+  font-family: $ui;
+  font-size: 0.9rem;
+  font-style: normal;
+  color: var(--petro-muted) !important;
+  padding: 0 0 0.5em;
+}
+
+// Rolagem própria: a tabela rola, a página não.
+// Sombra na borda quando há mais conteúdo para rolar (sem JS).
+@mixin petro-sombra-rolagem {
+  background:
+    linear-gradient(to right, var(--petro-bg) 30%, transparent) left center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--petro-bg) 30%, transparent) right center / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--petro-scroll-shadow), transparent) left center / 0.8rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--petro-scroll-shadow), transparent) right center / 0.8rem 100% no-repeat scroll;
+}
+
+main .cell-output-display:has(table),
+main .quarto-float:has(table),
+main div:has(> .gt_table) {
+  @include petro-sombra-rolagem;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+@media (max-width: 767.98px) {
+  // tabelas markdown soltas (ex.: limiares do cap. 3) ganham rolagem própria
+  main table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+    width: max-content !important;
+    @include petro-sombra-rolagem;
+  }
+}
+
+// ─── FIGURAS ──────────────────────────────────────────────────────────────────
+main figure { margin: 1.8em 0; }
+
+main img.figure-img,
+main .quarto-figure img.img-fluid {
+  background-color: var(--petro-figure-bg);
+  border: 1px solid var(--petro-figure-border);
+  border-radius: 4px;
+  padding: 12px;
+  filter: var(--petro-figure-filter);
+}
+
+main figcaption,
+main .figure-caption,
+main .quarto-float-caption-bottom {
+  font-family: $ui;
+  font-size: 0.9rem;
+  font-style: normal !important;
+  line-height: 1.45;
+  text-align: left !important;
+  color: var(--petro-muted) !important;
+  margin-top: 0.6em;
+}
+
+.quarto-figure-center > figure > figcaption { text-align: left !important; }
+
+// ─── EQUAÇÕES: rolagem própria no celular ────────────────────────────────────
+mjx-container[display="true"],
+mjx-container[jax][display="true"] {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding-bottom: 2px;
+}
+
+span.math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+// ─── NAVBAR ──────────────────────────────────────────────────────────────────
+.navbar {
+  background-color: var(--petro-navbar-bg) !important;
+  border-bottom: 3px solid var(--petro-amber);
+  font-family: $ui;
+
+  .navbar-brand,
+  .navbar-title {
+    color: var(--petro-amber-on-navy) !important;
+    font-family: $ui;
+    font-weight: 600;
+    font-size: 1rem;
+
+    &:hover { color: var(--petro-on-navy) !important; }
+  }
+
+  .navbar-nav .nav-link,
+  .quarto-navigation-tool,
+  .quarto-navigation-tool i,
+  .quarto-color-scheme-toggle,
+  .quarto-color-scheme-toggle i::before,
+  .aa-DetachedSearchButton,
+  .aa-DetachedSearchButtonIcon,
+  .aa-DetachedSearchButtonIcon svg {
+    color: var(--petro-on-navy) !important;
+  }
+
+  .navbar-nav .nav-link:hover,
+  .quarto-navigation-tool:hover { color: var(--petro-amber-on-navy) !important; }
+}
+
+// Celular: marca encurta com reticências e as ferramentas ficam na mesma linha
+.navbar .navbar-container { flex-wrap: nowrap; }
+.navbar .quarto-navbar-tools { display: flex; flex-wrap: nowrap; flex-shrink: 0; }
+.navbar .navbar-brand-container { min-width: 0; flex: 1 1 auto; }
+.navbar .navbar-brand { min-width: 0; max-width: 100%; }
+.navbar .navbar-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+// Alvos de toque mínimos de 44 px nas ferramentas
+.quarto-navigation-tool,
+.navbar .quarto-color-scheme-toggle,
+.navbar .aa-DetachedSearchButton {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+// ─── BARRA LATERAL ───────────────────────────────────────────────────────────
+.sidebar.sidebar-navigation,
+#quarto-sidebar {
+  background-color: var(--petro-surface) !important;
+  font-family: $ui;
+}
+
+#quarto-sidebar {
+  border-right: 1px solid var(--petro-border);
+  text-align: left;
+  hyphens: manual;
+
+  .sidebar-item-text,
+  .sidebar-link,
+  .sidebar-section .sidebar-item-text {
+    color: var(--petro-text);
+    font-family: $ui;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .sidebar-link { padding-block: 0.3rem; padding-left: 0.55rem; padding-right: 0.4rem; }
+
+  // Número e título na mesma linha, com recuo pendente
+  .menu-text {
+    display: block;
+    padding-left: 1.7em;
+    text-indent: -1.7em;
+  }
+
+  .chapter-number {
+    display: inline-block;
+    min-width: 1.15em;
+    text-indent: 0;
+    color: var(--petro-muted);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .sidebar-link.active,
+  .sidebar-item-text.sidebar-link.active {
+    color: var(--petro-heading) !important;
+    font-weight: 600;
+    background-color: var(--petro-tint-amber);
+    box-shadow: inset 3px 0 0 var(--petro-amber);
+    border-radius: 0 3px 3px 0;
+
+    .chapter-number { color: var(--petro-amber-text); }
+  }
+
+  .sidebar-item-section {
+    border-top: 1px solid var(--petro-border);
+    margin-top: 0.5rem;
+    padding-top: 0.4rem;
+  }
+
+  .sidebar-item-section .sidebar-item-section { border-top: 0; margin-top: 0; padding-top: 0; }
+
+  .sidebar-title, .sidebar-header { color: var(--petro-heading); }
+}
+
+// ─── TOC À DIREITA ("Neste capítulo") ────────────────────────────────────────
+#TOC,
+#quarto-margin-sidebar {
+  font-family: $ui;
+  font-size: 0.85rem;
+  text-align: left;
+  hyphens: manual;
+}
+
+#TOC {
+  h2, #toc-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--petro-muted);
+    border: 0;
+    margin-top: 0;
+  }
+
+  .nav-link {
+    color: var(--petro-muted);
+    padding-top: 0.2em;
+    padding-bottom: 0.2em;
+    text-decoration: none;
+
+    &:hover { color: var(--petro-heading); }
+
+    &.active {
+      color: var(--petro-heading);
+      font-weight: 600;
+      border-left-color: var(--petro-amber) !important;
+    }
+  }
+}
+
+// ─── MIGALHA DE PÃO (celular): uma linha, rolagem própria ───────────────────
+.quarto-secondary-nav {
+  background-color: var(--petro-bg) !important;
+  border-bottom: 1px solid var(--petro-border);
+
+  .container-fluid { min-width: 0; }
+
+  .quarto-btn-toggle,
+  .quarto-page-breadcrumbs,
+  .breadcrumb {
+    background-color: transparent !important;
+    background-image: none !important;   // o slate pinta gradiente cinza
+    text-shadow: none;
+    border: 0;
+    box-shadow: none;
+    color: var(--petro-text);
+  }
+
+  .quarto-page-breadcrumbs {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-x: auto;
+    font-family: $ui;
+  }
+
+  .breadcrumb {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    margin-bottom: 0;
+  }
+
+  .breadcrumb-item a { color: var(--petro-text); text-decoration: none; }
+  .chapter-number { display: inline; color: var(--petro-muted); }
+
+  a.flex-grow-1 { min-width: 0; }
+}
+
+// ─── NAVEGAÇÃO ANTERIOR / PRÓXIMO ────────────────────────────────────────────
+.page-navigation {
+  gap: 1rem;
+  margin-top: 3rem;
+  font-family: $ui;
+
+  .nav-page { flex: 1 1 0; min-width: 0; }
+
+  .nav-page a.pagination-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--petro-border);
+    border-radius: 6px;
+    background-color: var(--petro-surface);
+    color: var(--petro-heading);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+
+    &:hover { border-color: var(--petro-amber); color: var(--petro-link); }
+  }
+
+  .nav-page-next a.pagination-link { justify-content: flex-end; text-align: right; }
+
+  .nav-page-text { min-width: 0; }
+
+  @media (max-width: 767.98px) {
+    flex-direction: column;
+
+    .nav-page { flex: 1 1 auto; width: 100%; }
+    .nav-page a.pagination-link { width: 100%; }
+  }
+
+  .chapter-number {
+    color: var(--petro-amber-text);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+#quarto-back-to-top {
+  font-family: $ui;
+  font-size: 0.9rem;
+  color: var(--petro-heading);
+  background-color: var(--petro-surface);
+  border: 1px solid var(--petro-border);
+}
+
+// ─── RODAPÉ (.nav-footer) ────────────────────────────────────────────────────
+footer.footer,
+.nav-footer {
+  background-color: var(--petro-surface) !important;
+  color: var(--petro-muted);
+  font-family: $ui;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--petro-border);
+
+  p { margin: 0; }
+
+  a { color: var(--petro-link); }
+}
+
+// ─── REFERÊNCIAS E GLOSSÁRIO ─────────────────────────────────────────────────
+.csl-entry {
+  margin-bottom: 0.75em;
+  text-align: left;
+  padding-left: 0;
+  text-indent: 0;
+}
+
+main hr {
+  border: 0;
+  border-top: 1px solid var(--petro-border);
+  opacity: 1;
+  margin: 1.5rem 0;
+}
+
+section.footnotes {
+  font-size: 0.88em;
+  color: var(--petro-muted);
+  border-top: 1px solid var(--petro-border);
+  font-family: $ui;
+}
+
+// ─── PREFÁCIO: PAINÉIS DE LEITOR ─────────────────────────────────────────────
+.leitor-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 1.6rem;
+  padding: 0;
+  border: 0;
+
+  > section,
+  > div {
+    padding: 0.9rem 1.1rem;
+    border-left: 4px solid var(--petro-border);
+    border-radius: 0 6px 6px 0;
+    background-color: var(--petro-surface);
+  }
+
+  h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    margin: 0 0 0.4rem;
+    border: 0;
+  }
+
+  p {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--petro-text);
+    margin-bottom: 0;
+  }
+
+  > .leitor-curioso     { border-left-color: var(--petro-link);  background-color: var(--petro-tint-navy); }
+  > .leitor-gestor      { border-left-color: var(--petro-amber); background-color: var(--petro-tint-amber); }
+  > .leitor-pesquisador { border-left-color: var(--petro-green); background-color: var(--petro-tint-green); }
+
+  > .leitor-curioso h4     { color: var(--petro-heading); }
+  > .leitor-gestor h4      { color: var(--petro-amber-text); }
+  > .leitor-pesquisador h4 { color: var(--petro-green-text); }
+}
+
+// ─── CAPA (topo do index) ────────────────────────────────────────────────────
+// A capa substitui o bloco de título padrão: só um h1 na página ("Prefácio").
+main.content:has(.capa) #title-block-header { display: none; }
+
+.capa {
+  background-color: var(--petro-navbar-bg);
+  color: var(--petro-on-navy);
+  border-top: 6px solid var(--petro-amber);
+  border-radius: 4px;
+  padding: clamp(1.75rem, 1rem + 4vw, 3.5rem) clamp(1.25rem, 0.5rem + 4vw, 3.5rem);
+  margin: 0.5rem 0 2.5rem;
+
+  p { margin: 0; max-width: none; }
+
+  .capa-titulo {
+    display: block;
+    font-family: $ui;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--petro-on-navy);
+    text-wrap: balance;
+    hyphens: manual;
+  }
+
+  .capa-subtitulo {
+    display: block;
+    margin-top: 0.9rem;
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem);
+    line-height: 1.35;
+    color: var(--petro-on-navy-muted);
+    max-width: 34em;
+    text-wrap: balance;
+  }
+
+  .capa-autoria {
+    display: block;
+    margin-top: 1.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--petro-amber);
+    font-family: $ui;
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    color: var(--petro-amber-on-navy);
+  }
+
+  .capa-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.8rem;
+  }
+
+  a.capa-botao {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.6rem 1.3rem;
+    border-radius: 4px;
+    font-family: $ui;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    border: 2px solid var(--petro-amber-on-navy);
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  a.capa-botao-primario {
+    background-color: var(--petro-amber-on-navy);
+    color: var(--petro-navbar-bg);
+
+    &::after { content: "\2192"; margin-left: 0.5em; }
+
+    &:hover { background-color: var(--petro-on-navy); border-color: var(--petro-on-navy); color: var(--petro-navbar-bg); }
+  }
+
+  a.capa-botao-secundario {
+    background-color: transparent;
+    color: var(--petro-on-navy);
+
+    &:hover { background-color: var(--petro-on-navy); border-color: var(--petro-on-navy); color: var(--petro-navbar-bg); }
+  }
+}
+
+// O slate (tema escuro) pinta gradiente cinza em botões e migalha; tira nos
+// botões de ferramenta do livro.
+.code-tools-button,
+.quarto-color-scheme-toggle,
+.quarto-navigation-tool,
+.quarto-btn-toggle {
+  background-image: none !important;
+  background-color: transparent !important;
+  text-shadow: none;
+  box-shadow: none;
+}
+.code-tools-button { border: 1px solid var(--petro-border); }

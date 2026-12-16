@@ -1,0 +1,100 @@
+::: {.content-visible when-format="html"}
+:::: {.capa}
+[Petro-rendas e Política Local]{.capa-titulo}
+
+[Competição eleitoral e políticas públicas em municípios produtores de petróleo]{.capa-subtitulo}
+
+[Vitor de Moraes Peixoto · UENF · 2026]{.capa-autoria}
+
+::::: {.capa-botoes}
+[Começar a leitura](01-introducao.html){.capa-botao .capa-botao-primario} [Baixar PDF](Petro-rendas-e-Política-Local.pdf){.capa-botao .capa-botao-secundario download=""}
+:::::
+
+<!-- resumo: aguardando texto do autor -->
+::::
+:::
+
+# Prefácio {.unnumbered}
+```{r setup-numeros, include=FALSE}
+source("R/00_numeros.R")
+```
+
+
+## Sobre este livro
+
+Este livro reúne os resultados de uma pesquisa financiada pela **Fundação Carlos Chagas Filho de Amparo à Pesquisa do Estado do Rio de Janeiro (FAPERJ)**, desenvolvida entre 2019 e 2025 no **Laboratório de Estudos de Políticas e Eleições (LEPE)** da Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF).
+
+A pesquisa parte de uma pergunta direta: **o que acontece com a política local quando o petróleo acaba?** Mais especificamente: como municípios que dependem fortemente de royalties do petróleo gerenciam seus recursos públicos — e como isso afeta serviços como saúde e educação, as chances de reeleição dos prefeitos e a própria competição entre partidos?
+
+Para responder a essas perguntas, analisamos **`r format(numeros$municipios, big.mark = ".")` municípios brasileiros** ao longo do período 2004–2020, com uma cross-section eleitoral em 2024 e ênfase nos municípios fluminenses beneficiários de royalties. A trajetória é marcada por dois momentos: uma bonança sem precedentes entre 2004 e 2013, quando os preços do petróleo chegaram a ultrapassar US$ 120 por barril, e uma crise abrupta a partir de 2014, quando o barril despencou para menos de US$ 40.
+
+Essa oscilação extrema criou uma oportunidade rara para a ciência política: um *experimento natural* em larga escala, que permite observar como os mesmos municípios se comportaram de maneiras radicalmente diferentes em contextos opostos.
+
+## Para quem é este livro?
+
+::: leitor-panel
+::: leitor-curioso
+
+#### O leitor curioso
+
+Interessado em entender como o petróleo molda a política do seu município, sem necessariamente conhecer estatística ou ciência política. Priorizamos linguagem acessível e exemplos concretos, e cada conceito técnico é explicado no fluxo do texto e reunido ao final no Glossário.
+:::
+
+::: leitor-gestor
+
+#### O gestor público ou jornalista
+
+Que precisa de evidências para tomar decisões ou reportar com rigor. Cada capítulo abre situando o problema e fecha com uma conclusão que sintetiza os achados e suas implicações práticas.
+:::
+
+::: leitor-pesquisador
+
+#### O pesquisador
+
+Que busca rigor metodológico, transparência nos dados e possibilidade de replicação. O código R de cada análise pode ser expandido clicando em "Ver código"; os scripts que reconstroem os bancos e o manifesto de dados estão no GitHub, e os dados primários são públicos nas fontes citadas.
+:::
+:::
+
+## Como navegar neste livro
+
+Os capítulos seguem uma estrutura acadêmica uniforme. Cada um abre com um parágrafo que situa o problema de pesquisa e antecipa o argumento; desenvolve-se em seções temáticas que apresentam o referencial teórico, os dados e a análise; e fecha com uma **Conclusão** e uma **Síntese do capítulo**, que recuperam em prosa o que foi feito e o que foi encontrado. Os capítulos empíricos (3 a 9) intercalam a argumentação com gráficos e tabelas gerados em R.
+
+O código que produziu cada figura está oculto por padrão. Para examiná-lo, clique no botão **"Ver código"** logo acima da figura ou tabela correspondente — um recurso pensado para o leitor que deseja auditar ou replicar cada passo da análise.
+
+## Roteiro do livro
+
+| Capítulo | Pergunta central |
+|---|---|
+| **1 — Introdução** | Por que estudar municípios petrodependentes? |
+| **2 — Revisão da literatura** | O que a pesquisa acadêmica já sabe sobre royalties e política local? |
+| **3 — Petrodependência** | Como medir a dependência de um município em relação ao petróleo? |
+| **4 — Royalties e saúde** | Como a crise dos royalties afetou o financiamento da saúde pública? |
+| **5 — Royalties, gastos e reeleição** | Gastar em saúde reelege prefeitos? Como os royalties amplificam esse efeito? |
+| **6 — Campos dos Goytacazes** | O que o maior caso de petrodependência do Brasil nos ensina? |
+| **7 — Sistema partidário fluminense** | Como o petróleo moldou a competição entre partidos no Rio de Janeiro? |
+| **8 — Impactos políticos** | Municípios petrodependentes têm uma democracia diferente? |
+| **9 — Conclusões** | O que aprendemos e o que fazer com isso? |
+
+## Ciência aberta e reprodutibilidade
+
+Em consonância com os princípios da ciência aberta, o código de análise, os scripts que reconstroem os bancos e o manifesto de dados estão disponíveis no GitHub do projeto. Os dados primários são públicos nas fontes oficiais citadas; os arquivos que não podem ser redistribuídos estão documentados no README de dados. A abertura dos procedimentos fortalece a robustez das conclusões e permite que outros pesquisadores repliquem ou contestem as análises a partir dos mesmos scripts e das mesmas fontes.
+
+## Acesso aos dados
+
+Os repositórios públicos do projeto:
+
+- **Open Science Framework (OSF)**: [osf.io/zjymd](https://osf.io/zjymd/) — PDFs e materiais de divulgação
+- **GitHub**: [github.com/moraespeixoto/petro-rendas-politica-local](https://github.com/moraespeixoto/petro-rendas-politica-local)
+
+## Financiamento e apoio institucional
+
+Este trabalho foi realizado com apoio da **FAPERJ** (Processo APQ1/2019; E-26/210.545/2019) e do **LEPE/UENF**.
+
+## Como citar este livro
+
+```
+Peixoto, V. M. (2026). Petro-rendas e Política Local:
+Competição eleitoral e políticas públicas em municípios produtores
+de petróleo. Manuscrito em preparação.
+Disponível em: https://moraespeixoto.github.io/petro-rendas-politica-local/
+```

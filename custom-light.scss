@@ -1,0 +1,65 @@
+// Tema CLARO do ebook (só HTML). Só variáveis e tokens --petro-*.
+// As regras ficam em custom.scss e usam apenas var(--petro-*).
+// Contrastes WCAG 2.x sobre --petro-bg (#fbfaf7) conferidos por script:
+// texto 16,0 · título 12,5 · link 7,3 · secundário 6,8 · âmbar-texto 5,9
+// sublinhado do link 4,1 · foco 4,3 · código 11,1.
+
+/*-- scss:defaults --*/
+
+// Fontes servidas pelo próprio site: nada do Google Fonts.
+$web-font-path: false;
+
+$body-bg:            #fbfaf7;
+$body-color:         #1c1c2e;
+$link-color:         #155a75;
+$link-hover-color:   #0c3547;
+$headings-color:     #0c3547;
+$primary:            #0c3547;
+$secondary:          #4f586b;
+$text-muted:         #4f586b;
+$border-color:       #d6d0c4;
+$code-bg:            #f1ede4;
+$code-color:         #0c3547;
+$light:              #f3f0e8;
+
+/*-- scss:rules --*/
+
+:root {
+  --petro-bg:             #fbfaf7;
+  --petro-surface:        #f3f0e8;
+  --petro-text:           #1c1c2e;
+  --petro-heading:        #0c3547;
+  --petro-link:           #155a75;
+  --petro-link-underline: #4e8296;
+  --petro-link-hover:     #0c3547;
+  --petro-muted:          #4f586b;
+  --petro-border:         #d6d0c4;
+  --petro-rule:           #0c3547;   // filetes de título e de tabela
+
+  --petro-amber:          #c17f24;   // só filete e borda, nunca texto
+  --petro-amber-text:     #8a5512;
+  --petro-terra:          #b54a2e;
+  --petro-terra-text:     #9a3d24;
+  --petro-green:          #1d6b52;
+  --petro-green-text:     #17604a;
+  --petro-focus:          #a8690f;
+
+  --petro-code-bg:        #f1ede4;
+  --petro-code-text:      #0c3547;
+  --petro-pre-bg:         #f3f0e8;
+
+  --petro-navbar-bg:      #0c3547;
+  --petro-on-navy:        #ffffff;
+  --petro-on-navy-muted:  #d9e4ea;
+  --petro-amber-on-navy:  #e7b25e;   // âmbar sobre azul-marinho: 6,8:1
+
+  --petro-figure-bg:      #ffffff;
+  --petro-figure-border:  #d6d0c4;
+  --petro-figure-filter:  none;
+
+  --petro-scroll-shadow:  rgba(12, 53, 71, 0.18);
+  --petro-tint-navy:      rgba(12, 53, 71, 0.05);
+  --petro-tint-amber:     rgba(193, 127, 36, 0.07);
+  --petro-tint-green:     rgba(29, 107, 82, 0.06);
+  --petro-tint-terra:     rgba(181, 74, 46, 0.06);
+}
