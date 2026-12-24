@@ -1,8 +1,9 @@
 ---
-title: "Royalties e Saúde nos Municípios Brasileiros"
 code-fold: true
 code-summary: "Ver código"
 ---
+
+# Royalties e Saúde nos Municípios Brasileiros {#sec-gastos-sus}
 
 ```{r}
 #| label: setup
@@ -110,9 +111,9 @@ A resposta é mais estreita do que a pergunta. O gasto total em saúde dos munic
 
 ### Da abundância à fragilidade: o que a literatura prevê
 
-A literatura internacional sobre a maldição dos recursos oferece três mecanismos que poderiam explicar o efeito dos royalties sobre a saúde. Robinson, Torvik e Verdier [-@robinson2006] argumentam que governantes em contextos de recursos abundantes têm incentivo para expandir gasto público de alta visibilidade — contratação de funcionários, obras, serviços — durante o boom, criando compromissos de difícil reversão que se tornam passivos fiscais no momento da crise. No setor de saúde, isso significa construção de UBS, contratação de médicos e agentes comunitários de saúde, e expansão de equipes ESF que a bonança permite mas a crise não sustenta. Caselli e Michaels [-@caselliOilWindfallsImprove2013], analisando justamente os municípios brasileiros, documentaram que royalties geram o que chamam de "gasto fantasma": o dinheiro aparece no balanço mas não se traduz em melhoria correspondente de bem-estar. Este capítulo testa se a saúde municipal é um dos canais onde esse fantasma opera — e, mais especificamente, se o mecanismo é o oposto do esperado: não o desvio do dinheiro para o alto, mas a construção de um sistema de saúde que cresce sobre receitas voláteis e perde financiamento quando elas somem.
+A literatura sobre a maldição dos recursos, discutida na @sec-cap2-teoria, ajuda a prever o que acontece com a saúde quando a renda do petróleo sobe e depois cai. No modelo de Robinson, Torvik e Verdier [-@robinson2006], uma alta duradoura da renda torna o cargo mais valioso e leva o governante a contratar mais servidores entre os que o apoiam. O modelo não trata de saúde, mas sugere que parte da renda vira despesa difícil de cortar, como a de equipes e unidades de atendimento. Caselli e Michaels [-@caselliOilWindfallsImprove2013] mostram que o gasto declarado pelos municípios do litoral com petróleo aumentou sem melhora equivalente nos serviços. Este capítulo examina uma possibilidade diferente da do dinheiro que some, a de um sistema de saúde que cresce com uma receita instável e perde financiamento quando ela cai.
 
-A tese de Denise Terra [-@terra2007] sobre Campos dos Goytacazes documenta, na escala intraurbana, exatamente essa dinâmica: durante a bonança, os royalties financiam investimentos urbanos concentrados nas áreas de maior status socioeconômico, ampliando a desigualdade territorial; quando a receita oscila, as regiões periféricas — que dependem inteiramente do gasto público para ter acesso a serviços — são as primeiras a sofrer. No setor de saúde, o equivalente é a periferia dos municípios petrodependentes: populações que só têm acesso à saúde pelo SUS e que dependem da atenção básica financiada pelos royalties para qualquer cuidado preventivo.
+A tese de Denise Terra [-@terra2007] mostra, para Campos dos Goytacazes, que a parte do investimento em obras destinada aos setores mais pobres da cidade caiu e não se recuperou quando os royalties cresceram, como se viu na @sec-cap2-campos. O estudo termina em 2004 e não trata da queda da renda. Se a atenção básica também depender dela, porém, quem mais perde com um corte são os moradores que só têm o SUS, em geral os dos bairros mais pobres.
 
 ### O canal institucional: a Lei 12.858/2013 e o gasto adicional
 

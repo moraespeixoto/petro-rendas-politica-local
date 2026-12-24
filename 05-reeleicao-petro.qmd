@@ -1,6 +1,4 @@
----
-title: "Royalties, Gastos Públicos e Reeleição Municipal"
----
+# Royalties, Gastos Públicos e Reeleição Municipal {#sec-reeleicao-petro}
 
 ```{r setup-numeros, include=FALSE}
 source("R/00_numeros.R")
@@ -10,7 +8,7 @@ fmt_n <- function(x) format(x, big.mark = ".", decimal.mark = ",", trim = TRUE)
 ```
 
 
-Desde 1997, quando a Emenda Constitucional 16 autorizou a reeleição de prefeitos, a pergunta sobre o que determina a permanência ou a derrota do incumbente tornou-se central na ciência política brasileira. Este capítulo acrescenta a essa discussão uma variável que a literatura havia negligenciado: os royalties do petróleo. O argumento se desenvolve em duas frentes complementares. A primeira, analítica, aplica a regressão logística às eleições municipais de 2016: entre os prefeitos que concorreram, os que gastaram mais em saúde por habitante foram reeleitos com mais frequência, e o gasto em educação por aluno não mostra a mesma associação. Uma explicação possível é a clareza com que os eleitores atribuem ao prefeito a responsabilidade pela atenção básica. A segunda, empírica, aplica modelos multiníveis a quatro ciclos eleitorais (2005–2020), controlando desigualdade, porte, gênero e competição, e separa duas decisões: a do prefeito, de tentar a reeleição, e a do eleitor, de reelegê-lo. Nos municípios em que as rendas do petróleo superam `r L[4]`% da receita, a regra de petrodependência do livro, os prefeitos têm chances `r pct_aumento(numeros$reel_tenta_or)` maiores de tentar a reeleição. Entre os que tentam, as chances de vencer são `r pct_aumento(numeros$reel_vence_or)` maiores, com um intervalo de confiança que não descarta a ausência de efeito. A vantagem dos municípios petrodependentes está, sobretudo, na decisão de concorrer.
+Desde 1997, quando a Emenda Constitucional 16 autorizou a reeleição de prefeitos, a pergunta sobre o que determina a permanência ou a derrota do incumbente tornou-se central na ciência política brasileira. Este capítulo acrescenta a essa discussão os royalties do petróleo, cuja relação com a reeleição muda de um estudo para outro, como mostrou a @sec-cap2-reeleicao. O argumento se desenvolve em duas frentes complementares. A primeira, analítica, aplica a regressão logística às eleições municipais de 2016: entre os prefeitos que concorreram, os que gastaram mais em saúde por habitante foram reeleitos com mais frequência, e o gasto em educação por aluno não mostra a mesma associação. Uma explicação possível é a clareza com que os eleitores atribuem ao prefeito a responsabilidade pela atenção básica. A segunda, empírica, aplica modelos multiníveis a quatro ciclos eleitorais (2005–2020), controlando desigualdade, porte, gênero e competição, e separa duas decisões: a do prefeito, de tentar a reeleição, e a do eleitor, de reelegê-lo. Nos municípios em que as rendas do petróleo superam `r L[4]`% da receita, a regra de petrodependência do livro, os prefeitos têm chances `r pct_aumento(numeros$reel_tenta_or)` maiores de tentar a reeleição. Entre os que tentam, as chances de vencer são `r pct_aumento(numeros$reel_vence_or)` maiores, com um intervalo de confiança que não descarta a ausência de efeito. A vantagem dos municípios petrodependentes está, sobretudo, na decisão de concorrer.
 
 *Partes deste capítulo foram publicadas originalmente em: [@leal_barreto_reeleicao_2023]; [@peixoto_uma_2021].*
 
@@ -73,25 +71,19 @@ Os trabalhos sobre reeleição de prefeitos brasileiros podem ser organizados em
 
 ### O prefeito como favorito?
 
-O primeiro esforço longitudinal abrangente foi o de Barreto [@barretoCabecaCorpoIncumbent2014a], analisando quatro eleições (2000–2012) em todos os municípios. Seus números são reveladores: 61% dos partidos no poder lançam candidato à reeleição; dos prefeitos elegíveis, cerca de 70% optam por concorrer; desses, **60,6% vencem**. Em termos brutos, o prefeito que decide tentar a reeleição tem mais chances de vencer do que perder.
+Os prefeitos que concorrem à reeleição vencem com frequência, mas isso não prova que o cargo dê vantagem. A @sec-cap2-reeleicao mostrou que, quando se comparam candidatos eleitos e derrotados por margem estreita, a passagem pelo cargo vem acompanhada de perda de votos, e não de ganho. A diferença sugere que a taxa alta de vitórias reflete em parte a decisão de concorrer, porque o prefeito com poucas chances pode desistir antes. Por isso este capítulo separa as duas etapas, a de tentar a reeleição e a de vencer.
 
-Cavalcante [@cavalcanteValePenaSer2015a] confirmou o padrão nas eleições de 2008: eleitores recompensam prefeitos que adotam boa gestão das contas públicas, medida pelo Índice Firjan de Gestão Fiscal. Governar bem importa — mas nem sempre da mesma forma.
-
-O resultado mais provocativo vem de Brambor e Ceneviva [@bramborReeleicaoContinuismoNos2012], que usaram **regressão descontínua** para isolar o efeito causal de vencer uma eleição. A técnica compara candidatos que venceram por 1 voto — praticamente idênticos aos que perderam por 1 voto — nas eleições seguintes. A conclusão é contra-intuitiva: candidatos que venceram por margem mínima **não apresentam vantagem competitiva** na eleição seguinte. Quando controlamos adequadamente as características do candidato e do município, a vantagem do titular desaparece.
-
-A interpretação mais plausível é que as **altas taxas de reeleição observadas** refletem seleção de candidatos: prefeitos que tentam a reeleição são, em média, melhores do que os que não tentam. O "favoritismo" observado é parcialmente espúrio.
+Entre os que concorrem, a gestão também conta. Nas eleições de 2008, segundo Cavalcante [-@cavalcanteValePenaSer2015a], os eleitores recompensaram os prefeitos com boa gestão das contas públicas, medida pelo Índice Firjan de Gestão Fiscal.
 
 ### O ciclo político-orçamentário
 
-Meneguin, Bugarin e Carvalho [@meneguinQueLevaUm2005], estudando 4.098 municípios em 2000, chegaram a uma conclusão contra-intuitiva: "se a probabilidade de reeleição for alta, menores serão os gastos públicos". Prefeitos com alta chance de reeleição não precisam comprar votos — podem governar com mais responsabilidade fiscal.
+Nos dados de 4.098 municípios em 2000, Meneguin, Bugarin e Carvalho [-@meneguinQueLevaUm2005] observam gasto menor onde a chance de reeleição é maior. O prefeito com boas chances teria menos motivo para gastar com vistas à eleição, ideia que os autores atribuem a um trabalho anterior de Meneguin e Bugarin.
 
-Sakurai [@sakuraiTestandoHipoteseCiclos2005] encontrou o padrão oposto: "maior volume de despesa ao longo de um mandato eleva a probabilidade de reeleição" — mas "maiores desajustes fiscais especificamente nos anos eleitorais são prejudiciais". O eleitor recompensa quem gasta mais no longo prazo, mas pune a irresponsabilidade de último momento.
-
-Klein [@kleinReelectionIncentivesPolitical2010a] confirmou o ciclo em 5.406 municípios: "em média, os prefeitos reeleitos gastam cerca de 3% a mais em anos eleitorais do que os não reeleitos". O ciclo existe — mas funciona moderadamente.
+Outros dois estudos procuram o aumento do gasto perto da eleição. Klein [-@kleinReelectionIncentivesPolitical2010a] compara 5.406 municípios entre 2000 e 2004 e calcula que os prefeitos que podiam concorrer à reeleição gastaram cerca de 3% a mais no ano eleitoral do que os que não podiam. Sakurai [-@sakuraiTestandoHipoteseCiclos2005], com dados dos municípios paulistas de 1989 a 2001, testa a versão da teoria em que o eleitor avalia o prefeito de forma racional e não encontra evidência dela.
 
 ### Reeleição e irregularidades
 
-Um terceiro conjunto investiga se a possibilidade de reeleição tem efeito disciplinador ou corruptor. A intuição do "eleitorado como fiscal" sugere que prefeitos que desejam se reeleger teriam incentivo para evitar irregularidades. Mas a evidência vai na direção oposta: municípios com mais recursos petrolíferos registravam mais operações da polícia federal [@caselliOilWindfallsImprove2013] — e o efeito era mais forte quando havia eleições próximas. O petróleo amplia tanto os incentivos para gastar eleitoralmente quanto os incentivos para desviar.
+Um terceiro conjunto investiga se a possibilidade de reeleição tem efeito disciplinador ou corruptor. A intuição do "eleitorado como fiscal" sugere que prefeitos que desejam se reeleger teriam incentivo para evitar irregularidades. A evidência reunida na @sec-cap2-democracia é compatível com essa intuição. Baragwanath [-@baragwanath2020windfalls] encontra mais sinais de corrupção nos municípios que recebem royalties, e a diferença é maior entre os prefeitos em segundo mandato, que já não podem concorrer.
 
 ## As eleições de 2016: um momento de ruptura
 
@@ -99,7 +91,7 @@ Este capítulo analisa a reeleição em 2016 como variável dependente do primei
 
 1. **Maior taxa de desistência**: cerca de 37% dos prefeitos elegíveis optaram por não tentar — a crise tornava o cenário desfavorável
 2. **Menor taxa de sucesso**: apenas 47% dos candidatos à reeleição venceram — mínimo histórico pós-EC 16
-3. **Contexto adverso**: crise econômica severa, escândalos de corrupção e movimentos de renovação [@amorimnetoCRISEPOLITICABRASILEIRA2016] criaram ambiente excepcionalmente hostil ao incumbente
+3. **Contexto adverso**: a crise política e econômica de 2015 e 2016 [@amorimnetoCRISEPOLITICABRASILEIRA2016] coincidiu com o fim do mandato, o que tende a prejudicar quem está no cargo
 4. **Dados completos**: séries de gastos que permitem análise integrada com a dimensão municipal
 
 ### A estratégia analítica: regressão logística
@@ -173,11 +165,11 @@ Maior clareza de responsabilidade produz maior possibilidade de ser responsabili
 
 ## O elo com os royalties: quatro canais de influência
 
-Se o gasto em saúde se associa à reeleição, e se royalties ampliam a capacidade fiscal do município para fazer esse gasto, petrodependência e reeleição podem estar ligadas por uma cadeia de incentivos. A literatura aponta canais distintos pelos quais os royalties se convertem em vantagem eleitoral. O primeiro é a expansão fiscal: royalties ampliam o orçamento disponível para serviços públicos, obras e empregos, todos visíveis e politicamente valorizados pelo eleitor. O segundo é o emprego público: Caselli e Michaels [-@caselliOilWindfallsImprove2013] documentaram que municípios petrolíferos expandem o emprego público de forma desproporcional à melhoria nos serviços — o "gasto fantasma" que, mesmo sem se converter em bem-estar mensurável, gera votos. O terceiro é o amortecimento de crises: em períodos de retração econômica, municípios com royalties mantêm serviços que os demais são forçados a cortar, gerando vantagem relativa para o incumbente. O quarto, e mais sutil, é a seleção eleitoral: prefeitos de municípios ricos em royalties decidem concorrer com mais frequência e mais confiança, e candidatos que decidem concorrer com confiança tendem a fazer campanhas mais competitivas.
+Se o gasto em saúde se associa à reeleição, e se royalties ampliam a capacidade fiscal do município para fazer esse gasto, petrodependência e reeleição podem estar ligadas por uma cadeia de incentivos. A literatura aponta canais distintos pelos quais os royalties se convertem em vantagem eleitoral. O primeiro é a expansão fiscal: royalties ampliam o orçamento disponível para serviços públicos, obras e empregos, todos visíveis e politicamente valorizados pelo eleitor. O segundo é o emprego público. Monteiro e Ferraz [-@monteiro2012unaccountable] encontram mais servidores nos municípios do litoral com mais royalties e, em 2000, mais reeleição, ganho que não se confirma em 2008. O terceiro é o amortecimento de crises: em períodos de retração econômica, municípios com royalties mantêm serviços que os demais são forçados a cortar, gerando vantagem relativa para o incumbente. O quarto, e mais sutil, é a seleção eleitoral: prefeitos de municípios ricos em royalties decidem concorrer com mais frequência e mais confiança, e candidatos que decidem concorrer com confiança tendem a fazer campanhas mais competitivas.
 
 ### O paradoxo da prosperidade sem resultado
 
-Se os royalties não melhoram indicadores sociais — como o Capítulo 2 documentou com base em Caselli e Michaels (2013) —, por que ajudam a reeleger prefeitos?
+Se os royalties melhoram pouco os serviços, como mostrou a @sec-cap2-gasto, por que ajudariam a reeleger prefeitos?
 
 A resposta é política, não técnica: *o que importa eleitoralmente não é o que melhora, mas o que é visível*. Obras, empregos públicos e eventos inaugurais são altamente visíveis. Melhoria nos índices de mortalidade infantil ou na taxa de conclusão do ensino médio é estatisticamente real mas politicamente invisível. O mecanismo entre royalties e reeleição passa pela visibilidade, não pela efetividade.
 

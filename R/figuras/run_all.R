@@ -39,6 +39,7 @@ etapas <- list(
   list(arquivo = "05_fig_love.R",          chamada = "faz_love_plots()"),
   list(arquivo = "06_fig_sintese_cs.R",    chamada = "faz_sintese_cs()"),
   list(arquivo = "07_fig_cap5.R",          chamada = "faz_fig_cap5()"),
+  list(arquivo = "19_nep_serie.R",         chamada = "faz_fig_nep_serie()"),
   list(arquivo = "08_fig_cap9.R",          chamada = "faz_cap9()")
 )
 

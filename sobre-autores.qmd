@@ -4,9 +4,9 @@ title: "Sobre os Autores"
 
 ## Vitor Peixoto (Coordenador)
 
-Professor do Laboratório de Estudos da Sociedade Civil e do Estado (LESCE) da Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF). Doutor em Ciência Política pelo Instituto Universitário de Pesquisas do Rio de Janeiro (IUPERJ). Pesquisador com produção nas áreas de comportamento eleitoral, sistemas partidários, políticas públicas e royalties do petróleo. Coordenador do projeto FAPERJ APQ1-2019 "Petro-rendas e Política Local".
+Professor do Laboratório de Estudo da Sociedade Civil e do Estado (LESCE) da Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF). Doutor em Ciência Política pelo Instituto Universitário de Pesquisas do Rio de Janeiro (IUPERJ). Pesquisador com produção nas áreas de comportamento eleitoral, sistemas partidários, políticas públicas e royalties do petróleo. Coordenador do projeto FAPERJ APQ1-2019 "Petro-rendas e Política Local".
 
-Contato: vpeixoto@uenf.br
+Contato: vpeixoto@uenf.br · GitHub: [github.com/moraespeixoto](https://github.com/moraespeixoto)
 
 ---
 

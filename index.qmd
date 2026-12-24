@@ -22,7 +22,7 @@ source("R/00_numeros.R")
 
 ## Sobre este livro
 
-Este livro reúne os resultados de uma pesquisa financiada pela **Fundação Carlos Chagas Filho de Amparo à Pesquisa do Estado do Rio de Janeiro (FAPERJ)**, desenvolvida entre 2019 e 2025 no **Laboratório de Estudos de Políticas e Eleições (LEPE)** da Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF).
+Este livro reúne os resultados de uma pesquisa financiada pela **Fundação Carlos Chagas Filho de Amparo à Pesquisa do Estado do Rio de Janeiro (FAPERJ)**, desenvolvida entre 2019 e 2025 no **Laboratório de Estudo da Sociedade Civil e do Estado (LESCE)** da Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF).
 
 A pesquisa parte de uma pergunta direta: **o que acontece com a política local quando o petróleo acaba?** Mais especificamente: como municípios que dependem fortemente de royalties do petróleo gerenciam seus recursos públicos — e como isso afeta serviços como saúde e educação, as chances de reeleição dos prefeitos e a própria competição entre partidos?
 
@@ -88,7 +88,7 @@ Os repositórios públicos do projeto:
 
 ## Financiamento e apoio institucional
 
-Este trabalho foi realizado com apoio da **FAPERJ** (Processo APQ1/2019; E-26/210.545/2019) e do **LEPE/UENF**.
+Este trabalho foi realizado com apoio da **FAPERJ** (Processo APQ1/2019; E-26/210.545/2019) e do **LESCE/UENF**.
 
 ## Como citar este livro
 

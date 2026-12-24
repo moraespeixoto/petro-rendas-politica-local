@@ -1,6 +1,4 @@
----
-title: "Estudo de Caso: Campos dos Goytacazes"
----
+# Estudo de Caso: Campos dos Goytacazes {#sec-campos}
 
 ```{r setup-numeros, include=FALSE}
 source("R/00_numeros.R")

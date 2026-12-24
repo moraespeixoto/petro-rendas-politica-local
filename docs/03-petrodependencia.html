@@ -57,7 +57,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
@@ -401,26 +421,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./apendice-revisao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Material da revisão da literatura</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./glossario.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossário</span></span></a>
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossário</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./sobre-autores.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Sobre os Autores</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Sobre os Autores</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./produtos.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Produtos Científicos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Produtos Científicos</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Referências</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Referências</span></span></a>
   </div>
 </li>
       </ul>
@@ -456,9 +482,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">
-<span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Petrodependência: Conceito e Mensuração</span>
-</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar o código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Esconder o código</a></li></ul></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-petrodependencia" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Petrodependência: Conceito e Mensuração</span></span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar o código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Esconder o código</a></li></ul></div></div>
 </div>
 
 
@@ -476,7 +500,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="disponibilidade-de-dados-e-replicação" class="level2" data-number="3.1"><h2 data-number="3.1" class="anchored" data-anchor-id="disponibilidade-de-dados-e-replicação">
 <span class="header-section-number">3.1</span> Disponibilidade de dados e replicação</h2>
 <p>Os scripts R deste capítulo, inclusive os que reconstroem os bancos, estão no repositório do projeto no GitHub: <a href="https://github.com/moraespeixoto/petro-rendas-politica-local" class="uri">https://github.com/moraespeixoto/petro-rendas-politica-local</a>. Os dados primários são públicos nas fontes citadas no texto (ANP, Tesouro Nacional, IBGE); o README de dados descreve o que pode ser redistribuído e o que deve ser obtido na origem.</p>
-<p>O capítulo anterior mostrou que a literatura acadêmica é consistente: royalties não se traduzem automaticamente em melhores serviços públicos ou maior bem-estar para os moradores. Mas para testar empiricamente essa hipótese com todos os municípios brasileiros, precisamos antes responder a uma pergunta metodológica fundamental: <em>como identificar quais municípios são, de fato, dependentes do petróleo?</em></p>
+<p>O <a href="02-revisao-literatura.html" class="quarto-xref"><span>Capítulo 2</span></a> mostrou que a renda do petróleo aumenta o gasto dos municípios e melhora pouco os serviços, e que o resultado pode mudar com a forma de medir a dependência. Para examinar essas relações em todos os municípios brasileiros, é preciso antes responder a uma pergunta de método: <em>como identificar quais municípios são, de fato, dependentes do petróleo?</em></p>
 <p>Um município que recebeu R$ 10 milhões em royalties pode ser muito dependente ou completamente indiferente a esse valor — tudo depende do tamanho do seu orçamento total. Da mesma forma, um município que recebeu muito petrodinheiro em 2011 (ano de preços altos) mas voltou à normalidade em 2015 não deveria ser tratado da mesma forma que outro cuja receita petrolífera persistiu por quinze anos. Este capítulo constrói a ferramenta analítica central da pesquisa: uma variável de <strong>petrodependência crônica</strong>, calculada em ciclos de quatro anos, que permitirá comparar grupos de municípios nos capítulos seguintes.</p>
 </section><section id="como-os-royalties-chegam-aos-municípios" class="level2" data-number="3.2"><h2 data-number="3.2" class="anchored" data-anchor-id="como-os-royalties-chegam-aos-municípios">
 <span class="header-section-number">3.2</span> Como os royalties chegam aos municípios</h2>
@@ -484,6 +508,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Os royalties são cobrados de todas as empresas produtoras de petróleo e gás como compensação pelo uso de um recurso natural pertencente à União, com alíquotas que variam conforme o contrato, o volume produzido e o tipo de campo. As Participações Especiais, por sua vez, são uma sobretaxa cobrada exclusivamente de campos com grande volume de produção ou alta lucratividade — concentradas, portanto, nos maiores campos do país, o que explica por que a distribuição entre municípios é muito mais desigual do que a dos royalties básicos. Neste trabalho, os dois instrumentos são analisados conjuntamente como “petro-rendas”, pois chegam ao orçamento municipal pelos mesmos canais e criam os mesmos incentivos — ou desincentivos — de gestão.</p>
 <p>A <strong>Lei 9.478/1997</strong> (Lei do Petróleo) estabelece as regras gerais de distribuição. Para campos <em>offshore</em> (marítimos), os maiores beneficiários são os municípios confrontantes — aqueles cuja costa faz frente às plataformas de exploração. Para campos <em>onshore</em> (terrestres), os beneficiados são os municípios onde a produção ocorre fisicamente. Isso explica a geografia da concentração: municípios do litoral do Rio de Janeiro, especialmente os da Bacia de Campos, são sistematicamente os maiores beneficiários do país.</p>
 <p>Nem toda petro-renda chega ao município pela ANP. Além dos royalties e das participações especiais que a ANP paga diretamente aos municípios confrontantes, produtores e com instalações de embarque, a Lei 7.990/1989 prevê dois canais indiretos. O primeiro é um fundo especial a ser distribuído entre os estados, territórios e municípios (art. 27, § 4º, da Lei 2.004/1953, na redação do art. 7º). O segundo é a cota que cada estado repassa aos seus municípios: 25% da parcela estadual, pelos critérios de distribuição do ICMS (art. 9º). O numerador desta pesquisa cobre só os pagamentos diretos da ANP. Os canais indiretos são pequenos perto deles. Entre 2009 e 2012, os 1.742 municípios sem pagamento direto da ANP que declararam royalties ao Tesouro somaram R$ 0,6 bilhão, em reais de janeiro de 2023; os 62 municípios de dependência alta ou extremamente alta declararam R$ 28,2 bilhões no mesmo período. O grupo de comparação dos capítulos seguintes não é, portanto, um grupo sem petro-rendas: é um grupo em que elas são residuais. O registro desses canais também varia de estado para estado, de modo que um município que aparece com zero nos mapas deste capítulo é um município que não recebeu da ANP, não um que não recebeu nada.</p>
+<p>As regras sobre o uso do dinheiro são poucas. A Lei 7.990/1989 proíbe gastá-lo com o pagamento de dívidas e com o quadro permanente de pessoal (art. 8º), mas admite exceções, como a dívida com a União e, desde 2013, despesas com o ensino, inclusive salários do magistério. A Lei 12.858/2013 reserva 75% para a educação e 25% para a saúde, em acréscimo ao mínimo que a Constituição exige (arts. 2º e 4º). Essa reserva só vale para contratos celebrados a partir de 3 de dezembro de 2012, com produção no mar, de modo que a renda dos contratos mais antigos continuou fora dela.</p>
 <p>Nesta pesquisa, a petrodependência de um município numa janela de anos é a soma dos royalties e das participações especiais que a ANP lhe pagou, dividida pela soma da sua receita orçamentária líquida de deduções nos mesmos anos. Os anos em que o município não declarou receita ao Tesouro saem do numerador e do denominador, e a janela precisa de pelo menos metade dos anos com receita declarada. O denominador inclui receitas de capital, como operações de crédito, que dependem de decisões da prefeitura. Com a receita corrente líquida no lugar da orçamentária, a janela 2009–2013 classifica 64 municípios como de dependência alta ou extremamente alta, contra 62 com a receita orçamentária, e 2 municípios mudam de lado do corte de 15%. A classificação adotada é:</p>
 <table class="caption-top table">
 <colgroup>
@@ -529,7 +554,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Os limiares são uma convenção deste livro. Eles não vêm da literatura discutida no capítulo anterior, que não usa esses cortes. São expressos como fração do orçamento porque é essa a grandeza que interessa aqui: quanto da receita desapareceria se as rendas do petróleo secassem. A medição mostra onde cada corte cai entre os municípios que recebem royalties ou participações especiais. Na janela de tratamento, 2009–2013, ficam acima de 15% 62 dos 961 recebedores, e acima de 25% ficam 33. O corte de 25% corresponde ao percentil 96,6 dos recebedores nessa janela e fica entre os percentis 96,7 e 97,2 nos quatro ciclos políticos, de modo que a escala separa estratos parecidos de recebedores ao longo do tempo. A fronteira de 1% é a mais frágil: 708 recebedores da janela de tratamento ficam a menos de um ponto percentual dela, e a distinção entre os graus Insignificante e Independente deve ser lida com essa ressalva. Um município com 30% de sua receita vinda de royalties, por exemplo, perde 15% do orçamento se o preço do petróleo cair pela metade.</p>
+<p>Os limiares são uma convenção deste livro. Outros estudos dividiram os municípios em faixas com cortes diferentes, como os de 15% e 30% da receita corrente em Gomes <span class="citation" data-cites="gomesInfluenciaDosRoyalties2007">(<a href="references.html#ref-gomesInfluenciaDosRoyalties2007" role="doc-biblioref">2007</a>)</span>, discutidos na <a href="02-revisao-literatura.html#sec-cap2-medida" class="quarto-xref"><span>Seção 2.3</span></a>. Os cortes deste livro são expressos como fração do orçamento porque é essa a grandeza que interessa aqui: quanto da receita desapareceria se as rendas do petróleo secassem. A medição mostra onde cada corte cai entre os municípios que recebem royalties ou participações especiais. Na janela de tratamento, 2009–2013, ficam acima de 15% 62 dos 961 recebedores, e acima de 25% ficam 33. O corte de 25% corresponde ao percentil 96,6 dos recebedores nessa janela e fica entre os percentis 96,7 e 97,2 nos quatro ciclos políticos, de modo que a escala separa estratos parecidos de recebedores ao longo do tempo. A fronteira de 1% é a mais frágil: 708 recebedores da janela de tratamento ficam a menos de um ponto percentual dela, e a distinção entre os graus Insignificante e Independente deve ser lida com essa ressalva. Um município com 30% de sua receita vinda de royalties, por exemplo, perde 15% do orçamento se o preço do petróleo cair pela metade.</p>
 </section><section id="distribuição-de-royalties-aos-municípios-20052020" class="level2" data-number="3.3"><h2 data-number="3.3" class="anchored" data-anchor-id="distribuição-de-royalties-aos-municípios-20052020">
 <span class="header-section-number">3.3</span> Distribuição de royalties aos municípios (2005–2020)</h2>
 <p>Para analisar a distribuição, utilizamos os valores de royalties e participações especiais <strong>deflacionados pelo IPCA para janeiro de 2023</strong>. A deflação é indispensável: comparar R$ 1 bilhão de 2004 com R$ 1 bilhão de 2020 sem corrigir pela inflação seria como comparar quilômetros com quilogramas — os números seriam iguais, mas mediriam coisas diferentes.</p>
@@ -1143,23 +1168,23 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 <span>   <span class="fu">select</span><span class="op">(</span><span class="va">grau_dependencia</span>, <span class="va">ciclo</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>   <span class="fu">tbl_summary</span><span class="op">(</span>by <span class="op">=</span> <span class="va">ciclo</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="pycbvmjvno" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#pycbvmjvno table {
+<div id="ryhbjcgndt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ryhbjcgndt table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#pycbvmjvno thead, #pycbvmjvno tbody, #pycbvmjvno tfoot, #pycbvmjvno tr, #pycbvmjvno td, #pycbvmjvno th {
+#ryhbjcgndt thead, #ryhbjcgndt tbody, #ryhbjcgndt tfoot, #ryhbjcgndt tr, #ryhbjcgndt td, #ryhbjcgndt th {
   border-style: none;
 }
 
-#pycbvmjvno p {
+#ryhbjcgndt p {
   margin: 0;
   padding: 0;
 }
 
-#pycbvmjvno .gt_table {
+#ryhbjcgndt .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1185,12 +1210,12 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-left-color: #D3D3D3;
 }
 
-#pycbvmjvno .gt_caption {
+#ryhbjcgndt .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#pycbvmjvno .gt_title {
+#ryhbjcgndt .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1202,7 +1227,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-bottom-width: 0;
 }
 
-#pycbvmjvno .gt_subtitle {
+#ryhbjcgndt .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1214,7 +1239,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-top-width: 0;
 }
 
-#pycbvmjvno .gt_heading {
+#ryhbjcgndt .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1226,13 +1251,13 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-right-color: #D3D3D3;
 }
 
-#pycbvmjvno .gt_bottom_border {
+#ryhbjcgndt .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#pycbvmjvno .gt_col_headings {
+#ryhbjcgndt .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1247,7 +1272,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-right-color: #D3D3D3;
 }
 
-#pycbvmjvno .gt_col_heading {
+#ryhbjcgndt .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1267,7 +1292,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   overflow-x: hidden;
 }
 
-#pycbvmjvno .gt_column_spanner_outer {
+#ryhbjcgndt .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1279,15 +1304,15 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 4px;
 }
 
-#pycbvmjvno .gt_column_spanner_outer:first-child {
+#ryhbjcgndt .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#pycbvmjvno .gt_column_spanner_outer:last-child {
+#ryhbjcgndt .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#pycbvmjvno .gt_column_spanner {
+#ryhbjcgndt .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1299,11 +1324,11 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   width: 100%;
 }
 
-#pycbvmjvno .gt_spanner_row {
+#ryhbjcgndt .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#pycbvmjvno .gt_group_heading {
+#ryhbjcgndt .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1329,7 +1354,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   text-align: left;
 }
 
-#pycbvmjvno .gt_empty_group_heading {
+#ryhbjcgndt .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1344,15 +1369,15 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   vertical-align: middle;
 }
 
-#pycbvmjvno .gt_from_md > :first-child {
+#ryhbjcgndt .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#pycbvmjvno .gt_from_md > :last-child {
+#ryhbjcgndt .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#pycbvmjvno .gt_row {
+#ryhbjcgndt .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1371,7 +1396,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   overflow-x: hidden;
 }
 
-#pycbvmjvno .gt_stub {
+#ryhbjcgndt .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1384,7 +1409,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#pycbvmjvno .gt_stub_row_group {
+#ryhbjcgndt .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1398,15 +1423,15 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   vertical-align: top;
 }
 
-#pycbvmjvno .gt_row_group_first td {
+#ryhbjcgndt .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#pycbvmjvno .gt_row_group_first th {
+#ryhbjcgndt .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#pycbvmjvno .gt_summary_row {
+#ryhbjcgndt .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1416,16 +1441,16 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#pycbvmjvno .gt_first_summary_row {
+#ryhbjcgndt .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#pycbvmjvno .gt_first_summary_row.thick {
+#ryhbjcgndt .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#pycbvmjvno .gt_last_summary_row {
+#ryhbjcgndt .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1435,7 +1460,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-bottom-color: #D3D3D3;
 }
 
-#pycbvmjvno .gt_grand_summary_row {
+#ryhbjcgndt .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1445,7 +1470,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#pycbvmjvno .gt_first_grand_summary_row {
+#ryhbjcgndt .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1455,7 +1480,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-top-color: #D3D3D3;
 }
 
-#pycbvmjvno .gt_last_grand_summary_row_top {
+#ryhbjcgndt .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1465,11 +1490,11 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-bottom-color: #D3D3D3;
 }
 
-#pycbvmjvno .gt_striped {
+#ryhbjcgndt .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#pycbvmjvno .gt_table_body {
+#ryhbjcgndt .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1478,7 +1503,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-bottom-color: #D3D3D3;
 }
 
-#pycbvmjvno .gt_footnotes {
+#ryhbjcgndt .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1492,7 +1517,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-right-color: #D3D3D3;
 }
 
-#pycbvmjvno .gt_footnote {
+#ryhbjcgndt .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1501,7 +1526,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#pycbvmjvno .gt_sourcenotes {
+#ryhbjcgndt .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1515,7 +1540,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-right-color: #D3D3D3;
 }
 
-#pycbvmjvno .gt_sourcenote {
+#ryhbjcgndt .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1523,72 +1548,72 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#pycbvmjvno .gt_left {
+#ryhbjcgndt .gt_left {
   text-align: left;
 }
 
-#pycbvmjvno .gt_center {
+#ryhbjcgndt .gt_center {
   text-align: center;
 }
 
-#pycbvmjvno .gt_right {
+#ryhbjcgndt .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#pycbvmjvno .gt_font_normal {
+#ryhbjcgndt .gt_font_normal {
   font-weight: normal;
 }
 
-#pycbvmjvno .gt_font_bold {
+#ryhbjcgndt .gt_font_bold {
   font-weight: bold;
 }
 
-#pycbvmjvno .gt_font_italic {
+#ryhbjcgndt .gt_font_italic {
   font-style: italic;
 }
 
-#pycbvmjvno .gt_super {
+#ryhbjcgndt .gt_super {
   font-size: 65%;
 }
 
-#pycbvmjvno .gt_footnote_marks {
+#ryhbjcgndt .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#pycbvmjvno .gt_asterisk {
+#ryhbjcgndt .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#pycbvmjvno .gt_indent_1 {
+#ryhbjcgndt .gt_indent_1 {
   text-indent: 5px;
 }
 
-#pycbvmjvno .gt_indent_2 {
+#ryhbjcgndt .gt_indent_2 {
   text-indent: 10px;
 }
 
-#pycbvmjvno .gt_indent_3 {
+#ryhbjcgndt .gt_indent_3 {
   text-indent: 15px;
 }
 
-#pycbvmjvno .gt_indent_4 {
+#ryhbjcgndt .gt_indent_4 {
   text-indent: 20px;
 }
 
-#pycbvmjvno .gt_indent_5 {
+#ryhbjcgndt .gt_indent_5 {
   text-indent: 25px;
 }
 
-#pycbvmjvno .katex-display {
+#ryhbjcgndt .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#pycbvmjvno div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ryhbjcgndt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1703,6 +1728,11 @@ N = 5,563<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <p>A contribuição central deste capítulo é a construção de uma variável que capta petrodependência como grau de exposição crônica — não como evento binário — e que será usada como variável explicativa central nos capítulos seguintes. A distribuição é muito concentrada: Gini acima de 0,98 entre todos os municípios e 51% dos R$ 167 bilhões pagos pela ANP em 16 anos com dez beneficiários. Quem recebe depende da geologia e da lei, o que protege o numerador da dose de decisões dos gestores. A variação que a análise causal usa é a dose medida antes de 2014 combinada com a queda dos pagamentos a partir de 2015, que atingiu a maioria dos municípios de dose alta, mas não todos.</p>
 
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-gomesInfluenciaDosRoyalties2007" class="csl-entry" role="listitem">
+GOMES, R. DE S. A influência dos royalties de petróleo no gasto social: o caso dos municípios do <span>Estado</span> do <span>Rio</span> de <span>Janeiro</span>. 2007.
+</div>
+</div>
 </section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

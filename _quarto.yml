@@ -11,7 +11,8 @@ book:
   subtitle: "Competição eleitoral e políticas públicas em municípios produtores de petróleo"
   author:
     - name: "Vitor de Moraes Peixoto"
-      affiliation: "UENF – Universidade Estadual do Norte Fluminense Darcy Ribeiro"
+      affiliation: "LESCE – Laboratório de Estudo da Sociedade Civil e do Estado, UENF"
+      url: "https://github.com/moraespeixoto"
   date: "2026-01-01"
   date-format: "YYYY"
   search: true
@@ -42,6 +43,7 @@ book:
     - 09-impactos-politicos.qmd
     - 10-conclusoes.qmd
   appendices:
+    - apendice-revisao.qmd
     - glossario.qmd
     - sobre-autores.qmd
     - produtos.qmd

@@ -1,0 +1,334 @@
+# Material da revisão da literatura {#sec-apendice-revisao}
+
+Este apêndice reúne o que é necessário para refazer ou conferir a revisão do capítulo 2: onde e com que termos se buscou, por que cada obra entrou ou saiu, quem decidiu, o que mudou no caminho, quais obras foram incluídas e do que tratam as que ainda não tiveram o texto obtido.
+
+## Fontes e termos de busca {#sec-apendice-buscas}
+
+A @tbl-ap-fontes mostra quantos registros vieram de cada fonte, antes da retirada das repetições.
+
+```{=latex}
+\begingroup\small\linespread{1}\selectfont
+```
+
+| Fonte | Data em 2026 | Registros |
+|:---|:---|---:|
+| OpenAlex | 16 e 17/12 | 1017 |
+| Biblioteca Digital Brasileira de Teses e Dissertações (BDTD) | 16 e 17/12 | 542 |
+| SciELO | 16 e 17/12 | 42 |
+| Consensus | 17/12 | 120 |
+| Acervo do autor | 16/12 | 48 |
+| *Boletim Petróleo, Royalties e Região* | 16/12 | 31 |
+| Repositório do Ipea | 16/12 | 20 |
+| Textos reunidos para a versão anterior do capítulo | 16/12 | 12 |
+| *Cadernos do Desenvolvimento Fluminense* | 16/12 | 12 |
+| *Vértices* | 16/12 | 8 |
+| Série do NBER | 16/12 | 6 |
+| Listas de referências de dois trabalhos | 17/12 | 2 |
+| Obra citada na versão anterior do capítulo | 17/12 | 1 |
+| OpenAlex, consulta por identificador da obra | 16 e 17/12 | 25 |
+| Total | | 1886 |
+
+: Registros por fonte de busca {#tbl-ap-fontes tbl-colwidths="[62,22,16]"}
+
+```{=latex}
+\endgroup
+```
+
+A busca combina os grupos de termos da @tbl-ap-termos, e basta um termo de cada grupo. Um trabalho entra na lista quando atende a uma de quatro condições: ter um termo de renda e um de lugar ou de política, em português; ter um termo de renda e um de lugar, em inglês; citar a Lei 12.858; ou ter no título um termo de renda do petróleo. No OpenAlex, a busca ficou restrita a trabalhos publicados desde 1997 e escritos em português, assinados por instituição brasileira ou que citam o Brasil. Não houve termos em espanhol.
+
+```{=latex}
+\begingroup\small\linespread{1}\selectfont
+```
+
+| Grupo | Termos |
+|:------|:-----------------------------|
+| Renda, em português | royalties; rendas petrolíferas; rendas do petróleo; receitas do petróleo; receitas petrolíferas; petro-rendas; petrorrendas; participações especiais; compensação financeira; CFEM; maldição dos recursos; município petrolífero; municípios petrolíferos; petro-rentistas; petrorrentistas |
+| Lugar, em português | município(s); municipal; municipais; prefeitura(s); prefeito(s); cidade(s); governo(s) local(is); governo(s) estadual(is); estadual; estaduais; Estado do Rio de Janeiro; fluminense; estados brasileiros; estados produtores; estados da federação; unidades da federação; entes federativos; entes federados; entes subnacionais; governos subnacionais; subnacional; subnacionais |
+| Política, em português | reeleição; eleição; eleições; eleitoral; eleitorais; incumbente; competição eleitoral; competição política; número efetivo de partidos; clientelismo; patronagem; emprego público; accountability; democracia; ciclo político; vereadores; câmara municipal |
+| Renda, em inglês | royalties; oil windfall; resource windfall; oil royalties; oil revenues; oil rents; oil boom; resource rents; resource revenues; resource curse; resource boom; oil wealth |
+| Lugar, em inglês | municipal; municipality; municipalities; city; cities; subnational; local government(s); mayors; provinces; state government(s); Brazilian states |
+| Só no título | royalties junto com petróleo, gás ou mineração; rendas petrolíferas; rendas do petróleo; receitas do petróleo; receitas petrolíferas; petro-rendas; petrorrendas; participações especiais; CFEM; maldição dos recursos; compensação financeira pela exploração |
+
+: Termos da versão final da busca {#tbl-ap-termos}
+
+```{=latex}
+\endgroup
+```
+
+No Consensus, que responde a perguntas em linguagem comum, foram feitas seis consultas e aproveitados os 20 primeiros resultados de cada uma. Elas tratam do gasto e dos serviços, da reeleição e da competição, da mineração, da queda das receitas, do desenvolvimento e da pobreza nos estados. O *Boletim Petróleo, Royalties e Região* e a *Vértices* foram percorridos por inteiro, e os *Cadernos do Desenvolvimento Fluminense* só em parte, porque o servidor da revista recusou o acesso.
+
+## Critérios e exclusões {#sec-apendice-criterios}
+
+Para ser incluída, a obra tinha de tratar de renda de recurso natural recebida por município ou estado brasileiro e relacioná-la às finanças públicas, aos serviços, às condições de vida ou à política, com dados, com uma previsão teórica própria ou como revisão. A @tbl-ap-exclusoes traz os motivos de exclusão. Quando mais de um se aplicava, valeu o primeiro da ordem do protocolo.
+
+```{=latex}
+\begingroup\small\linespread{1}\selectfont
+```
+
+| Motivo | Pelo título e resumo | Pelo texto integral |
+|:-----------------------|---:|---:|
+| Versão anterior de uma obra já incluída | 0 | 18 |
+| Fora do tema: outro tipo de royalty, atividade petrolífera sem a receita pública, só mineração | 698 | 54 |
+| Só o nível nacional ou outros países | 64 | 2 |
+| Sem resultado fiscal, de serviço, de condição de vida ou político, como os estudos só jurídicos ou ambientais | 34 | 35 |
+| Tipo de documento: trabalho de graduação, texto completo em anais, resumo, notícia, parecer | 96 | 19 |
+| Lida por inteiro, sem evidência nem argumento próprio sobre as perguntas da revisão | 0 | 5 |
+| Total | 892 | 133 |
+
+: Exclusões por motivo e etapa {#tbl-ap-exclusoes tbl-colwidths="[66,18,16]"}
+
+```{=latex}
+\endgroup
+```
+
+## Quem decidiu {#sec-apendice-modelos}
+
+Na leitura de títulos e resumos, as versões de uma mesma obra foram julgadas em conjunto, o que reduz os registros a 1113 obras. Em 769 delas, a decisão é a que coincidiu entre duas versões do classificador Jev, da TypeSafe (1.14.0 e 1.16.0), rodadas em separado. Nas 136 em que as versões discordaram ou não chegaram a uma decisão, decidiu o modelo Sonnet, da Anthropic, que recebeu os critérios, as regras e as 40 decisões do autor, sem ver as respostas do classificador. As outras 208 seguem decisão direta do autor ou regra fixada por ele, à exceção de 15, revistas em 23 de dezembro pelo modelo Opus, também da Anthropic.
+
+Na leitura dos 308 textos integrais, o Sonnet propôs a decisão com o trecho e a página que a justificam. Sua proposta foi mantida em 219 casos. Os 71 de baixa confiança, revistos para uniformizar o critério ou recebidos por último foram decididos pelo modelo Opus, da mesma empresa, e 18 são versões repetidas, identificadas por regra. Modelos de linguagem também apoiaram a execução das buscas e o fichamento das obras. Uma amostra de decisões de título e resumo foi separada para um segundo avaliador humano, que ainda não a devolveu.
+
+## Mudanças no protocolo {#sec-apendice-emendas}
+
+O protocolo foi fechado em 16 de dezembro de 2026, antes das buscas definitivas. As mudanças posteriores estão na @tbl-ap-emendas. As de 20 a 23 de dezembro foram feitas com os resultados da busca já conhecidos, duas delas retiraram obras da revisão, e uma acrescentou.
+
+```{=latex}
+\begingroup\small\linespread{1}\selectfont
+```
+
+| Data | Mudança | Razão |
+|:----|:-------------------|:-------------------|
+| 16/12 | As revistas regionais passam a ser percorridas por inteiro | A busca do próprio site era incompleta |
+| 16/12 | O Consensus sai das fontes, com volta condicionada a um teste | A condição era recuperar menos de 80% das obras esperadas |
+| 17/12 | Entram termos sobre estados e a busca só no título | O teste perdeu um estudo sobre estados e uma tese de resumo truncado |
+| 17/12 | O Consensus volta | O teste ficou abaixo de 80% |
+| 17/12 | Entram "cidade", "city" e variações | O segundo teste perdeu um artigo indexado só em inglês |
+| 17/12 | Prevê-se percorrer as listas de referências das obras incluídas | Trabalhos fora das bases só aparecem por citação. A etapa não foi executada |
+| 20/12 | Saem os estudos só sobre mineração | O livro trata do petróleo |
+| 20/12 | A decisão sobre títulos e resumos passa a modelos de linguagem | Decisão do autor |
+| 22/12 | A decisão sobre os textos integrais passa a modelos de linguagem | Decisão do autor |
+| 20/12 | Saem os estudos de outros países e os de transferências sem renda de recurso natural | Fora do objeto do livro |
+| 23/12 | A literatura internacional entra só como apoio teórico, fora das contagens | A busca dessa parte não foi concluída |
+| 23/12 | Entram na revisão 13 obras sobre municípios brasileiros que as buscas haviam posto no grupo de apoio teórico, das quais 5 saem pelo tipo de documento | Erro de classificação descoberto depois da seleção |
+
+: Mudanças no protocolo depois do fechamento {#tbl-ap-emendas tbl-colwidths="[10,45,45]"}
+
+```{=latex}
+\endgroup
+```
+
+## Obras sem texto obtido {#sec-apendice-sem-texto}
+
+Das 205 obras aprovadas pelo título e resumo e ainda sem texto, 66 tratam de desenvolvimento e 40 de receita e gasto, como mostra a @tbl-ap-sem-texto. As de eleições e política são apenas três. É um número pequeno, mas as conclusões eleitorais do capítulo também se apoiam em poucas obras e podem mudar com essas leituras. O tema foi atribuído pelo título e, quando havia, pelo resumo, e pode mudar com a leitura. Aprovação nessa etapa tampouco garante inclusão, porque 133 dos 308 textos lidos foram excluídos.
+
+```{=latex}
+\begingroup\small\linespread{1}\selectfont
+```
+
+| Tema principal | Obras |
+|:---|---:|
+| Desenvolvimento, renda, emprego e território | 66 |
+| Regras de divisão, fundos e questões jurídicas | 43 |
+| Receita, gasto, investimento e eficiência | 40 |
+| Saúde, educação, saneamento, habitação e cultura | 32 |
+| Outros temas ou tema não identificável | 16 |
+| Corrupção, transparência e controle externo | 5 |
+| Eleições, política e informação do cidadão | 3 |
+| Total | 205 |
+
+: Tema das obras sem texto obtido {#tbl-ap-sem-texto}
+
+```{=latex}
+\endgroup
+```
+
+## Obras incluídas {#sec-apendice-incluidas}
+
+A @tbl-ap-incluidas lista as 175 obras. A última coluna mostra em que contagens do capítulo cada uma entrou e com que resultado: aumento (+), redução (−), relação próxima de zero ou imprecisa (0) e resultado que varia conforme o grupo, o ano ou a medida (±). O traço indica obra que descreve ou discute a relação sem estimá-la, ou que repete a pesquisa de outra linha. O sinal acompanha a grandeza medida e não significa melhora ou piora.
+
+```{=latex}
+\begingroup\small\linespread{1}\selectfont
+```
+
+| Obra | Título | Desenho | Contagens |
+|:---|:-------|:--|:----|
+| Afonso e Gobetti (2008) | [Rendas do petróleo no Brasil: alguns aspectos fiscais e federativos](https://openalex.org/W2797834279) | Descritivo | – |
+| Almeida (2014) | [Os impactos dos Royalties do Petróleo em gastos sociais no Brasil: Uma análise usando Propensity Score Matching](https://doi.org/10.5380/ret.v10i2.35147) | Quase experimento | gasto em saúde e educação (+); índices de desenvolvimento (0) |
+| Almeida e Vilani (2013) | [O papel dos grupos de pressão: uma análise de possíveis relações dos custos eleitorais elevados e rendas petrolíferas municipais](https://doi.org/10.3895/rbpd.v2n1.3082) | Descritivo | – |
+| Anderson (2017) | [Essays on Institutions, Ethnic Divisions and Poverty](https://openalex.org/W2740920674) | Quase experimento | – |
+| Aragão (2012) | [Royalties do petróleo e sustentabilidade: análise jurídico-institucional em Sergipe](https://openalex.org/W2613288105) | Teórico | – |
+| Azevedo et al. (2024) | [Orçamento Participativo nos municípios produtores de petróleo da Bacia de Campos/RJ: Um Panorama Geral sobre a Participação Social e a Gestão de Receitas](https://doi.org/10.56257/lcbk.978-85-7785-938-2_011) | Descritivo | – |
+| Bachá et al. (2026) | [Perspectives of the Blue Economy in Brazil: Possible Externalities of Oil Royalties on the Socioeconomic Development of Coastal Municipalities](https://doi.org/10.3390/su18084103) | Descritivo | índices de desenvolvimento (±) |
+| Baragwanath (2020) | [The Effects of Oil Windfalls on Political Corruption: Evidence from Brazil](https://doi.org/10.33774/apsa-2020-wpt3g) | Quase experimento | reeleição (±); competição eleitoral (+); corrupção e controle (+) |
+| Barbosa (2019) | [Royalties de petróleo e desenvolvimento municipal: um estudo de eficiência nos municípios do Rio Grande do Norte](https://doi.org/10.21708/bdtd.profiap.dissertacao.5210) | Descritivo | – |
+| Barros e Lima (2015) | [Orçamento público, região e financiamento em saúde: rendas do petróleo e desigualdades entre municípios](https://doi.org/10.1590/1413-812320152010.00722015) | Descritivo | gasto em saúde e educação (+) |
+| Bhavnani e Lupu (2016) | [Oil Windfalls and the Political Resource Curse: Evidence from a Natural Experiment in Brazil](http://www.noamlupu.com/Bhavnani_Lupu_oil.pdf) | Quase experimento | reeleição (±); pessoal (+) |
+| Biason (2026) | [Os royalties do petróleo na Baixada Santista e no Litoral Norte do estado de São Paulo: transparência e desenvolvimento](https://doi.org/10.17564/2316-3801.2026v13n1p248-264) | Descritivo | – |
+| Bortolotto (2016) | [Avaliação do desenvolvimento socioeconômico dos estados da região Nordeste afetados pela exploração e produção de petróleo](https://openalex.org/W7215311068) | Descritivo | – |
+| Brambor (2012) | [Taxation, Natural Resources, and Representation](https://purl.stanford.edu/jp907fz3699) | Regressão | gasto total e investimento (+); gasto em saúde e educação (+); competição eleitoral (−); corrupção e controle (+); reeleição (+); serviços e seus resultados (±) |
+| Caçador e Grassi (2006) | [Royalties do Petróleo e o Desenvolvimento Socioeconômico: o Caso do Espírito Santo](https://openalex.org/W1922423062) | Caso | – |
+| Caçador e Monte (2013) | [Impactos das rendas petrolíferas no crescimento econômico dos municípios do Espírito Santo](https://doi.org/10.5380/re.v39i1.29039) | Quase experimento | PIB e crescimento (0) |
+| Caçador e Monte (2013) | [Impactos dos royalties do petróleo nos indicadores de desenvolvimento dos municípios do Espírito Santo](https://doi.org/10.1590/s1518-70122013000200012) | Regressão | serviços e seus resultados (±); índices de desenvolvimento (0) |
+| Camargos (2017) | [Royalties do petróleo no conflito territorial entre os municípios sergipanos de Pacatuba e Pirambu](https://openalex.org/W2886245867) | Caso | – |
+| Carnicelli e Postali (2014) | [Royalties do petróleo e emprego público nos municípios Brasileiros](https://doi.org/10.1590/s0101-41612014000300002) | Regressão | pessoal (+) |
+| Carvalho e Loureiro (2016) | [Território, desigualdade e expansão do capital: a centralidade da indústria do petróleo em macaé/RJ](https://doi.org/10.5380/geografar.v11i1.48976) | Caso | – |
+| Caselli e Michaels (2013) | [Do Oil Windfalls Improve Living Standards? Evidence from Brazil](https://doi.org/10.1257/app.5.1.208) | Quase experimento | gasto total e investimento (+); serviços e seus resultados (−) |
+| Castro e Lanzillotti (2026) | [Uma análise estatística utilizando modelos regressivos na relação entre IDEB e royalties do petróleo](https://doi.org/10.23900/2359-1552v15n2-18-2026) | Regressão | serviços e seus resultados (0) |
+| Castro et al. (2024) | [Desenvolvimento sustentável: um caminho para os recursos provenientes dos royalties do petróleo?](https://doi.org/10.70690/190yxj04) | Descritivo | – |
+| Conceição et al. (2019) | [Impactos dos royalties nas finanças públicas dos municípios produtores de petróleo no estado do Espírito Santo](https://openalex.org/W3030125156) | Descritivo | – |
+| Conceição et al. (2024) | [Petróleo e gás natural nas finanças públicas do Estado e dos municípios do Rio de Janeiro](https://doi.org/10.70690/y9s7vg20) | Descritivo | – |
+| Corrêa (2009) | [Royalties do setor petrolífero e desigualdades regionais no Estado do Rio de Janeiro](https://doi.org/10.22409/geographia2004.v6i11.a13469) | Descritivo | – |
+| Corrêa et al. (2011) | [Perfil socioeconômico das populações expostas a resíduos da exploração de petróleo](https://doi.org/10.1590/s1415-790x2011000300003) | Descritivo | – |
+| Costa (2012) | [O princípio da justiça intra e intergeracional como elemento na destinação das rendas de hidrocarbonetos: temática energética crítica na análise institucional brasileira](https://doi.org/10.11606/t.86.2012.tde-21092012-181014) | Descritivo | – |
+| Costa e Brasil (2020) | [Impacto dos royalties do petróleo e gás natural nas finanças e no desenvolvimento econômico do município de Coari-AM](https://doi.org/10.18542/cepec.v9i1.8935) | Caso | – |
+| Costa e Cezar (2015) | [Royalties de petróleo e o carnaval de São João da Barra (RJ): contradição entre abundância orçamentária e políticas culturais](https://openalex.org/W2317261884) | Caso | – |
+| Costa et al. (2026) | [Modelo brasileiro de distribuição de royalties e seus assimétricos reflexos](https://doi.org/10.54399/rbgdr.v22i3.8569) | Caso | – |
+| Coutinho (2008) | [O impacto dos royalties petrolíferos sobre o desenvolvimento econômico local: um estudo comparativo entre os municípios de Campos dos Goytacazes e Niterói](https://openalex.org/W1511573486) | Caso | – |
+| Crespo (2024) | [Termo de Ajustamento de Gestão: o “TAG dos Royalties”](https://openalex.org/W7215249100) | Caso | – |
+| Crespo et al. (2019) | [OMPETRO: uma experiência de cooperação entre municípios no estado do Rio de Janeiro](https://openalex.org/W2997873411) | Caso | – |
+| Cruz (2003) | [Emprego, crescimento e desenvolvimento econômico: notas sobre um caso regional](https://openalex.org/W131566902) | Caso | – |
+| Cruz (2015) | Que crise é essa? A queda na arrecadação das rendas petrolíferas nos municípios da região produtora do Estado do Rio de Janeiro | Descritivo | – |
+| Cruz e Azevedo Neto (2020) | [Crise fiscal nos municípios fluminenses da Bacia Petrolífera de Campos entre 2014 e 2018](https://doi.org/10.19180/1809-2667.v22n32020p564-578) | Descritivo | – |
+| Cruz e Ribeiro (2009) | [Sobre Maldições e Bênçãos: É Possível Gerir Recursos Naturais de Forma Sustentável? Uma Análise sobre os Royalties e as Compensações Financeiras no Brasil](https://openalex.org/W7120849262) | Descritivo | – |
+| Dantas (2010) | [Impacto socioeconômico dos royalties do petróleo nos municípios do estado do Rio de Janeiro](https://openalex.org/W7119301751) | Descritivo | – |
+| Deodato e Santos (2018) | [Gastos sociais e rendas petrolíferas: O “Desafio da Abundância” no Município de Quissamã (RJ)](https://doi.org/10.26767/coloquio.v16i2.1214) | Caso | – |
+| Deodato e Santos (2021) | [Desenvolvimento rendas petrolíferas: os desafios do planejamento na escala local](https://doi.org/10.22533/at.ed.3342117099) | Caso | – |
+| Deodato e Santos (2023) | [Desenvolvimento e rendas petrolíferas: desafios e perspectivas](https://boletimpetroleoroyaltieseregiao.ucam-campos.br/index.php/bprr/article/view/56) | Caso | – |
+| Duque (2008) | [Capturing and allocating extraordinary oil income in Brazil: fundamentals, evolution, rationality and alternatives](https://openalex.org/W7119279126) | Descritivo | – |
+| Emerick (2020) | [Pobreza e subdesenvolvimento sob o manto das rendas petrolíferas – uma análise do processo de desenvolvimento do Norte Fluminense, a partir da realidade de Campos dos Goytacazes](https://openalex.org/W7120367236) | Caso | – |
+| Feijo e Teixeira (2026) | [Fundos soberanos subnacionais: uma benção ou uma maldição para crescimento de longo prazo?](https://doi.org/10.61673/ren.2027.3154) | Teórico | – |
+| Fernandes (2016) | [Maldição dos recursos naturais e produtividade do gasto público nos municípios brasileiros](https://doi.org/10.26512/2016.03.t.20170) | Regressão | PIB e crescimento (−); eficiência do gasto (0) |
+| Filgueira (2020) | [Produção de petróleo e desenvolvimento socioeconômico: o caso de municípios do Rio Grande do Norte](https://openalex.org/W7119239498) | Regressão | PIB e crescimento (0) |
+| Filgueira et al. (2020) | [Economic and Social Impacts of the Oil Industry on the Brazilian Onshore](https://doi.org/10.3390/en13081922) | Regressão | PIB e crescimento (0) |
+| Follain (2009) | [Os impactos da distribuição dos royalties e participações especiais do petróleo sobre os gastos dos municípios brasileiros](http://www.bdtd.uerj.br/handle/1/7642) | Quase experimento | gasto total e investimento (−); gasto em saúde e educação (±); pessoal (0) |
+| França (2022) | [Dependência fiscal e economia: uma análise sobre o neoextrativismo e seu efeito nos municípios produtores de petróleo e gás da região do Norte Fluminense](https://doi.org/10.5281/zenodo.7336193) | Descritivo | – |
+| França et al. (2024) | [Desafios para a governança urbana: regimes fiscais, arranjos de cooperação e a influência das rendas petrolíferas](https://doi.org/10.56257/lcbk.978-85-7785-938-2_009) | Descritivo | – |
+| Freitas (2013) | [Rendas petrolíferas e indicadores sociais municipais: uma análise de eficiência relativa](https://doi.org/10.11606/d.12.2013.tde-26032014-162649) | Regressão | eficiência do gasto (−) |
+| Froemming et al. (2020) | [A Distribuição dos Royalties do Petróleo e a Eficiência na Gestão Financeira dos Municípios do Estado de São Paulo](https://doi.org/10.21118/apgs.v12i2.5519) | Regressão | arrecadação própria (0) |
+| Galvão (2020) | [Análise de correspondência entre perfil municipal e recursos de royalties de petróleo no Estado de Sergipe](https://doi.org/10.23925/cafi.v3i1.46078) | Descritivo | – |
+| Galvão (2021) | [Royalties nos Municípios Sergipanos: um estudo do impacto no investimento em educação e segurança pública](https://doi.org/10.52292/j.eca.2021.2034) | Descritivo | – |
+| Gandine e Bittencourt (2024) | [Royalties do petróleo: uma análise dos seus marcos regulatórios e seus impactos no desenvolvimento socioeconômico do município de Presidente Kennedy/ES](https://openalex.org/W7220588043) | Caso | – |
+| Givisiez e Oliveira (2011) | [Royalties do petróleo e educação: análise da eficiência da alocação](https://doi.org/10.21713/2358-2332.2011.v8.234) | Regressão | serviços e seus resultados (±) |
+| Gobetti et al. (2020) | [A Polêmica mudança na partilha das receitas petrolíferas](https://openalex.org/W3091544885) | Descritivo | – |
+| Godoy e Tângari (2024) | [Royalties do petróleo, transformações urbanas e segregação espacial em Campos dos Goytacazes (RJ)](https://doi.org/10.24220/2318-0919v21e2024a5349) | Caso | – |
+| Góis (2014) | [Produção de petróleo e desenvolvimento a contribuição dos royalties na dinâmica regional do território Açu / Mossoró](https://repositorio.ufersa.edu.br/handle/tede/30) | Descritivo | – |
+| Golveia et al. (2024) | [Análise dos impactos da crise do petróleo de 2014 no emprego, na renda e na educação superior em municípios de altas rendas petrolíferas do Norte Fluminense](https://doi.org/10.36398/bprr.v22i74.155) | Descritivo | – |
+| Gomes (2007) | [A influência dos royalties de petróleo no gasto social: o caso dos municípios do Estado do Rio de Janeiro](https://openalex.org/W2263782211) | Descritivo | – |
+| Gouvêa (2021) | [Essays on exchange rate shocks and the political economy of local fiscal policy in Brazil](https://doi.org/10.7275/21294603) | Quase experimento | – |
+| Honorato (2024) | [O impacto das rendas do petróleo na qualidade de vida dos municípios produtores do estado do Rio de Janeiro (1997-2009)](https://doi.org/10.15175/1984-2503-202416307) | Descritivo | – |
+| Ishak e Méon (2022) | [A Resource-Rich Neighbor Is a Misfortune: The Spatial Distribution of the Resource Curse in Brazil](https://doi.org/10.1086/718554) | Quase experimento | PIB e crescimento (±) |
+| Katovich (2024) | [Winning and losing the resource lottery: Governance after uncertain oil discoveries](https://doi.org/10.1016/j.jdeveco.2023.103204) | Quase experimento | gasto total e investimento (+); gasto em saúde e educação (+); serviços e seus resultados (−); reeleição (±); competição eleitoral (±) |
+| Kudamatsu (2017) | [Rendas do petróleo e desenvolvimento local no Brasil: um estudo empírico com base no produto municipal](https://doi.org/10.11606/d.12.2017.tde-26092017-095026) | Regressão | gasto total e investimento (+); PIB e crescimento (0) |
+| Leal e Peixoto (2018) | [Petro-rendas e o SUS: municípios dependentes das rendas petrolíferas gastam mais com a saúde pública?](https://openalex.org/W3036111067) | Descritivo | – |
+| Leal e Peixoto (2023) | [Financiamento da saúde em tempos de crise econômica: uma análise do custeio da saúde nos municípios do Norte e Noroeste Fluminense](https://boletimpetroleoroyaltieseregiao.ucam-campos.br/index.php/bprr/article/view/64) | Descritivo | – |
+| Leão et al. (2024) | [O Impacto dos Royalties da Exploração de Recursos Naturais nas Finanças Públicas Municipais do Brasil: Estimativas a Partir de Instrumentos Bartik Modificados](https://doi.org/10.55532/1806-8944.2024.235) | Quase experimento | arrecadação própria (+); gasto em saúde e educação (+); pessoal (0) |
+| Lima (2017) | [Municípios rentistas: royalties e competição política nos municípios brasileiros](https://repositorio.ufpe.br/handle/123456789/31702) | Regressão | reeleição (0); competição eleitoral (0) |
+| Machado e Silva (2021) | [Análise sobre a distribuição das rendas do petróleo e os indicadores sociais dos municípios do Rio de Janeiro](https://doi.org/10.47168/rbe.v27i1.398) | Regressão | índices de desenvolvimento (0) |
+| Maggi e Stamm (2025) | [A “Revolução social de Maricá”: renda básica, moeda social e promoção de desenvolvimento inclusivo](https://doi.org/10.22409/reuff.v26i1.66577) | Descritivo | – |
+| Martinez e Reis (2016) | [Impacto dos royalties do petróleo no índice de educação básica: análise do caso dos municípios capixabas](https://doi.org/10.18593/race.v15i2.9590) | Regressão | serviços e seus resultados (+) |
+| Matta et al. (2018) | [As interconexões de ordem sociopolítico-econômicas e seus rebatimentos no resultado do IDEB: um estudo de caso no município de Campos dos Goytacazes/RJ](https://doi.org/10.19180/1809-2667.v20n22018p224-238) | Caso | – |
+| Medeiros (2018) | [Acredito apenas quando reforça a minha crença: reação de eleitores a choques de petróleo e gás](https://openalex.org/W2940842706) | Quase experimento | avaliação do prefeito (0) |
+| Meirelles et al. (2026) | [Oil Rents and Territorial Reconfiguration in the Energy Transition: Evidence from Maricá, Brazil](https://doi.org/10.3390/su18199980) | Descritivo | – |
+| Menezes e Souza (2026) | [Os royalties na educação fluminense: regiões Serrana e Baixadas Litorâneas](https://doi.org/10.5935/2238-1279.2026v230001) | Descritivo | – |
+| Miranda e Rocha (2012) | [Cidades do Petróleo no Brasil: royalties, cultura e planejamento](https://openalex.org/W2427115912) | Descritivo | – |
+| Monteiro (2010) | [Effects of natural resource abundance and neighborhood violence on economic development](https://doi.org/10.17771/pucrio.acad.38033) | Quase experimento | serviços e seus resultados (0) |
+| Monteiro (2015) | [Gasto Público em Educação e Desempenho Escolar](https://doi.org/10.5935/0034-7140.20150022) | Quase experimento | gasto em saúde e educação (+); pessoal (+); serviços e seus resultados (0) |
+| Monteiro e Ferraz (2012) | [Does Oil Make Leaders Unaccountable? Evidence from Brazil's offshore oil boom](https://openalex.org/W2186685522) | Quase experimento | arrecadação própria (+); pessoal (+); serviços e seus resultados (0); reeleição (±); competição eleitoral (−) |
+| Moraes (2023) | [Os desafios da escassez e o papel da arrecadação tributária no município de Campos dos Goytacazes ante a dependência dos royalties do petróleo](https://doi.org/10.47573/aya.5379.1.120) | Caso | – |
+| Moura (2022) | [Dependência dos royalties do petróleo e sustentabilidade fiscal: desafios do financiamento público municipal em Cabo Frio (RJ)](https://openalex.org/W7249310010) | Caso | – |
+| Munhoz e Resende Filho (2017) | [Royalties do petróleo, reeleição e ciclos políticos: um estudo econométrico para as eleições municipais de 2008 e 2012](https://doi.org/10.5281/zenodo.23594511) | Regressão | reeleição (0) |
+| Mussi e Gomes (2022) | [Os efeitos da aplicação dos royalties do petróleo para a infraestrutura viária do município de Presidente Kennedy/ES](https://doi.org/10.22533/at.ed.09522290814) | Caso | – |
+| Naegele e Silva Neto (2024) | [Explorando as implicações socioeconômicas da mudança do núcleo petrolífero brasileiro: um estudo comparativo entre os principais municípios recebedores de petrorrendas das bacias de Campos e Santos](https://doi.org/10.36398/bprr.v22i74.152) | Caso | – |
+| Nascimento (2019) | [Impacto das receitas petrolíferas no desempenho fiscal dos municípios brasileiros](https://openalex.org/W2964452438) | Quase experimento | – |
+| Natal et al. (2023) | [A atual região Norte Fluminense: dinâmica socioeconômica e desenvolvimento](https://doi.org/10.59901/2318-373x/v22n3a9) | Descritivo | – |
+| Natal et al. (2024) | [A atual dinâmica socioeconômica e espacial da região das Baixadas Litorâneas fluminense: um diagnóstico e algumas proposições](https://doi.org/10.59901/2318-373x/v24n10) | Descritivo | – |
+| Neves e Faria (2019) | [Impactos da indústria do petróleo e a condição de injustiça ambiental nas cidades pequenas petrorentistas de Carapebus e Quissamã](https://doi.org/10.17127/got/2019.18.004) | Caso | – |
+| Ney et al. (2025) | [Indicadores de dependência de royalties e participações especiais nos territórios de produção e influência de petróleo e gás natural no estado do Rio de Janeiro](https://doi.org/10.4000/13tq6) | Descritivo | – |
+| Ney et al. (2026) | [Distribuição de royalties e participações especiais na federação e nas áreas de produção e influência do petróleo no Estado do Rio de Janeiro](https://doi.org/10.51308/continentes.v1i28.541) | Descritivo | – |
+| Nicolay et al. (2025) | [Impacto da gestão fiscal e dos royalties sobre os indicadores de criminalidade: um estudo para o estado do Rio de Janeiro](https://doi.org/10.38116/ppe54n2art2) | Regressão | – |
+| Nogueira e Santana (2017) | [Royalties da indústria do petróleo: contribuição efetiva ao desenvolvimento sustentável nos municípios sergipanos?](https://doi.org/10.61673/ren.2008.476) | Descritivo | – |
+| Nunes e Giatti (2026) | [Efetividade da aplicação dos royalties do petróleo e da gestão pública no Litoral Norte Paulista: Uma análise por indicadores de desenvolvimento sustentável](https://doi.org/10.33148/ctrpico.v50i1.2733) | Descritivo | – |
+| Nunes et al. (2023) | [A dinâmica regional dos royalties do petróleo no território rural Sertão Central Cabugi e Litoral Norte, Rio Grande do Norte](https://doi.org/10.5007/2177-5230.2023.e91001) | Descritivo | índices de desenvolvimento (+); PIB e crescimento (+) |
+| Oliveira (2011) | [Dealing with plenty: Brazil in the era of surplus oil](https://openalex.org/W1160918640) | Regressão | corrupção e controle (−) |
+| Oliveira (2015) | [O impacto das rendas do petróleo na definição das relações federativas e políticas no Norte Fluminense](https://openalex.org/W3212375362) | Caso | – |
+| Oliveira (2023) | [Os impactos das receitas das rendas do petróleo sobre a opção de financiamento das políticas habitacionais e na produção do espaço urbano em Campos dos Goytacazes e Macaé](https://boletimpetroleoroyaltieseregiao.ucam-campos.br/index.php/bprr/article/view/16) | Caso | – |
+| Oliveira Júnior et al. (2020) | [Para Que Serviram os Royalties? Um Debate sobre a Aplicação da Compensação Financeira Decorrente da Exploração de Petróleo e Gás no Município de Macaé](https://doi.org/10.22409/eas.v5i1.42857) | Caso | – |
+| Peixoto et al. (2025) | [Impactos políticos da petrodependência nos municípios fluminenses](https://editoraessentia.iff.edu.br/index.php/vertices/article/view/23458) | Regressão | competição eleitoral (−) |
+| Pereira e Chaves Neto (2017) | [Índices de desenvolvimento municipais e royalties do petróleo: uma abordagem multivariada de comparação de perfis entre municípios que recebem ou não royalties pelo petróleo produzido](https://doi.org/10.15675/gepros.v12i3.1712) | Regressão | índices de desenvolvimento (0) |
+| Pereira et al. (2014) | [Uma avaliação da eficiência do gasto público nas regiões do Brasil](https://doi.org/10.5902/2179460x13193) | Regressão | eficiência do gasto (−) |
+| Pérez (2015) | [Public fund, public budget and health in the context of Rio das Ostras: where are the oil royalties going?](https://openalex.org/W7119427245) | Caso | – |
+| Pizzol e Ferraz (2009) | [Riqueza e exclusão social: o paradoxo dos royalties do petróleo](https://doi.org/10.14488/1676-1901.v9i4.379) | Descritivo | – |
+| Portulhak et al. (2020) | [Eficiência na aplicação de recursos de royalties de petróleo: identificação dos municípios brasileiros de referência](https://doi.org/10.16930/2237-766220202866) | Descritivo | – |
+| Postali (2013) | [Rendas do petróleo e ineficiências administrativas nos municípios brasileiros](https://doi.org/10.11606/t.12.2013.tde-18012013-093111) | Regressão | arrecadação própria (0); eficiência do gasto (−) |
+| Postali (2015) | [Tax effort and oil royalties in the Brazilian municipalities](https://doi.org/10.1016/j.econ.2015.08.001) | Regressão | arrecadação própria (−) |
+| Postali e Carnicelli (2014) | [Rendas do petróleo e tributos locais: uma análise de propensity score](https://openalex.org/W2233756398) | Quase experimento | arrecadação própria (±) |
+| Postali e Nishijima (2008) | [O retorno social dos royalties do petróleo nos municípios brasileiros](https://openalex.org/W2033867142) | Quase experimento | índices de desenvolvimento (−) |
+| Postali e Nishijima (2011) | [Distribuição das rendas do petróleo e indicadores de desenvolvimento municipal no Brasil nos anos 2000](https://doi.org/10.1590/s0101-41612011000200010) | Regressão | serviços e seus resultados (0); índices de desenvolvimento (±) |
+| Postali e Rocha (2009) | [Resource Windfalls, Fiscal Effort and Public Spending: Evidence from Brazilian Municipalities](https://doi.org/10.2139/ssrn.1458085) | Regressão | arrecadação própria (−); gasto total e investimento (+); gasto em saúde e educação (±); pessoal (−) |
+| Queiroz e Postali (2010) | [Rendas do petróleo e eficiência tributária dos municípios brasileiros](https://doi.org/10.5380/ret.v6i3.26963) | Regressão | arrecadação própria (−) |
+| Ramirez (2021) | [A espacialidade dos royalties da Exploração Petrolífera off-Shore](https://doi.org/10.14393/sn-v4-1992-60769) | Descritivo | – |
+| Ramos e Arantes (2024) | [Aplicação dos royalties de petróleo nas finanças públicas do município de Presidente Kennedy/ES](https://doi.org/10.29327/5450500.1-23) | Caso | – |
+| Reis (2013) | [Os Efeitos da aplicação dos royalties petrolíferos sobre as finanças públicas dos municípios brasileiros](https://openalex.org/W2783190023) | Regressão | gasto total e investimento (+); gasto em saúde e educação (+); pessoal (±) |
+| Reis e Santana (2015) | [Os efeitos da aplicação dos royalties petrolíferos sobre os investimentos públicos nos municípios brasileiros](https://doi.org/10.1590/0034-76121815) | Regressão | gasto total e investimento (±) |
+| Reis et al. (2018) | [Os efeitos da aplicação dos royalties petrolíferos sobre as despesas de educação e cultura nos municípios brasileiros](https://doi.org/10.14393/ree-v32n2a2018-3) | Regressão | gasto em saúde e educação (±) |
+| Reis et al. (2024) | [Despesas com pessoal nos municípios brasileiros beneficiados por royalties petrolíferos: evidências da alocação inadequada desses recursos](https://doi.org/10.38116/ppe54n1art4) | Regressão | pessoal (±) |
+| Remy et al. (2012) | [Capacidade fiscal e condição de vida nos municípios fluminenses: uma análise multivariada](https://openalex.org/W7217457564) | Descritivo | – |
+| Ribeiro (2010) | [Convergência de renda local entre os municípios brasileiros para o período 2000 a 2005](https://openalex.org/W3198480533) | Regressão | PIB e crescimento (0) |
+| Ribeiro et al. (2010) | [Oil Royalties Effects on the Per Capita GDP in the cities of Espirito Santo, Brazil](https://doi.org/10.7819/rbgn.v12i34.498) | Regressão | PIB e crescimento (0) |
+| Rocha e Peixoto (2016) | [Políticas públicas e gestão de cultura em Campos dos Goytacazes – RJ](https://doi.org/10.22295/grifos.v24i38/39.3276) | Caso | – |
+| Rodrigues (2024) | [Maricá, Transformações urbanas de um município petro-rentista](https://doi.org/10.51308/continentes.v1i23.442) | Caso | – |
+| Rodrigues et al. (2026) | [Harnessing oil revenues for sustainable development: evaluating Brazil’s “royalties’ law” and its impact on healthcare](https://doi.org/10.1186/s13561-025-00630-x) | Quase experimento | gasto em saúde e educação (+); serviços e seus resultados (+) |
+| Rodriguez et al. (2026) | [Royalties do petróleo e redistribuição federativa: uma simulação do impacto fiscal da Lei nº 12.734/2012 sobre o Estado do Rio de Janeiro e seus municípios](https://openalex.org/W7214143235) | Descritivo | – |
+| Rozendo (2011) | [Cultura em excesso? Uma investigação dos dispêndios com cultura nos municípios fluminenses](https://openalex.org/W1533915278) | Descritivo | – |
+| Salmentón (2026) | [Maricá: conflito, petróleo, urbanização e turismo nas bordas da região metropolitana do Rio de Janeiro](https://doi.org/10.30749/2594-8261.v10n1p169-200) | Caso | – |
+| Sampaio (2025) | [Evidências sobre financiamento e liderança feminina na expansão da oferta de educação infantil no Brasil](http://repositorio.ufc.br/handle/riufc/86084) | Regressão | serviços e seus resultados (±) |
+| Santana (2017) | [Dimensões espaciais de cidades amazonenses: do dinheiro do petróleo aos serviços públicos de educação](http://repositorio.ipea.gov.br/handle/11058/9001) | Descritivo | – |
+| Santos (2018) | [Os impactos regionais dos royalties do petróleo no Brasil](http://ri.ufs.br/jspui/handle/riufs/9460) | Teórico | – |
+| Santos (2025) | [Renda do petróleo e royalties em Sergipe: análise a partir dos debates teóricos, das empresas no mercado mundial e da distribuição dos royalties no Brasil e em Sergipe](https://ri.ufs.br/jspui/handle/riufs/25416) | Descritivo | – |
+| Santos et al. (2022) | [The effects of oil royalties on regional inequality in Brazil](https://doi.org/10.18356/16840348-2022-136-10) | Teórico | – |
+| Santos et al. (2024) | [Rendas petrolíferas e o desenvolvimento fluminense](https://doi.org/10.36398/bprr.v22i74.157) | Regressão | serviços e seus resultados (±); índices de desenvolvimento (+) |
+| Serra (2004) | [Concentração espacial das rendas petrolíferas e sobrefinanciamento das esferas de governo locais: evidências e sugestões para correção de rumo](https://openalex.org/W1594965449) | Descritivo | – |
+| Serra (2007) | [O seqüestro das rendas petrolíferas pelo poder local: a gênese das quase sortudas regiões produtoras](https://doi.org/10.22296/2317-1529.2007v9n1p101) | Descritivo | – |
+| Serra e Smiderle (2024) | [Receitas do petróleo e desenvolvimento regional](https://doi.org/10.56257/lcbk.978-85-7785-938-2_003) | Descritivo | – |
+| Serra et al. (2006) | Os municípios petro-rentistas fluminenses: gênese e ameaças | Descritivo | – |
+| Silva (2007) | [Caminhos e descaminhos dos municípios produtores de petróleo: o papel dos royalties no desempenho das finanças públicas municipais no estado do Rio Grande do Norte](https://openalex.org/W2947369944) | Descritivo | – |
+| Silva (2010) | [A influência da descoberta do Pré-Sal na economia fluminense](http://www.bdtd.uerj.br/handle/1/6997) | Descritivo | – |
+| Silva (2014) | [Uso do território e os royalties do petróleo: descentralização federativa, fundo público e municípios beneficiados no estado de São Paulo](https://doi.org/10.54446/bcg.v4i2.153) | Descritivo | – |
+| Silva (2017) | [Royalties e desenvolvimento regional: uma reflexão sobre os desafios do Rio de Janeiro](http://repositorio.ipea.gov.br/handle/11058/9034) | Descritivo | – |
+| Silva (2019) | [Maldição dos recursos naturais e qualidade institucional: uma análise de municípios](https://repositorio.unb.br/handle/10482/36934) | Regressão | PIB e crescimento (−) |
+| Silva (2026) | [Desigualdade socioespacial e usos corporativos do território: a gestão dos royalties do petróleo em Cabo Frio/RJ](https://openalex.org/W7201920953) | Caso | – |
+| Silva e Aquino (2016) | [Subdesenvolvimento humano com abundância de riqueza: o caso dos “municípios petrorrentistas” do Rio Grande do Norte](https://openalex.org/W2552755628) | Descritivo | – |
+| Silva e França (2009) | [Petróleo, Royalties e Pobreza](https://doi.org/10.9771/1984-5537geo.v5i1.3572) | Descritivo | – |
+| Silva e Hasenclever (2019) | [Ciclo do Petróleo e Desenvolvimento Socioeconômico no Município de Campos dos Goytacazes – 1999/2014](https://doi.org/10.21527/2237-6453.2019.46.314-332) | Caso | – |
+| Silva e Porto Filho (2012) | [Camada Pré-Sal: um estudo sobre a alteração nos critérios de distribuição dos royalties do petróleo](https://openalex.org/W7220518649) | Descritivo | – |
+| Silva et al. (2017) | [Correlação das Variáveis Socioeconômicas e Ambientais com royalties Petrolíferos e CFEM Municipais](https://doi.org/10.1590/2179-8087.139815) | Descritivo | serviços e seus resultados (0); índices de desenvolvimento (0) |
+| Silva et al. (2019) | [Royalties do petróleo e eleições municipais: o caso brasileiro](https://doi.org/10.71136/rrcef.v10i2.192) | Regressão | reeleição (+) |
+| Silva Neto e Vieira (2023) | [Rendas do petróleo e suas influências no desenvolvimento socioeconômico dos municípios de São João da Barra e São Francisco de Itabapoana](https://boletimpetroleoroyaltieseregiao.ucam-campos.br/index.php/bprr/article/view/51) | Caso | – |
+| Silva Neto et al. (2018) | [Impactos socioeconômicos das atividades do petróleo e de suas rendas nos municípios do circuito espacial do petróleo do estado do Rio de Janeiro](https://openalex.org/W2846758891) | Descritivo | – |
+| Silveira et al. (2023) | [Rendas petrolíferas, do auge à crise: os efeitos nos orçamentos públicos e na renda per capita dos municípios produtores do Estado do Rio de Janeiro](https://boletimpetroleoroyaltieseregiao.ucam-campos.br/index.php/bprr/article/view/50) | Descritivo | – |
+| Smiderle (2017) | [Panorama e cenários para repasses de royalties a municípios do trecho fluminense da Bacia de Campos](https://openalex.org/W3009520887) | Descritivo | – |
+| Smiderle e Ney (2022) | [A lei 12.858 e a aplicação de royalties em saúde nos municípios fluminenses produtores de petróleo no regime da partilha](https://doi.org/10.12957/cdf.2022.67953) | Descritivo | – |
+| Soares e Vasconcellos (2023) | [Política de compensação financeira e a percepção dos riscos da exploração de petróleo em Maricá-RJ](https://doi.org/10.18764/2178-2865.v27n2.2023.52) | Caso | – |
+| Sousa e Gomes (2022) | [Os principais estados produtores de petróleo no Brasil e os efeitos da aplicação dos recursos dos royalties do petróleo](https://doi.org/10.33448/rsd-v11i12.34376) | Descritivo | – |
+| Sousa et al. (2005) | [Explaining DEA Technical Efficiency Scores in an Outlier Corrected Environment: The Case of Public Services in Brazilian Municipalities](https://doi.org/10.12660/bre.v25n22005.2507) | Regressão | eficiência do gasto (−) |
+| Souza (2023) | [As leis de concessão (n. 9.478/1997) e partilha de produção (n. 12.351/2010): a perda de oportunidade para o desenvolvimento nacional](https://openalex.org/W7219421399) | Descritivo | – |
+| Souza e Menezes (2024) | [Royalties para educação nos municípios das regiões da Costa Verde, Médio Paraíba e Centro-Sul Fluminense](https://doi.org/10.5216/ia.v49i1.75097) | Descritivo | – |
+| Souza et al. (2022) | [Análise dos royalties e gastos com pessoal: cenário de uma gestão deficitária em um município da Bahia](https://doi.org/10.37885/220609147) | Caso | – |
+| Souza et al. (2025) | [Análise da transparência pública nos municípios da região Norte Fluminense](https://doi.org/10.22347/2175-2753v17i55.4998) | Descritivo | – |
+| Tanaka e Nascimento (2023) | [O controle externo na aplicação de royalties do petróleo em municípios do Rio de Janeiro](https://boletimpetroleoroyaltieseregiao.ucam-campos.br/index.php/bprr/article/view/45) | Descritivo | – |
+| Tavares (2018) | [Uma análise dos impactos dos royalties do petróleo no PIB per capita dos municípios da região sudeste brasileira: uma abordagem econométrica espacial](https://doi.org/10.11606/d.11.2018.tde-18052018-163431) | Regressão | PIB e crescimento (−) |
+| Tavares et al. (2021) | [Does oil dependence affect regional wealth? A regional study for the municipalities of the state of Rio de Janeiro](https://doi.org/10.32479/ijeep.11737) | Regressão | PIB e crescimento (−) |
+| Teixeira et al. (2022) | [Fundos Soberanos Subnacionais e financiamento a infraestrutura: como combinar inovação financeira e estratégia de desenvolvimento local para garantir a riqueza das gerações futuras](https://doi.org/10.29327/2148384.17.33-1) | Teórico | – |
+| Terra (2007) | Uma leitura espacial da apropriação desigual das rendas petrolíferas em Campos dos Goytacazes | Caso | – |
+| Tonon (2022) | [O impacto das receitas dos royalties do petróleo sobre os investimentos em educação no município de Presidente Kennedy-ES](https://doi.org/10.29327/564118.1-8) | Caso | – |
+| Tramansoli e Siqueira (2024) | [A Economia dos Royalties do Petróleo e os Fundos Soberanos Subnacionais de Riqueza: os casos dos municípios de Maricá e Niterói no Estado do Rio de Janeiro](https://doi.org/10.4000/12gdv) | Caso | – |
+| Vargas e Campos (2016) | [O risco dos extremos: uma análise da implantação do programa Mais Médicos em um contexto de volatilidade orçamentária](https://doi.org/10.21171/ges.v10i26.2088) | Caso | – |
+| Ventura et al. (2024) | [Análise dos Efeitos da Lei 12.734/12 na Distribuição de Royalties de Petróleo entre os Estados Brasileiros](https://doi.org/10.29327/2688494.24.3-5) | Descritivo | – |
+| Vieira (2025) | [Petróleo no Brasil: trajetória histórica, regimes regulatórios e desigualdades federativas na distribuição dos royalties](https://doi.org/10.54899/dcs.v22i85.4133) | Descritivo | – |
+| Xavier (2017) | [O Plano Brasil sem Miséria em Mancapuru e Coari](https://openalex.org/W7220243268) | Caso | – |
+| Zanotelli e Ferreira (2022) | [Desigualdade na distribuição territorial da renda petrolífera no Brasil](https://doi.org/10.9771/geo.v18i1.49588) | Descritivo | – |
+
+: Obras incluídas na revisão {#tbl-ap-incluidas tbl-colwidths="[20,45,13,22]"}
+
+```{=latex}
+\endgroup
+```

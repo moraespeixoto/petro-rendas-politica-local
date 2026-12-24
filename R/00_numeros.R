@@ -53,12 +53,12 @@ pct_abs <- function(x, d = 1) paste0(formatC(abs(100 * x), format = "f", digits 
 pct_num <- function(x, d = 1) paste0(formatC(100 * x, format = "f", digits = d, decimal.mark = ","), "%")
 
 
-numeros$nep_vereador  <- -1.344
-numeros$nep_p         <- 0.046
-numeros$frag_vereador <- -1.022
-numeros$frag_p        <- 0.013
-numeros$brancos_vereador <- -0.675
-numeros$nulos_vereador   <- -0.704
+# Cap. de impactos políticos — competição (R/figuras/19_nep_serie.R, numeros_cap9())
+numeros <- c(numeros, local({
+  if (!exists("raiz_projeto", mode = "function")) source("R/figuras/00_util.R", local = TRUE)
+  source("R/figuras/19_nep_serie.R", local = TRUE)
+  suppressMessages(numeros_cap9())
+}))
 
 numeros$contdid_att    <- -0.0719
 numeros$contdid_se     <- 0.0129
