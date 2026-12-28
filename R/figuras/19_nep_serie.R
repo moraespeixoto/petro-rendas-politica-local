@@ -40,6 +40,21 @@ faz_fig_nep_serie <- function(s = serie_nep(), salvar = TRUE) {
   p
 }
 
+# Diferença no NEP de prefeito levando em conta se o prefeito concorria à reeleição, 2008 a 2020 (eleições com a situação do
+# prefeito no banco do cap. 5). Compara a mesma amostra sem e com o controle; intervalo por município (decisão do autor, 28/12/2026).
+nep_prefeito_concorre <- function(b, raiz = raiz_projeto()) {
+  e <- new.env(); load(file.path(raiz, "DADOS", "banco_modelo.Rda"), envir = e)
+  sit <- dplyr::ungroup(e$banco_modelo) |> dplyr::filter(!is.na(situacao_candidato)) |>
+    dplyr::transmute(id_municipio = as.numeric(id_municipio), ano = as.integer(ano_eleicao), concorre = as.integer(situacao_candidato %in% c(1, 2))) |>
+    dplyr::distinct()
+  if (anyDuplicated(sit[c("id_municipio", "ano")])) stop("situação do prefeito: município × ano com valores divergentes")
+  j <- b[b$cargo == "Prefeito", ] |> dplyr::mutate(ano = as.integer(ano)) |> dplyr::inner_join(sit, by = c("id_municipio", "ano"), relationship = "one-to-one")
+  dif <- function(fo, d) { m <- stats::lm(fo, d); e <- stats::coef(m)[["petro"]]; g <- length(unique(d$SG_UE))
+    se <- sqrt(sandwich::vcovCL(m, cluster = d$SG_UE)["petro", "petro"]); q <- stats::qt(.975, g - 1); c(e, e - q * se, e + q * se) }
+  base <- nep ~ log(aptos) * factor(ano) + petro
+  list(sem = dif(base, j), com = dif(stats::update(base, . ~ . + concorre), j), nao_concorre = dif(base, j[j$concorre == 0, ]), concorre = dif(base, j[j$concorre == 1, ]), n = nrow(j))
+}
+
 # Números do capítulo citados no texto (R/00_numeros.R). *_medio: média das sete eleições, com intervalo por município.
 numeros_cap9 <- function() {
   s <- serie_nep(); b <- attr(s, "base")
@@ -52,7 +67,14 @@ numeros_cap9 <- function() {
     nep_prefeito_ic = c(v("Prefeito", 2024, "lo"), v("Prefeito", 2024, "hi")), nep_vereador_2016 = v("Vereador", 2016), nep_vereador_2020 = v("Vereador", 2020),
     nep_media_petro = v("Vereador", 2024, "media_petro"), nep_media_outros = v("Vereador", 2024, "media_outros"), nep_pref_media_petro = v("Prefeito", 2024, "media_petro"), nep_pref_media_outros = v("Prefeito", 2024, "media_outros"),
     nep_vereador_medio = medio("Vereador"), nep_prefeito_medio = medio("Prefeito"), frag_vereador = stats::coef(fr)[[k]], frag_vereador_ic = unname(stats::confint(fr)[k, ]))
+  pc <- nep_prefeito_concorre(b)
+  o <- c(o, list(nep_pc_sem = pc$sem, nep_pc_com = pc$com, nep_pc_nao_concorre = pc$nao_concorre, nep_pc_concorre = pc$concorre, nep_pc_n = pc$n))
   # Travas da redação: se o dado mudar o quadro descrito no texto, o render para.
-  stopifnot(all(s$est[s$cargo == "Prefeito"] < 0), o$nep_vereador_2016 > 0, o$nep_vereador_ic[2] < 0, o$nep_prefeito_medio[3] < 0, o$nep_vereador_medio[3] > 0, prod(o$frag_vereador_ic) < 0)
+  stopifnot(all(s$est[s$cargo == "Prefeito"] < 0), o$nep_vereador_2016 > 0, o$nep_vereador_ic[2] < 0, o$nep_prefeito_medio[3] < 0, o$nep_vereador_medio[3] > 0, prod(o$frag_vereador_ic) < 0,
+    abs(o$nep_pc_com[1] - o$nep_pc_sem[1]) < 0.05, o$nep_pc_com[3] < 0, o$nep_pc_nao_concorre[1] < o$nep_pc_concorre[1],
+    o$nep_pc_nao_concorre[3] < 0, o$nep_pc_concorre[3] > 0)
+  # Objeto que sustenta a frase "votos mais concentrados" no registro de afirmações (fora do git).
+  sp <- s[s$cargo == "Prefeito", ]
+  utils::write.csv(data.frame(ano = sp$ano, est = sp$est), file.path(raiz_projeto(), "DADOS", "objetos", "cap8_nep_prefeito.csv"), row.names = FALSE)
   o
 }

@@ -497,7 +497,7 @@ div.csl-indent {
   
 
 
-</header><p>Como medir se um município depende <em>demais</em> do petróleo? A resposta a essa pergunta define o instrumento analítico central de todo o livro. Este capítulo a constrói em três etapas. A primeira distingue royalties de participações especiais e explica como a legislação brasileira determina quem recebe quanto. Quem recebe depende da geologia e da lei, não do mérito da gestão; o orçamento que serve de denominador, porém, depende também das escolhas da prefeitura. A segunda documenta a geometria da distribuição: entre 2005 e 2020, a ANP pagou aos municípios R$ 167 bilhões em royalties e participações especiais, em reais de janeiro de 2023. A concentração é extrema: o Índice de Gini entre todos os municípios nunca ficou abaixo de 0,983, e os dez maiores recebedores ficaram com 51% do total. A terceira operacionaliza a petrodependência em seis graus de intensidade, calculados por ciclos de quatro anos coincidentes com os mandatos eletivos, de modo a capturar exposição crônica e não flutuações pontuais do preço do barril. Essa variável de dose será o tratamento em todos os capítulos empíricos seguintes.</p>
+</header><p>Como medir se um município depende <em>demais</em> do petróleo? A resposta a essa pergunta define o instrumento analítico central de todo o livro. Este capítulo a constrói em três etapas. A primeira distingue royalties de participações especiais e explica como a legislação brasileira determina quem recebe quanto. Quem recebe depende da geologia e da lei, não do mérito da gestão; o orçamento que serve de denominador, porém, depende também das escolhas da prefeitura. A segunda documenta a geometria da distribuição: entre 2005 e 2020, a ANP pagou aos municípios R$ 167 bilhões em royalties e participações especiais, em reais de janeiro de 2023. A concentração é extrema: o Índice de Gini entre todos os municípios nunca ficou abaixo de 0,983, e os dez maiores recebedores ficaram com 51% do total. A terceira operacionaliza a petrodependência em seis graus de intensidade, calculados por ciclos de quatro anos coincidentes com os mandatos eletivos, de modo a capturar exposição crônica e não flutuações pontuais do preço do barril. A escala de graus é a medida de exposição dos capítulos 4, 5 e 8, calculada sobre os anos de 2009 a 2013 nos capítulos 4 e 8 e sobre os anos de cada mandato no capítulo 5.</p>
 <section id="disponibilidade-de-dados-e-replicação" class="level2" data-number="3.1"><h2 data-number="3.1" class="anchored" data-anchor-id="disponibilidade-de-dados-e-replicação">
 <span class="header-section-number">3.1</span> Disponibilidade de dados e replicação</h2>
 <p>Os scripts R deste capítulo, inclusive os que reconstroem os bancos, estão no repositório do projeto no GitHub: <a href="https://github.com/moraespeixoto/petro-rendas-politica-local" class="uri">https://github.com/moraespeixoto/petro-rendas-politica-local</a>. Os dados primários são públicos nas fontes citadas no texto (ANP, Tesouro Nacional, IBGE); o README de dados descreve o que pode ser redistribuído e o que deve ser obtido na origem.</p>
@@ -592,7 +592,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 </div>
 </div>
 </div>
-<p>O mapa mostra que a concentração ocorre entre estados e também dentro deles. Em 2020, a ANP pagou royalties ou participações especiais a 91 municípios fluminenses, e o valor mediano entre eles foi de R$ 661 por habitante. Macaé recebeu R$ 3.020.676 por habitante. Campos dos Goytacazes, o maior recebedor em valor total, recebeu R$ 739 por habitante, na mesma faixa de municípios do interior como Cambuci (R$ 821) e Itaocara (R$ 594). O valor por habitante depende tanto da regra de distribuição quanto da população, e por isso a análise usa a participação na receita, e não o valor recebido. Uma análise por estado esconderia essa variação.</p>
+<p>O mapa mostra que a concentração ocorre entre estados e também dentro deles. Em 2020, a ANP pagou royalties ou participações especiais a 91 municípios fluminenses, e o valor mediano entre eles foi de R$ 661 por habitante. Macaé recebeu R$ 3.021 por habitante. Campos dos Goytacazes, o maior recebedor em valor total, recebeu R$ 739 por habitante, na mesma faixa de municípios do interior como Cambuci (R$ 821) e Itaocara (R$ 594). O valor por habitante depende tanto da regra de distribuição quanto da população, e por isso a análise usa a participação na receita, e não o valor recebido. Uma análise por estado esconderia essa variação.</p>
 <p>Entre 2005 e 2020, 1.019 dos 5.570 municípios receberam algum pagamento da ANP. Os vinte maiores recebedores ficaram com 64% do total, e os dez maiores, com 51%. Essa concentração não é acidental: ela decorre diretamente da regra legal de “confrontância” com campos offshore, em que Campos dos Goytacazes, por estar próximo à maior bacia produtora do país, herda naturalmente a maior fatia dos recursos.</p>
 <div class="cell" data-tbl-cap="Os 20 municípios com maiores royalties e participações especiais acumulados (2005–2020, em bilhões R$ de jan/2023)">
 <details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">maiores_20</span> <span class="op">&lt;-</span> <span class="va">anual_s3</span> <span class="op">|&gt;</span></span>
@@ -1109,7 +1109,7 @@ Figura&nbsp;3.6: Dependência de petro-rendas nos municípios fluminenses petrod
 <p>Entre todos os municípios, o Gini ficou entre 0,983 e 0,992 em todo o período. Ele caiu de 0,992 em 2005 para 0,983 em 2016 e voltou a 0,984 em 2020. As variações são pequenas perto do nível.</p>
 </section><section id="quem-recebe-e-quem-fica-de-fora" class="level2" data-number="3.6"><h2 data-number="3.6" class="anchored" data-anchor-id="quem-recebe-e-quem-fica-de-fora">
 <span class="header-section-number">3.6</span> Quem recebe e quem fica de fora</h2>
-<p>Em 2020, a ANP pagou royalties ou participações especiais a 974 dos 5.570 municípios do país. Os outros 4.595 não receberam pagamento direto da ANP. Isso não quer dizer que não receberam nada: o fundo especial e a cota estadual chegam a eles por outros caminhos, em valores pequenos. Os pagamentos diretos se concentram em municípios do litoral do Rio de Janeiro, do Espírito Santo e de São Paulo e em municípios produtores do Nordeste.</p>
+<p>Em 2020, a ANP pagou royalties ou participações especiais a 974 dos 5.570 municípios do país. Os outros 4.596 não receberam pagamento direto da ANP. Isso não quer dizer que não receberam nada: o fundo especial e a cota estadual chegam a eles por outros caminhos, em valores pequenos. Os pagamentos diretos se concentram em municípios do litoral do Rio de Janeiro, do Espírito Santo e de São Paulo e em municípios produtores do Nordeste.</p>
 </section><section id="evolução-longitudinal-da-petrodependência" class="level2" data-number="3.7"><h2 data-number="3.7" class="anchored" data-anchor-id="evolução-longitudinal-da-petrodependência">
 <span class="header-section-number">3.7</span> Evolução longitudinal da petrodependência</h2>
 <p>Concentração absoluta não significa que <em>todos</em> os beneficiários sejam igualmente dependentes. Um município que recebe R$ 500 milhões em royalties mas tem orçamento de R$ 2 bilhões depende menos do petróleo do que um que recebe R$ 50 milhões com orçamento de R$ 60 milhões.</p>
@@ -1511,543 +1511,71 @@ Figura&nbsp;3.6: Dependência de petro-rendas nos municípios fluminenses petrod
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">ciclo_petrodependencia</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>   <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">perc_dependencia</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>   <span class="fu">select</span><span class="op">(</span><span class="va">grau_dependencia</span>, <span class="va">ciclo</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>   <span class="fu">tbl_summary</span><span class="op">(</span>by <span class="op">=</span> <span class="va">ciclo</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span>   <span class="fu">count</span><span class="op">(</span><span class="va">ciclo</span>, <span class="va">grau_dependencia</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">group_by</span><span class="op">(</span><span class="va">ciclo</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">mutate</span><span class="op">(</span>celula <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/format.html">format</a></span><span class="op">(</span><span class="va">n</span>, big.mark <span class="op">=</span> <span class="st">"."</span>, decimal.mark <span class="op">=</span> <span class="st">","</span>, trim <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="st">" ("</span>, <span class="fu">fmt</span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="va">n</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>, <span class="st">"%)"</span><span class="op">)</span>,</span>
+<span>          ciclo <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">ciclo</span>, <span class="st">" (N = "</span>, <span class="fu"><a href="https://rdrr.io/r/base/format.html">format</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>, big.mark <span class="op">=</span> <span class="st">"."</span>, decimal.mark <span class="op">=</span> <span class="st">","</span><span class="op">)</span>, <span class="st">")"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">ungroup</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">select</span><span class="op">(</span>`Grau de petrodependência` <span class="op">=</span> <span class="va">grau_dependencia</span>, <span class="va">ciclo</span>, <span class="va">celula</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">ciclo</span>, values_from <span class="op">=</span> <span class="va">celula</span>, values_fill <span class="op">=</span> <span class="st">"0"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">arrange</span><span class="op">(</span><span class="va">`Grau de petrodependência`</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">kbl</span><span class="op">(</span>booktabs <span class="op">=</span> <span class="cn">TRUE</span>, align <span class="op">=</span> <span class="st">"lcccc"</span>, linesep <span class="op">=</span> <span class="st">""</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>   <span class="fu">kable_styling</span><span class="op">(</span>font_size <span class="op">=</span> <span class="fl">8</span>, latex_options <span class="op">=</span> <span class="st">"scale_down"</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="owciiotsgq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#owciiotsgq table {
-  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-#owciiotsgq thead, #owciiotsgq tbody, #owciiotsgq tfoot, #owciiotsgq tr, #owciiotsgq td, #owciiotsgq th {
-  border-style: none;
-}
-
-#owciiotsgq p {
-  margin: 0;
-  padding: 0;
-}
-
-#owciiotsgq .gt_table {
-  display: table;
-  border-collapse: collapse;
-  line-height: normal;
-  margin-left: auto;
-  margin-right: auto;
-  color: #333333;
-  font-size: 16px;
-  font-weight: normal;
-  font-style: normal;
-  background-color: #FFFFFF;
-  width: auto;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #A8A8A8;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #A8A8A8;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-}
-
-#owciiotsgq .gt_caption {
-  padding-top: 4px;
-  padding-bottom: 4px;
-}
-
-#owciiotsgq .gt_title {
-  color: #333333;
-  font-size: 125%;
-  font-weight: initial;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-color: #FFFFFF;
-  border-bottom-width: 0;
-}
-
-#owciiotsgq .gt_subtitle {
-  color: #333333;
-  font-size: 85%;
-  font-weight: initial;
-  padding-top: 3px;
-  padding-bottom: 5px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-color: #FFFFFF;
-  border-top-width: 0;
-}
-
-#owciiotsgq .gt_heading {
-  background-color: #FFFFFF;
-  text-align: center;
-  border-bottom-color: #FFFFFF;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-
-#owciiotsgq .gt_bottom_border {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#owciiotsgq .gt_col_headings {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-
-#owciiotsgq .gt_col_heading {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 6px;
-  padding-left: 5px;
-  padding-right: 5px;
-  overflow-x: hidden;
-}
-
-#owciiotsgq .gt_column_spanner_outer {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  padding-top: 0;
-  padding-bottom: 0;
-  padding-left: 4px;
-  padding-right: 4px;
-}
-
-#owciiotsgq .gt_column_spanner_outer:first-child {
-  padding-left: 0;
-}
-
-#owciiotsgq .gt_column_spanner_outer:last-child {
-  padding-right: 0;
-}
-
-#owciiotsgq .gt_column_spanner {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 5px;
-  overflow-x: hidden;
-  display: inline-block;
-  width: 100%;
-}
-
-#owciiotsgq .gt_spanner_row {
-  border-bottom-style: hidden;
-}
-
-#owciiotsgq .gt_group_heading {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  text-align: left;
-}
-
-#owciiotsgq .gt_empty_group_heading {
-  padding: 0.5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: middle;
-}
-
-#owciiotsgq .gt_from_md > :first-child {
-  margin-top: 0;
-}
-
-#owciiotsgq .gt_from_md > :last-child {
-  margin-bottom: 0;
-}
-
-#owciiotsgq .gt_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  margin: 10px;
-  border-top-style: solid;
-  border-top-width: 1px;
-  border-top-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  overflow-x: hidden;
-}
-
-#owciiotsgq .gt_stub {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#owciiotsgq .gt_stub_row_group {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-  vertical-align: top;
-}
-
-#owciiotsgq .gt_row_group_first td {
-  border-top-width: 2px;
-}
-
-#owciiotsgq .gt_row_group_first th {
-  border-top-width: 2px;
-}
-
-#owciiotsgq .gt_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#owciiotsgq .gt_first_summary_row {
-  border-top-style: solid;
-  border-top-color: #D3D3D3;
-}
-
-#owciiotsgq .gt_first_summary_row.thick {
-  border-top-width: 2px;
-}
-
-#owciiotsgq .gt_last_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#owciiotsgq .gt_grand_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#owciiotsgq .gt_first_grand_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-style: double;
-  border-top-width: 6px;
-  border-top-color: #D3D3D3;
-}
-
-#owciiotsgq .gt_last_grand_summary_row_top {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: double;
-  border-bottom-width: 6px;
-  border-bottom-color: #D3D3D3;
-}
-
-#owciiotsgq .gt_striped {
-  background-color: rgba(128, 128, 128, 0.05);
-}
-
-#owciiotsgq .gt_table_body {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#owciiotsgq .gt_footnotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-
-#owciiotsgq .gt_footnote {
-  margin: 0px;
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#owciiotsgq .gt_sourcenotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-
-#owciiotsgq .gt_sourcenote {
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#owciiotsgq .gt_left {
-  text-align: left;
-}
-
-#owciiotsgq .gt_center {
-  text-align: center;
-}
-
-#owciiotsgq .gt_right {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-#owciiotsgq .gt_font_normal {
-  font-weight: normal;
-}
-
-#owciiotsgq .gt_font_bold {
-  font-weight: bold;
-}
-
-#owciiotsgq .gt_font_italic {
-  font-style: italic;
-}
-
-#owciiotsgq .gt_super {
-  font-size: 65%;
-}
-
-#owciiotsgq .gt_footnote_marks {
-  font-size: 75%;
-  vertical-align: 0.4em;
-  position: initial;
-}
-
-#owciiotsgq .gt_asterisk {
-  font-size: 100%;
-  vertical-align: 0;
-}
-
-#owciiotsgq .gt_indent_1 {
-  text-indent: 5px;
-}
-
-#owciiotsgq .gt_indent_2 {
-  text-indent: 10px;
-}
-
-#owciiotsgq .gt_indent_3 {
-  text-indent: 15px;
-}
-
-#owciiotsgq .gt_indent_4 {
-  text-indent: 20px;
-}
-
-#owciiotsgq .gt_indent_5 {
-  text-indent: 25px;
-}
-
-#owciiotsgq .katex-display {
-  display: inline-flex !important;
-  margin-bottom: 0.75em !important;
-}
-
-#owciiotsgq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
-  height: 0px !important;
-}
-</style>
-<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<table class="table caption-top table-sm table-striped small">
 <caption>Distribuição dos municípios por grau de petrodependência e ciclo político</caption>
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
-<thead><tr class="gt_col_headings header">
-<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Characteristic</strong></th>
-<th id="stat_1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
-<strong>2005-2008</strong><br>
-N = 5,486<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
-</th>
-<th id="stat_2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
-<strong>2009-2012</strong><br>
-N = 5,507<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
-</th>
-<th id="stat_3" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
-<strong>2013-2016</strong><br>
-N = 5,527<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
-</th>
-<th id="stat_4" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
-<strong>2017-2020</strong><br>
-N = 5,563<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
-</th>
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Grau de petrodependência</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">2005-2008 (N = 5.486)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">2009-2012 (N = 5.507)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">2013-2016 (N = 5.527)</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">2017-2020 (N = 5.563)</th>
 </tr></thead>
-<tbody class="gt_table_body">
+<tbody>
 <tr class="odd">
-<td class="gt_row gt_left" headers="label">grau_dependencia</td>
-<td class="gt_row gt_center" headers="stat_1"><br></td>
-<td class="gt_row gt_center" headers="stat_2"><br></td>
-<td class="gt_row gt_center" headers="stat_3"><br></td>
-<td class="gt_row gt_center" headers="stat_4"><br></td>
+<td style="text-align: left;">Insignificante</td>
+<td style="text-align: center;">5.206 (94,9%)</td>
+<td style="text-align: center;">5.236 (95,1%)</td>
+<td style="text-align: center;">5.199 (94,1%)</td>
+<td style="text-align: center;">5.180 (93,1%)</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Insignificante</td>
-<td class="gt_row gt_center" headers="stat_1">5,206 (95%)</td>
-<td class="gt_row gt_center" headers="stat_2">5,236 (95%)</td>
-<td class="gt_row gt_center" headers="stat_3">5,199 (94%)</td>
-<td class="gt_row gt_center" headers="stat_4">5,180 (93%)</td>
+<td style="text-align: left;">Independente</td>
+<td style="text-align: center;">119 (2,2%)</td>
+<td style="text-align: center;">115 (2,1%)</td>
+<td style="text-align: center;">149 (2,7%)</td>
+<td style="text-align: center;">174 (3,1%)</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Independente</td>
-<td class="gt_row gt_center" headers="stat_1">119 (2.2%)</td>
-<td class="gt_row gt_center" headers="stat_2">115 (2.1%)</td>
-<td class="gt_row gt_center" headers="stat_3">149 (2.7%)</td>
-<td class="gt_row gt_center" headers="stat_4">174 (3.1%)</td>
+<td style="text-align: left;">Baixa</td>
+<td style="text-align: center;">45 (0,8%)</td>
+<td style="text-align: center;">51 (0,9%)</td>
+<td style="text-align: center;">79 (1,4%)</td>
+<td style="text-align: center;">73 (1,3%)</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Baixa</td>
-<td class="gt_row gt_center" headers="stat_1">45 (0.8%)</td>
-<td class="gt_row gt_center" headers="stat_2">51 (0.9%)</td>
-<td class="gt_row gt_center" headers="stat_3">79 (1.4%)</td>
-<td class="gt_row gt_center" headers="stat_4">73 (1.3%)</td>
+<td style="text-align: left;">Moderada</td>
+<td style="text-align: center;">47 (0,9%)</td>
+<td style="text-align: center;">52 (0,9%)</td>
+<td style="text-align: center;">38 (0,7%)</td>
+<td style="text-align: center;">58 (1,0%)</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Moderada</td>
-<td class="gt_row gt_center" headers="stat_1">47 (0.9%)</td>
-<td class="gt_row gt_center" headers="stat_2">52 (0.9%)</td>
-<td class="gt_row gt_center" headers="stat_3">38 (0.7%)</td>
-<td class="gt_row gt_center" headers="stat_4">58 (1.0%)</td>
+<td style="text-align: left;">Alta</td>
+<td style="text-align: center;">44 (0,8%)</td>
+<td style="text-align: center;">25 (0,5%)</td>
+<td style="text-align: center;">31 (0,6%)</td>
+<td style="text-align: center;">46 (0,8%)</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Alta</td>
-<td class="gt_row gt_center" headers="stat_1">44 (0.8%)</td>
-<td class="gt_row gt_center" headers="stat_2">25 (0.5%)</td>
-<td class="gt_row gt_center" headers="stat_3">31 (0.6%)</td>
-<td class="gt_row gt_center" headers="stat_4">46 (0.8%)</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Ext. Alta</td>
-<td class="gt_row gt_center" headers="stat_1">25 (0.5%)</td>
-<td class="gt_row gt_center" headers="stat_2">28 (0.5%)</td>
-<td class="gt_row gt_center" headers="stat_3">31 (0.6%)</td>
-<td class="gt_row gt_center" headers="stat_4">32 (0.6%)</td>
+<td style="text-align: left;">Ext. Alta</td>
+<td style="text-align: center;">25 (0,5%)</td>
+<td style="text-align: center;">28 (0,5%)</td>
+<td style="text-align: center;">31 (0,6%)</td>
+<td style="text-align: center;">32 (0,6%)</td>
 </tr>
 </tbody>
-<tfoot><tr class="gt_footnotes odd">
-<td colspan="5" class="gt_footnote">
-<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span> n (%)</td>
-</tr></tfoot>
 </table>
-</div>
 </div>
 </div>
 <div class="cell">
@@ -2063,7 +1591,7 @@ N = 5,563<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 </section><section id="a-crise-reclassificou-poucos-municípios" class="level2" data-number="3.12"><h2 data-number="3.12" class="anchored" data-anchor-id="a-crise-reclassificou-poucos-municípios">
 <span class="header-section-number">3.12</span> A crise reclassificou poucos municípios</h2>
 <p>Seria de esperar que a queda dos pagamentos em 2015 e 2016 rebaixasse muitos municípios de grau. Não foi o que aconteceu. Do ciclo 2009–2012 para o 2013–2016, 117 municípios subiram de grau e 57 desceram. A média de quatro anos suaviza o choque, e o ciclo da crise começa com dois anos de pagamentos altos. Por isso os capítulos seguintes não usam a mudança de grau entre ciclos como variação: o capítulo 4 usa a dose medida antes do choque, na janela 2009–2013, e a queda dos pagamentos depois dela.</p>
-<p>Essa queda também não atingiu todos. Dos 62 municípios de dependência alta ou extremamente alta na janela 2009–2013, 20 receberam mais petro-rendas por habitante, em reais, na média de 2016–2020 do que na de 2009–2013. Para o grupo inteiro, a mediana da razão entre os dois períodos é de 0,71. Maricá é o caso mais visível: os pagamentos da ANP subiram de R$ 49 milhões em 2009 para R$ 256 milhões em 2013 e R$ 382 milhões em 2014, ficaram em R$ 417 milhões em 2016 e chegaram a R$ 1.829.615 milhões em 2018, quando equivaliam a 71,5% da receita. A dose mede a exposição antes do choque, e não a perda que cada município sofreu depois dele.</p>
+<p>Essa queda também não atingiu todos. Dos 62 municípios de dependência alta ou extremamente alta na janela 2009–2013, 20 receberam mais petro-rendas por habitante, em reais, na média de 2016–2020 do que na de 2009–2013. Para o grupo inteiro, a mediana da razão entre os dois períodos é de 0,71. Maricá é o caso mais visível: os pagamentos da ANP subiram de R$ 49 milhões em 2009 para R$ 256 milhões em 2013 e R$ 382 milhões em 2014, ficaram em R$ 417 milhões em 2016 e chegaram a R$ 1.830 milhões em 2018, quando equivaliam a 71,5% da receita. A dose mede a exposição antes do choque, e não a perda que cada município sofreu depois dele.</p>
 </section><section id="conclusão" class="level2" data-number="3.13"><h2 data-number="3.13" class="anchored" data-anchor-id="conclusão">
 <span class="header-section-number">3.13</span> Conclusão</h2>
 <p>A contribuição central deste capítulo é metodológica: a construção de uma variável que capta petrodependência como <strong>grau de exposição crônica</strong>, e não como evento binário. A distinção importa substantivamente. Municípios que receberam royalties apenas em anos de preços excepcionalmente altos são muito diferentes daqueles que estruturaram seus orçamentos em torno das petro-rendas ao longo de quatro mandatos consecutivos — e qualquer análise que os trate como equivalentes perderá precisamente a variação mais informativa para entender os efeitos políticos e fiscais dos royalties. O agrupamento em seis categorias calculadas por ciclos de quatro anos — coincidindo com mandatos eletivos — captura dependência estrutural, não flutuações conjunturais de preço.</p>
@@ -2076,7 +1604,7 @@ N = 5,563<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
 <div id="ref-gomesInfluenciaDosRoyalties2007" class="csl-entry" role="listitem">
-GOMES, R. DE S. A influência dos royalties de petróleo no gasto social: o caso dos municípios do <span>Estado</span> do <span>Rio</span> de <span>Janeiro</span>. 2007.
+GOMES, R. DE S. <strong><a href="https://arca.fiocruz.br/handle/icict/13328">A influência dos royalties de petróleo no gasto social: o caso dos municípios do <span>Estado</span> do <span>Rio</span> de <span>Janeiro</span></a></strong>. Rio de Janeiro: Escola Nacional de Saúde Pública Sergio Arouca, Fundação Oswaldo Cruz, 2007.
 </div>
 </div>
 </section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">

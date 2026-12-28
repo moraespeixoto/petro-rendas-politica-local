@@ -1,8 +1,8 @@
 # Impactos Políticos da Petrodependência {#sec-impactos}
 
-O que acontece com a democracia local quando um município depende demais do petróleo? A pergunta condensa o paradoxo que os capítulos anteriores foram construindo: nos municípios mais dependentes, mais prefeitos tentam a reeleição e a disputa pela prefeitura tem menos concorrentes de peso — mas os eleitores continuam comparecendo às urnas. Este capítulo examina os impactos da petrodependência sobre a participação eleitoral, a competição partidária, a fragmentação das câmaras e a representação de gênero nas eleições de 2024 no Estado do Rio de Janeiro, usando modelos OLS bivariados aplicados a todos os municípios fluminenses. O achado é paradoxal mas interpretável: em 2024, os municípios petrodependentes tiveram menos competição efetiva e também menos votos brancos e nulos na disputa para vereador, sem diferença clara no comparecimento. O padrão que emerge pode ser descrito como uma democracia engajada, porém concentrada: os eleitores vão às urnas, mas encontram menos opções genuínas, sobretudo na disputa para prefeito, em que a diferença tem o mesmo sinal nas sete eleições de 2000 a 2024.
+O que acontece com a democracia local quando um município depende demais do petróleo? A pergunta condensa o paradoxo que os capítulos anteriores foram construindo: nos municípios mais dependentes, mais prefeitos tentam a reeleição e os votos para prefeito são mais concentrados, mas os eleitores continuam comparecendo às urnas. Este capítulo examina a relação da petrodependência com a participação eleitoral, a competição partidária, a fragmentação das câmaras e a representação de gênero nas eleições de 2024 no Estado do Rio de Janeiro, comparando os municípios petrodependentes com os demais municípios fluminenses de mesmo eleitorado. O achado é paradoxal mas interpretável: em 2024, os municípios petrodependentes tiveram menos competição efetiva e também menos votos brancos e nulos na disputa para vereador, sem diferença clara no comparecimento. O padrão que emerge pode ser descrito como uma democracia engajada, porém concentrada: os eleitores vão às urnas, e os votos se concentram em menos candidaturas, sobretudo na disputa para prefeito, em que a diferença tem o mesmo sinal nas sete eleições de 2000 a 2024.
 
-*Este capítulo originou-se do artigo: [@peixoto_oliveira_leite_2025], aceito para publicação na Revista Vértices.*
+*Este capítulo originou-se do artigo: [@peixoto2025petrodependencia], publicado na Revista Vértices.*
 
 ```{r}
 #| code-fold: true
@@ -41,7 +41,7 @@ source("R/figuras/mapas.R")
 d_mapas_rj <- prepara_mapas(banco = banco_relatorio)
 ```
 
-Os capítulos anteriores documentaram que, nos municípios petrodependentes, mais prefeitos tentam a reeleição (Capítulo 5) e que, no plano estadual, as eleições majoritárias fluminenses se decidem entre dois ou três competidores cujos partidos mudam a cada disputa (Capítulo 7). A hipótese implícita é que petrodependência e concentração de poder caminham juntas — não apenas no executivo, mas em toda a arena eleitoral. Este capítulo testa essa hipótese diretamente, usando as eleições de 2024 no Estado do Rio de Janeiro como laboratório e expandindo a análise para o **legislativo municipal**, arena que os estudos reunidos na @sec-cap2-democracia examinam pouco.
+Os capítulos anteriores documentaram que, nos municípios petrodependentes, mais prefeitos tentam a reeleição (Capítulo 5) e que, no plano estadual, as eleições majoritárias fluminenses se concentram em poucos competidores, cujos partidos mudam a cada disputa (Capítulo 7). A hipótese implícita é que petrodependência e concentração de poder caminham juntas — não apenas no executivo, mas em toda a arena eleitoral. Este capítulo testa essa hipótese diretamente, usando as eleições de 2024 no Estado do Rio de Janeiro como laboratório e expandindo a análise para o **legislativo municipal**, arena que os estudos reunidos na @sec-cap2-democracia examinam pouco.
 
 Os estudos sobre royalties nos municípios brasileiros tratam sobretudo do gasto, do desenvolvimento e da reeleição de prefeitos, como mostrou o @sec-revisao. Este capítulo examina o **cenário eleitoral**, isto é, a competição, o comparecimento, os votos brancos e nulos e a representação feminina.
 
@@ -70,7 +70,7 @@ lista_pt <- function(x) {
 
 Foram classificados como petrodependentes **`r nrow(ranking)` municípios**: `r lista_pt(ranking$municipio)`. `r lista_pt(sem_dose_rj$municipio)` recebe royalties, mas fica fora da comparação, porque não declarou receita na maior parte da janela e por isso não tem dependência medida.
 
-A lista inclui alguns nomes esperados (Campos dos Goytacazes, Macaé, Quissamã) e outros surpreendentes à primeira vista. **Maricá** entrou no grupo por conta da produção crescente na Bacia de Santos e dos contratos de royalties do Campo de Lula, que a tornaram um dos municípios de maior crescimento de receita petrolifera do país no período. **Niterói** e **Guapimirim** aparecem em função da estrutura de distribuição prevista na Lei 9.478/1997: municípios limítrofes a áreas produtoras recebem participações mesmo sem poços próprios no território.
+A lista inclui alguns nomes esperados (Campos dos Goytacazes, Macaé, Quissamã) e outros surpreendentes à primeira vista, como Maricá e Guapimirim. **Maricá** entrou no grupo por conta da produção crescente na Bacia de Santos e dos contratos de royalties do Campo de Tupi, chamado Campo de Lula de 2010 a 2020, que a tornaram um dos municípios de maior crescimento de receita petrolífera do país no período. Niterói também recebe royalties, mas não está entre os petrodependentes, porque a sua dependência em 2009–2013 ficou abaixo de `r .limites_petro[4]`% da receita.
 
 ```{r}
 #| label: fig-mapa-rj
@@ -83,17 +83,17 @@ A lista inclui alguns nomes esperados (Campos dos Goytacazes, Macaé, Quissamã)
 mapa_rj(d_mapas_rj$rj_a)
 ```
 
-O mapa mostra claramente a concentração geográfica da petrodependência: os municípios mais dependentes de royalties formam um arco que acompanha a Bacia de Campos (litoral norte fluminense) e se estende até a Baixada Litorânea. O interior do estado — Noroeste, Centro e Sul Fluminense — tem dependência mínima, o que cria um contraste natural perfeito para análise comparativa.
+O mapa mostra a concentração geográfica da petrodependência. A maior parte dos municípios petrodependentes forma um arco que acompanha a Bacia de Campos, no litoral norte fluminense, e se estende até a Baixada Litorânea. Fora desse arco estão Maricá, Guapimirim e Cachoeiras de Macacu, mais perto da capital, Paraty, no extremo sul do litoral, e Laje do Muriaé, São José de Ubá e Macuco, no interior. Os demais municípios com dependência medida ficam abaixo de `r .limites_petro[4]`% e formam o grupo de comparação.
 
 ## Estratégia metodológica
 
-Para analisar os efeitos dos royalties sobre os indicadores políticos, foram estimados modelos de mínimos quadrados ordinários (OLS) com dois preditores: o log do eleitorado, que controla o tamanho do município — todas as variáveis políticas estudadas variam sistematicamente com o porte populacional —, e uma dummy de petrodependência, a variável de interesse, que indica se o município pertence aos dois graus mais altos da escala do livro, com dependência acima de `r .limites_petro[4]`% da receita em 2009–2013.
+Para comparar os indicadores políticos dos dois grupos, foram estimados modelos de mínimos quadrados ordinários (OLS, na sigla em inglês) com dois preditores. O primeiro é o logaritmo do eleitorado, que leva em conta o tamanho do município, porque as medidas políticas estudadas variam com o porte populacional. O segundo, que é a variável de interesse, é um indicador de petrodependência, igual a um quando o município pertence aos dois graus mais altos da escala do livro, com dependência acima de `r .limites_petro[4]`% da receita em 2009–2013.
 
 ## Por que OLS com apenas dois preditores?
 
-A escolha metodológica é deliberada e transparente. Modelos com muitas variáveis de controle podem mascarar o efeito real ao "controlar" variáveis que são, elas próprias, consequência da petrodependência — o chamado problema de *overcontrol*.
+A escolha de um modelo com dois preditores é deliberada. Características como a renda e o desenvolvimento do município podem ser, elas próprias, consequência da petrodependência, e incluí-las no modelo retiraria da comparação parte da diferença que se quer descrever.
 
-Por exemplo: se petrodependência *causa* maior IDH, e IDH *causa* maior competição, incluir IDH como controle removeria parte do efeito real dos royalties. O modelo parcimonioso com apenas população e dummy de petrodependência estima o **efeito total** dos royalties sobre os indicadores políticos — incluindo os canais mediados por desenvolvimento econômico.
+Com o eleitorado e o indicador de petrodependência, o modelo estima a diferença média entre os `r numeros$c8r_n_petro` municípios petrodependentes e os outros `r numeros$c8r_n_outros` quando o eleitorado é do mesmo tamanho. As estimativas deste capítulo são lidas, por isso, como diferenças entre municípios de mesmo eleitorado.
 
 ## Comparecimento eleitoral
 
@@ -108,11 +108,11 @@ Por exemplo: se petrodependência *causa* maior IDH, e IDH *causa* maior competi
 faz_fig_comparecimento(dados_fig9, salvar = FALSE)
 ```
 
-O gráfico mostra a evolução do comparecimento entre 1998 e 2024, separando eleições nacionais (presidenciais) e locais (prefeito), e comparando municípios petrodependentes com os demais.
+A @fig-comparecimento mostra a evolução do comparecimento entre 1998 e 2024, separando eleições nacionais (presidenciais) e locais (prefeito), e comparando municípios petrodependentes com os demais.
 
-Dois padrões se destacam. Primeiro: o comparecimento é **sistematicamente maior nas eleições nacionais** — a mobilização presidencial é mais intensa do que a municipal em todo o estado, independentemente do nível de petrodependência. Segundo: **a petrodependência não altera o comparecimento** — os boxplots dos municípios petrodependentes e dos demais são praticamente sobrepostos ao longo de todo o período. O eleitor de município petrolífero vai às urnas na mesma proporção que os demais.
+Dois padrões se destacam. O primeiro é que, nos municípios fluminenses, o comparecimento foi maior nas eleições locais do que nas nacionais. A mediana da eleição para prefeito fica acima da mediana da eleição presidencial do mesmo par nos sete pares de eleições e nos dois grupos, com distância grande no par de 1998 e 2000 e bem menor nos dois pares mais recentes. O segundo é que os dois grupos têm comparecimento parecido. As caixas dos municípios petrodependentes e dos demais se sobrepõem em grande parte ao longo do período, e a estimativa para 2024 é de comparecimento um pouco maior nos petrodependentes, com intervalo que inclui a igualdade entre os grupos (@fig-ols-cap9).
 
-Isso descarta a hipótese mais simples — de que royalties criam apatia eleitoral ("o governo vai funcionar de qualquer jeito"). O engajamento eleitoral é robusto mesmo em municípios com abundância de recursos.
+Os dados não sustentam, assim, a hipótese mais simples, de que os royalties criam apatia eleitoral ("o governo vai funcionar de qualquer jeito"). Não se observa comparecimento menor nos municípios com abundância de recursos.
 
 ## Votos brancos e nulos
 
@@ -127,7 +127,7 @@ Isso descarta a hipótese mais simples — de que royalties criam apatia eleitor
 faz_fig_brancos_nulos(dados_fig9, salvar = FALSE)
 ```
 
-O gráfico plota cada município como um ponto no espaço (votos nulos × votos brancos), em um painel para a disputa de prefeito e outro para a de vereador, com as linhas tracejadas indicando as médias estaduais de cada cargo. No painel de vereador, a maior parte dos municípios petrodependentes fica **abaixo e à esquerda da média**, ou seja, com menos votos brancos *e* menos votos nulos. No painel de prefeito, eles se distribuem em torno da média, e um deles, São José de Ubá, onde houve candidatura única, tem os maiores percentuais do estado, `r fmt(numeros$c8r_isolado_brancos, 1)`% de brancos e `r fmt(numeros$c8r_isolado_nulos, 1)`% de nulos.
+A @fig-brancos-nulos mostra cada município como um ponto no espaço (votos nulos × votos brancos), em um painel para a disputa de prefeito e outro para a de vereador, com as linhas tracejadas indicando as médias estaduais de cada cargo. No painel de vereador, a maior parte dos municípios petrodependentes fica **abaixo e à esquerda da média**, ou seja, com menos votos brancos *e* menos votos nulos. No painel de prefeito, eles se distribuem em torno da média, e um deles, São José de Ubá, onde houve candidatura única, tem os maiores percentuais do estado, `r fmt(numeros$c8r_isolado_brancos, 1)`% de brancos e `r fmt(numeros$c8r_isolado_nulos, 1)`% de nulos.
 
 Há ainda uma correlação positiva entre os dois tipos de voto protestatário: municípios com mais votos nulos tendem a ter mais votos brancos, formando um gradiente que vai do engajamento ao desengajamento. Na disputa para vereador, a maior parte dos petrodependentes fica na ponta de menos brancos e nulos, e na disputa para prefeito isso não ocorre.
 
@@ -135,7 +135,7 @@ Há ainda uma correlação positiva entre os dois tipos de voto protestatário: 
 
 Votos brancos e nulos são frequentemente interpretados como sinais de **absenteísmo qualitativo** — o eleitor que comparece mas recusa os candidatos disponíveis. São indicadores de insatisfação com a oferta política, descrença nas opções disponíveis ou protesto contra o sistema.
 
-Na disputa para vereador de 2024, os municípios petrodependentes tiveram, em média, *menos* votos brancos e nulos, apesar de terem *menos* competição, o que é contraintuitivo: mesmo com menos opções, os eleitores escolhem menos em branco. Uma interpretação possível, que este capítulo não testa, é que os grupos políticos dominantes nesses municípios têm redes clientelistas mais densas que mobilizam o voto positivo — o eleitor não vai ao branco/nulo porque tem vínculos concretos com algum candidato.
+Na disputa para vereador de 2024, os municípios petrodependentes tiveram, em média, *menos* votos brancos e nulos, apesar de terem *menos* competição, o que é contraintuitivo, porque se esperaria mais voto em branco onde os votos se concentram em menos partidos. Uma interpretação possível, que este capítulo não testa, é que os grupos políticos dominantes nesses municípios têm redes clientelistas mais densas que mobilizam o voto positivo — o eleitor não vai ao branco/nulo porque tem vínculos concretos com algum candidato.
 
 ## Competição eleitoral e fragmentação
 
@@ -170,13 +170,13 @@ Para prefeito, a média de brancos dos petrodependentes é maior, `r fmt(numeros
 faz_fig_ols(dados_fig9, salvar = FALSE)
 ```
 
-O gráfico de coeficientes mostra o efeito da dummy de petrodependência sobre cada indicador político, controlando pelo tamanho populacional. Pontos à **esquerda de zero** indicam efeito redutor da petrodependência; à **direita**, efeito amplificador. Quando a barra do intervalo cruza o zero, os dados são compatíveis com diferenças nos dois sentidos.
+A @fig-ols-cap9 mostra, para cada indicador político, a diferença entre os municípios petrodependentes e os demais de mesmo eleitorado, medida em desvios-padrão do indicador. Pontos à esquerda de zero indicam valor menor nos petrodependentes, e pontos à direita, valor maior. Quando a barra do intervalo cruza o zero, os dados são compatíveis com diferenças nos dois sentidos.
 
 ### Competição partidária (NEP e Fragmentação)
 
 Na eleição de 2024, a disputa foi menor nos municípios petrodependentes. Para medi-la usa-se o número efetivo de partidos (NEP), que conta os partidos conforme o peso de cada um na votação. Na disputa para vereador, os petrodependentes tiveram em média `r fmt(numeros$nep_media_petro, 1)` partidos efetivos, contra `r fmt(numeros$nep_media_outros, 1)` nos demais. Entre municípios com eleitorado de mesmo tamanho, a diferença é de `r fmt(abs(numeros$nep_vereador), 1)` partido, com intervalo de `r fmt(abs(numeros$nep_vereador_ic[2]), 1)` a `r fmt(abs(numeros$nep_vereador_ic[1]), 1)`.
 
-Na disputa para prefeito, a média foi de `r fmt(numeros$nep_pref_media_petro, 1)` contra `r fmt(numeros$nep_pref_media_outros, 1)`. A diferença parece pequena em número de partidos, mas é grande para uma eleição que costuma ter perto de dois concorrentes fortes, porque aproxima a disputa da situação em que um só candidato reúne a maior parte dos votos.
+Na disputa para prefeito, a média foi de `r fmt(numeros$nep_pref_media_petro, 1)` contra `r fmt(numeros$nep_pref_media_outros, 1)`. A diferença parece pequena em número de partidos, mas é grande para uma eleição que costuma ter perto de dois concorrentes fortes, porque aproxima a disputa da situação em que um só candidato reúne a maior parte dos votos. Como o índice pesa cada candidatura pelos votos que recebeu, ele cai tanto quando há menos candidatos quanto quando um deles reúne mais votos, e este capítulo não separa as duas situações.
 
 A composição das câmaras não acompanha esse resultado com a mesma clareza. O índice de fragmentação, que vai de 0, quando um partido tem todas as cadeiras, a perto de 1, quando elas se dividem entre muitos, é `r fmt(abs(numeros$frag_vereador), 2)` menor nos petrodependentes. O intervalo vai de `r fmt(numeros$frag_vereador_ic[1], 2)` a `r fmt(numeros$frag_vereador_ic[2], 2)`, de modo que os dados são compatíveis com câmaras um pouco menos fragmentadas e também com câmaras iguais.
 
@@ -198,9 +198,11 @@ faz_fig_nep_serie(salvar = FALSE)
 
 Na disputa para prefeito, a diferença fica abaixo de zero nas sete eleições. Ela é quase nula em 2004 e maior de 2012 em diante, embora só em 2024 o intervalo de uma eleição isolada exclua a igualdade entre os grupos. Na média das sete, os petrodependentes têm `r fmt(abs(numeros$nep_prefeito_medio[1]), 2)` partido efetivo a menos, com intervalo de `r fmt(abs(numeros$nep_prefeito_medio[3]), 2)` a `r fmt(abs(numeros$nep_prefeito_medio[2]), 2)`.
 
+Essa diferença poderia refletir apenas a presença do prefeito na disputa, porque nos petrodependentes mais prefeitos concorrem à reeleição (@sec-reeleicao-petro) e a presença do prefeito pode concentrar os votos. Para verificar, a comparação foi refeita nas eleições de 2008 a 2020, em que se sabe se o prefeito concorria. Com essa informação no modelo, a diferença quase não muda e é de `r fmt(abs(numeros$nep_pc_com[1]), 2)` partido efetivo a menos, com intervalo de `r fmt(abs(numeros$nep_pc_com[3]), 2)` a `r fmt(abs(numeros$nep_pc_com[2]), 2)`.^[A comparação reúne `r numeros$nep_pc_n` disputas. Sem a informação sobre o prefeito, a diferença é de `r fmt(abs(numeros$nep_pc_sem[1]), 2)` partido efetivo a menos. Separadas as disputas, a estimativa é de `r fmt(abs(numeros$nep_pc_nao_concorre[1]), 2)` a menos onde o prefeito não concorria (intervalo de `r fmt(abs(numeros$nep_pc_nao_concorre[3]), 2)` a `r fmt(abs(numeros$nep_pc_nao_concorre[2]), 2)`) e de `r fmt(abs(numeros$nep_pc_concorre[1]), 2)` a menos onde concorria (intervalo de `r fmt(abs(numeros$nep_pc_concorre[2]), 2)` a menos a `r fmt(numeros$nep_pc_concorre[3], 2)` a mais). A distância entre essas duas estimativas não foi testada.] A diferença entre os grupos permanece, portanto, quando se leva em conta a presença do prefeito na disputa.
+
 Na disputa para vereador, o resultado de 2024 não se repete. A diferença muda de sinal em 2016, quando os petrodependentes tiveram `r fmt(numeros$nep_vereador_2016, 1)` partido a mais, e é pequena em 2020. Na média das sete eleições ela é de `r fmt(abs(numeros$nep_vereador_medio[1]), 1)` partido a menos, e o intervalo inclui a igualdade. A queda da renda depois de 2014 pode ter aberto a disputa em 2016, e a recuperação posterior pode tê-la fechado outra vez, mas os dados deste capítulo não permitem separar essa explicação de outras mudanças do período, como o fim das coligações para vereador a partir de 2020.
 
-A comparação tem dois limites. Os grupos são definidos pela dependência de 2009 a 2013, posterior às primeiras eleições da série, e o tamanho do eleitorado é a única diferença levada em conta. Os números descrevem, portanto, uma associação, mais regular na eleição para prefeito do que na eleição para vereador.
+A comparação tem dois limites. Os grupos são definidos pela dependência de 2009 a 2013, posterior às primeiras eleições da série, e, afora a presença do prefeito na disputa de 2008 a 2020, o tamanho do eleitorado é a única diferença levada em conta. Os números descrevem, portanto, uma associação, mais regular na eleição para prefeito do que na eleição para vereador.
 
 ## O que pode explicar a disputa menor para prefeito?
 
@@ -214,11 +216,11 @@ Os dois mecanismos podem se reforçar, porque a patronagem reduziria a capacidad
 
 ### Comparecimento eleitoral
 
-A petrodependência **não mostra diferença clara** no comparecimento. O tamanho populacional tem impacto negativo — municípios maiores tendem a registrar menor comparecimento nas eleições municipais, padrão bem documentado na literatura. Mas o ponto central é que petrodependência não mobiliza nem desmobiliza o eleitorado: os eleitores de municípios petrolíferos comparecem às urnas na mesma proporção que os demais.
+No comparecimento, a diferença entre os grupos é pequena e incerta. Em 2024, a média foi de `r fmt(numeros$c8r_comp_media_petro, 1)`% nos petrodependentes e de `r fmt(numeros$c8r_comp_media_outros, 1)`% nos demais. Entre municípios de mesmo eleitorado, a estimativa é de comparecimento um pouco maior nos petrodependentes, e o intervalo vai de praticamente nenhuma diferença a pouco mais de meio desvio-padrão (@fig-ols-cap9). Os dados são compatíveis, portanto, com comparecimento igual nos dois grupos e com comparecimento maior nos petrodependentes, e afastam uma diferença grande no sentido contrário. O eleitorado tem associação negativa com o comparecimento, pois os municípios maiores registram comparecimento menor.
 
 ### Votos brancos e nulos
 
-Municípios petrodependentes apresentam **menor proporção de votos brancos e nulos** na disputa para vereador. Na disputa para prefeito, a média deles é maior por causa de São José de Ubá, e sem esse município a estimativa é imprecisa e não indica diferença clara (@fig-cap8-distribuicoes). O tamanho populacional tem efeito contrário — cidades maiores têm mais votos protestatários. O resultado de vereador é compatível com a interpretação clientelista, segundo a qual redes densas de patronagem geram vínculos suficientemente concretos para que o eleitor não recorra ao branco/nulo como protesto, mas vale para um cargo e uma eleição e não testa essa interpretação.
+Municípios petrodependentes apresentam **menor proporção de votos brancos e nulos** na disputa para vereador. Na disputa para prefeito, a média deles é maior por causa de São José de Ubá, e sem esse município a estimativa é imprecisa e não indica diferença clara (@fig-cap8-distribuicoes). O tamanho do eleitorado tem associação contrária, pois os municípios maiores têm mais votos brancos e nulos. O resultado de vereador é compatível com a interpretação clientelista, segundo a qual redes densas de patronagem geram vínculos suficientemente concretos para que o eleitor não recorra ao branco/nulo como protesto, mas vale para um cargo e uma eleição e não testa essa interpretação.
 
 ### Representação de gênero
 
@@ -246,31 +248,31 @@ A petrodependência tampouco mostra diferença clara. Os municípios petrodepend
 
 Os resultados revelam um paradoxo que merece atenção especial:
 
-| Dimensão | Efeito da petrodependência |
+| Dimensão | Diferença nos municípios petrodependentes |
 |----------|--------------------------|
-| Comparecimento | Nenhum |
-| Competição para prefeito (NEP) | Menor nas sete eleições, com mais clareza em 2024 |
+| Comparecimento | Sem diferença clara; estimativa de comparecimento um pouco maior |
+| Competição para prefeito (NEP) | Menor nas sete eleições, com mais clareza em 2024; mantém-se quando se leva em conta se o prefeito concorria |
 | Competição para vereador (NEP) | Menor em 2024; varia entre as eleições |
 | Fragmentação das câmaras | Sem diferença clara |
 | Votos brancos e nulos | Menores, em média, na disputa para vereador em 2024; sem diferença clara para prefeito |
 | Representação feminina | Sem diferença clara |
 
-O paradoxo de 2024 está na combinação de **menos competição com menos protesto eleitoral**. A teoria preveria o oposto: quando há menos opções, mais eleitores deveriam votar em branco ou nulo como protesto. Na disputa para vereador de 2024, o inverso ocorre nos municípios petrodependentes — há menos opções *e* menos protesto. Na disputa para prefeito, há menos opções, sem diferença clara nos votos brancos e nulos.
+O paradoxo de 2024 está na combinação de **menos competição com menos protesto eleitoral**. A teoria preveria o oposto, com mais eleitores votando em branco ou nulo, como protesto, onde os votos se concentram em menos partidos. Na disputa para vereador de 2024, o inverso ocorre nos municípios petrodependentes, com menos partidos efetivos e menos protesto. Na disputa para prefeito, há menos partidos efetivos, sem diferença clara nos votos brancos e nulos.
 
 Uma interpretação possível: os royalties geram municípios onde os eleitores comparecem às urnas mobilizados por vínculos clientelistas com grupos dominantes — votam em alguém porque têm uma relação concreta (emprego, programa social, serviço) com aquele candidato. A escolha não é ideológica ou programática: é relacional. E relações concretas não produzem votos brancos.
 
-O resultado é uma "democracia engajada, porém concentrada": alta participação formal (comparecimento, voto válido), mas menor pluralidade na disputa, sobretudo para prefeito. O procedimento democrático funciona, com menos alternativas de peso na escolha do prefeito.
+O resultado é uma "democracia engajada, porém concentrada": participação formal mantida (comparecimento e voto válido) e votos mais concentrados, sobretudo para prefeito. O procedimento democrático funciona, com votos mais concentrados na disputa para prefeito.
 
 Para o executivo, este capítulo é compatível com o que os anteriores mostraram, porque a disputa para prefeito é menor onde a dependência é alta. Para o legislativo municipal, a diferença de 2024 não se repete em todas as eleições e não autoriza a mesma conclusão. O capítulo seguinte retoma esses fios para construir a síntese geral do livro.
 
 ## Conclusão
 
-Este capítulo fechou a análise empírica do livro com um paradoxo que a teoria democrática convencional tem dificuldade de acomodar. Os municípios petrodependentes fluminenses não são democracias deficientes no sentido eleitoral mínimo: os cidadãos comparecem às urnas, as eleições ocorrem conforme o calendário, os candidatos competem e os derrotados aceitam os resultados. O que os dados mostram é diferente e mais sutil: a petrodependência está associada a uma disputa menos plural para prefeito, com menos concorrentes de peso, e em 2024 também para vereador. A democracia funciona — mas funciona com menos opções reais para o eleitor.
+Este capítulo fechou a análise empírica do livro com um paradoxo que a teoria democrática convencional tem dificuldade de acomodar. Os municípios petrodependentes fluminenses não são democracias deficientes no sentido eleitoral mínimo: os cidadãos comparecem às urnas, as eleições ocorrem conforme o calendário, os candidatos competem e os derrotados aceitam os resultados. O que os dados mostram é diferente e mais sutil: a petrodependência está associada a votos mais concentrados na disputa para prefeito, com menos partidos efetivos nas sete eleições, e em 2024 também na disputa para vereador. A diferença para prefeito permanece quando se leva em conta se o prefeito concorria à reeleição. A democracia funciona, com votos mais concentrados.
 
-A proporção menor de votos brancos e nulos na disputa para vereador de 2024 nos municípios petrodependentes parece, à primeira vista, um sinal de engajamento cívico superior. Mas combinada à redução da competição eleitoral, ganha outra interpretação: o eleitor vota em alguém porque há menos opções genuínas disponíveis, não porque está mais satisfeito com as disponíveis. A distinção entre engajamento por confiança e engajamento por ausência de alternativa é fundamental para entender o que a petrodependência faz com a democracia local — e os dados sozinhos não permitem resolvê-la, demandando pesquisa qualitativa complementar.
+A proporção menor de votos brancos e nulos na disputa para vereador de 2024 nos municípios petrodependentes parece, à primeira vista, um sinal de engajamento cívico superior. Combinada aos votos mais concentrados, ela admite outra interpretação, a de que o eleitor vota em alguém por falta de alternativa com chance de vitória, e não por estar mais satisfeito com as candidaturas. A distinção entre engajamento por confiança e engajamento por ausência de alternativa é fundamental para entender o que a petrodependência faz com a democracia local — e os dados sozinhos não permitem resolvê-la, demandando pesquisa qualitativa complementar.
 
 A contribuição deste capítulo à literatura sobre democracia e recursos naturais é documentar empiricamente, para o nível municipal brasileiro, o que a teoria predizia mas raramente media com precisão: os recursos naturais não destroem as democracias eleitorais, mas estão associados a uma competição menor pela prefeitura. A "democracia engajada, porém concentrada" não é uma categoria teórica abstrata — é uma descrição empírica de `r nrow(ranking)` municípios fluminenses nas eleições de 2024, com números que permitem medir o fenômeno e compará-lo com contextos sem petrodependência. Esse é o tipo de contribuição que só a combinação de teoria rigorosa com dados administrativos de qualidade torna possível.
 
 ## Síntese do capítulo
 
-Os `r nrow(ranking)` municípios petrodependentes fluminenses analisados nas eleições de 2024 oferecem um retrato empiricamente preciso do que o petróleo faz com a democracia local: não a suprime, não altera o comparecimento eleitoral, não cria barreiras à participação feminina que já não existam em qualquer outro lugar — mas vem acompanhado de menos concorrentes de peso na eleição. Na disputa para prefeito, a diferença tem o mesmo sinal nas sete eleições de 2000 a 2024. Na disputa para vereador, ela é de `r fmt(abs(numeros$nep_vereador), 1)` partido efetivo em 2024, mas não se repete em 2016 e é pequena em 2020. Na disputa para vereador de 2024, os votos brancos e nulos foram, em média, menores nos municípios petrodependentes, e não maiores, como se esperaria com menos opções; na disputa para prefeito, essa diferença não aparece. A petrodependência não suprime a democracia eleitoral e está associada a uma competição menor pela prefeitura.
+Nos `r nrow(ranking)` municípios petrodependentes fluminenses, os eleitores comparecem às urnas como nos demais e os votos para prefeito são mais concentrados. No comparecimento de 2024, a estimativa é um pouco maior nos petrodependentes e o intervalo inclui a igualdade, e a representação feminina não mostra diferença clara. Na disputa para prefeito, o número efetivo de partidos é menor nas sete eleições de 2000 a 2024, e a diferença permanece quando se leva em conta se o prefeito concorria à reeleição. Na disputa para vereador, ela é de `r fmt(abs(numeros$nep_vereador), 1)` partido efetivo em 2024, mas não se repete em 2016 e é pequena em 2020. Na disputa para vereador de 2024, os votos brancos e nulos foram, em média, menores nos municípios petrodependentes, e não maiores, como se esperaria onde os votos se concentram; na disputa para prefeito, essa diferença não aparece. A petrodependência não suprime a democracia eleitoral e está associada a uma competição menor pela prefeitura.

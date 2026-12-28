@@ -26,7 +26,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -451,7 +471,7 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 <p><strong>COFINS-Petróleo</strong> Contribuição Social sobre Faturamento incidente sobre a receita da exploração de petróleo, redistribuída ao FUNDES.</p>
 <hr>
-<p><strong>Concessão</strong> Regime jurídico de exploração de petróleo no qual a empresa paga royalties e participações especiais ao Estado e tem propriedade sobre o petróleo produzido após o pagamento dessas compensações. Vigou no Brasil desde 1997 até a criação da Partilha de Produção para o pré-sal em 2010.</p>
+<p><strong>Concessão</strong> Regime jurídico de exploração de petróleo no qual a empresa paga royalties e participações especiais ao Estado e tem propriedade sobre o petróleo produzido após o pagamento dessas compensações. Foi instituído no Brasil pela Lei 9.478/1997 e continua em vigor. Desde a Lei 12.351/2010, as áreas do pré-sal e as áreas estratégicas passaram a ser contratadas sob o regime de Partilha de Produção.</p>
 <hr>
 <p><strong>Discricionariedade fiscal</strong> Grau de liberdade que um governante tem para alocar recursos orçamentários. Maior discricionariedade permite ao prefeito direcionar gastos para áreas com maior retorno eleitoral.</p>
 <hr>
@@ -473,9 +493,9 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 <p><strong>Marco Regulatório do Petróleo</strong> Conjunto de leis que regula a exploração do petróleo no Brasil. O marco de 1997 (Lei 9.478) criou a ANP e o regime de concessão. O marco de 2010 (Leis 12.351 e 12.276) criou a Pré-Sal Petróleo S.A. (PPSA) e o regime de partilha de produção para o pré-sal.</p>
 <hr>
-<p><strong>NEP (Número Efetivo de Partidos)</strong> Indicador que mede quantos partidos competem de forma relevante em uma eleição, ponderando pelo tamanho de cada um. Formulado por Laakso e Taagepera (1979). Um NEP = 2 indica bipartidismo efetivo; NEP = 5 indica cinco partidos com peso equivalente.</p>
+<p><strong>NEP (Número Efetivo de Partidos)</strong> Indicador que mede quantos partidos competem de forma relevante em uma eleição, ponderando pelo tamanho de cada um. Formulado por Laakso e Taagepera <span class="citation" data-cites="laakso1979effective">(<a href="references.html#ref-laakso1979effective" role="doc-biblioref">1979</a>)</span>. Um NEP = 2 indica bipartidismo efetivo; NEP = 5 indica cinco partidos com peso equivalente.</p>
 <hr>
-<p><strong>NOBs (Normas Operacionais Básicas do SUS)</strong> Normas editadas pelo Ministério da Saúde que definem as responsabilidades de cada nível de governo na gestão do Sistema Único de Saúde. As NOBs de 1996 e 2001 expandiram as responsabilidades municipais na atenção básica à saúde.</p>
+<p><strong>NOBs (Normas Operacionais Básicas do SUS)</strong> Normas editadas pelo Ministério da Saúde que definem as responsabilidades de cada nível de governo na gestão do Sistema Único de Saúde. A NOB de 1996 e a Norma Operacional da Assistência à Saúde de 2001 (NOAS-SUS 01/2001) ampliaram as responsabilidades municipais na atenção básica à saúde.</p>
 <hr>
 <p><strong>OLS (Ordinary Least Squares)</strong> Método de estimação de regressão linear que minimiza a soma dos quadrados dos resíduos. Utilizado no Capítulo 8 para analisar os impactos da petrodependência sobre indicadores políticos.</p>
 <hr>
@@ -534,6 +554,11 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Volatilidade eleitoral</strong> Medida da transferência de votos entre partidos de uma eleição para a outra. Alta volatilidade indica que o eleitorado muda frequentemente de escolha, sinalizando fraco enraizamento dos partidos.</p>
 
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-laakso1979effective" class="csl-entry" role="listitem">
+LAAKSO, M.; TAAGEPERA, R. <a href="https://doi.org/10.1177/001041407901200101">"<span>Effective</span>" number of parties: a measure with application to <span>West</span> <span>Europe</span></a>. <strong>Comparative Political Studies</strong>, v. 12, n. 1, p. 3–27, 1979.
+</div>
+</div>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

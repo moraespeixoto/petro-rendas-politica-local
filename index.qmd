@@ -26,7 +26,7 @@ Este livro reúne os resultados de uma pesquisa financiada pela **Fundação Car
 
 A pesquisa parte de uma pergunta direta: **o que acontece com a política local quando o petróleo acaba?** Mais especificamente: como municípios que dependem fortemente de royalties do petróleo gerenciam seus recursos públicos — e como isso afeta serviços como saúde e educação, as chances de reeleição dos prefeitos e a própria competição entre partidos?
 
-Para responder a essas perguntas, analisamos **`r format(numeros$municipios, big.mark = ".")` municípios brasileiros** ao longo do período 2004–2020, com uma cross-section eleitoral em 2024 e ênfase nos municípios fluminenses beneficiários de royalties. A trajetória é marcada por dois momentos: uma bonança sem precedentes entre 2004 e 2013, quando os preços do petróleo chegaram a ultrapassar US$ 120 por barril, e uma crise abrupta a partir de 2014, quando o barril despencou para menos de US$ 40.
+Para responder a essas perguntas, analisamos **`r format(numeros$municipios, big.mark = ".")` municípios brasileiros** ao longo do período 2004–2020, com uma cross-section eleitoral em 2024 e ênfase nos municípios fluminenses beneficiários de royalties. A trajetória é marcada por dois momentos: uma bonança sem precedentes entre 2004 e 2013 e uma crise abrupta a partir de 2014, quando o barril do tipo Brent caiu de US$ 115, em junho, para uma média de US$ 52 em 2015.
 
 Essa oscilação extrema criou uma oportunidade rara para a ciência política: um *experimento natural* em larga escala, que permite observar como os mesmos municípios se comportaram de maneiras radicalmente diferentes em contextos opostos.
 
@@ -57,7 +57,7 @@ Que busca rigor metodológico, transparência nos dados e possibilidade de repli
 
 ## Como navegar neste livro
 
-Os capítulos seguem uma estrutura acadêmica uniforme. Cada um abre com um parágrafo que situa o problema de pesquisa e antecipa o argumento; desenvolve-se em seções temáticas que apresentam o referencial teórico, os dados e a análise; e fecha com uma **Conclusão** e uma **Síntese do capítulo**, que recuperam em prosa o que foi feito e o que foi encontrado. Os capítulos empíricos (3 a 9) intercalam a argumentação com gráficos e tabelas gerados em R.
+Os capítulos seguem uma estrutura acadêmica uniforme. Cada um abre com um parágrafo que situa o problema de pesquisa e antecipa o argumento; desenvolve-se em seções temáticas que apresentam o referencial teórico, os dados e a análise; e fecha com uma **Conclusão** e uma **Síntese do capítulo**, que recuperam em prosa o que foi feito e o que foi encontrado. Os capítulos empíricos (3 a 8) intercalam a argumentação com gráficos e tabelas gerados em R.
 
 O código que produziu cada figura está oculto por padrão. Para examiná-lo, clique no botão **"Ver código"** logo acima da figura ou tabela correspondente — um recurso pensado para o leitor que deseja auditar ou replicar cada passo da análise.
 

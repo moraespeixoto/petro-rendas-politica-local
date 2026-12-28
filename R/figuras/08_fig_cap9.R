@@ -315,14 +315,12 @@ faz_fig_ols <- function(dados, salvar = TRUE) {
     ggplot2::scale_x_continuous(labels = fmt_num) +
     ggplot2::coord_cartesian(xlim = c(min(xr[1] - off, -0.5), xmax)) +
     labs_fig(
-      x = "Efeito padronizado (desvios-padrão do desfecho)",
+      x = "Diferença padronizada (desvios-padrão do desfecho)",
       y = NULL,
-      caption = paste0("Nota: OLS com controle de log(aptos); efeito da dummy padronizado pelo desvio-padrão ",
-                       "do desfecho (NEP, % e p.p. não dividem escala); IC 95%.\n",
-                       "Abaixo de zero: a petrodependência reduz o indicador; acima: amplia; intervalo ",
-                       "cruzando o zero = não distinguível de zero a 5%.\n",
-                       "N e coeficiente bruto de cada modelo na tabela do FIGURAS.md. ",
-                       "Linhas horizontais separam blocos temáticos.")) +
+      caption = paste0("Nota: mínimos quadrados ordinários com o logaritmo do eleitorado. Diferença entre petrodependentes e\n",
+                       "demais municípios, em desvios-padrão do desfecho, com intervalo de 95%. Abaixo de zero: valor menor nos\n",
+                       "petrodependentes; acima: valor maior. Intervalo que cruza o zero é compatível com diferenças nos dois\n",
+                       "sentidos. Linhas horizontais separam os blocos temáticos.")) +
     tema_fig(base_size = 9.5) +
     ggplot2::ylab(NULL) +
     ggplot2::theme(legend.position = "top",

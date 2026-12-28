@@ -57,6 +57,12 @@ sit <- bd_reelicao |>
   pivot_longer(starts_with("SIT_"), names_to = "sit", values_to = "situacao_candidato") |>
   mutate(ano_eleicao = as.numeric(paste0("20", substr(sit, 5, 6)))) |>
   select(-sit)
+# 2008: situação refeita onde a lista de eleitos de 2004 estava errada
+source("reconstrucao/situacao_2008.R")
+sit <- sit |>
+  left_join(situacao_2008_corrigida(pref_eleitos), by = c("id_municipio_tse", "ano_eleicao"), relationship = "many-to-one") |>
+  mutate(situacao_candidato = coalesce(situacao_nova, as.numeric(situacao_candidato))) |>
+  select(-situacao_nova)
 
 ## covariáveis do ano eleitoral
 cov <- banco_relatorio |>
@@ -97,6 +103,8 @@ banco_modelo <- ciclo_petro |>
          ciclo = factor(ciclo), uf = factor(sigla_uf),
          DS_GENERO = factor(DS_GENERO))
 
+# uma linha por município e eleição: a junção não pode multiplicar registros
+stopifnot(nrow(banco_modelo) == nrow(ciclo_petro), !any(duplicated(banco_modelo[c("id_municipio", "ano_eleicao")])))
 cat("dims: ciclo_petro", nrow(ciclo_petro), "| sit", nrow(sit), "| cov", nrow(cov), "| socio", nrow(socio), "| gen", nrow(gen), "\n")
 cat("banco_modelo apos joins:", nrow(banco_modelo), "\n")
 # grava no repositório (DADOS/, fora do git); a cópia antiga do acervo fica intacta

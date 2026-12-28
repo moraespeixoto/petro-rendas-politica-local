@@ -200,8 +200,9 @@ faz_series_dose <- function(dados = NULL, salvar = TRUE) {
                   !is.na(rendas_petroleo), !is.na(populacao), populacao > 0,
                   ano >= 2005, ano <= 2020) |>
     dplyr::distinct(id_municipio, municipio, ano, .keep_all = TRUE) |>
-    dplyr::select(municipio, ano, rendas_petroleo, populacao) |>
-    dplyr::mutate(roy_pc = rendas_petroleo / populacao) |>
+    dplyr::select(municipio, ano, rendas_petroleo, populacao, fator_ipca) |>
+    # em R$ de jan/2023 (IPCA), como dizem o rótulo e a nota
+    dplyr::mutate(roy_pc = rendas_petroleo * fator_ipca / populacao) |>
     dplyr::group_by(municipio) |>
     dplyr::mutate(idx = 100 * roy_pc / roy_pc[ano == 2013][1],
                   nivel_2013 = roy_pc[ano == 2013][1]) |>
@@ -237,8 +238,8 @@ faz_series_dose <- function(dados = NULL, salvar = TRUE) {
     labs_fig(
       x = "Ano", y = "Royalties per capita (índice, 2013 = 100)",
       caption = paste0("Nota: índice 2013 = 100, escala comum (a comparação é de forma, não de nível).\n",
-                       "Níveis de 2013 nos rótulos, em R$ jan/2023 por habitante; diferem em ordens de magnitude ",
-                       "(Maricá entra\nna bonança do pré-sal depois de 2014). Traço tracejado: choque de 2014.")) +
+                       "Níveis de 2013 nos rótulos, em R$ jan/2023 por habitante. Traço tracejado: choque de 2014.")) +
+    ggplot2::coord_cartesian(xlim = c(2005, 2024.5)) +
     tema_fig(base_size = 10)
   saida$royalties_municipios <- p_mun
   if (salvar) salva_fig(p_mun, "fig-royalties-municipios-traj", width = 6.1, height = 4.4)

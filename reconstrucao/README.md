@@ -28,6 +28,11 @@ suficiente para o livro voltar a renderizar HTML e PDF.
 ## 2. Scripts de reconstrução
 
 - `construir_bancos_ausentes.R` — gera `estado`, `mapa_royalites` e `pref_eleitos`.
+- `construir_pref_eleitos.R` — chamado pelo anterior. O arquivo `pref_eleito_04.csv` do acervo traz os 50
+  eleitos no 2º turno de 2012 no lugar dos 43 do 2º turno de 2004; o script troca uns pelos outros
+  (28/12/2026) e deixa um eleito por município e eleição. Londrina 2008 fica com o eleito da suplementar.
+- `situacao_2008.R` — `SIT_08` de `bd_reeleicao.Rda` foi montada com a mesma lista. A situação do prefeito
+  em 2008 é refeita, pela regra da legenda original, nos 64 municípios atingidos (muda em 42).
 - `construir_banco_modelo.R` — gera `banco_modelo`: ciclos de petrodependência (receita do
   relatório antigo), situação do prefeito (`bd_releicao`), covariáveis do ano eleitoral
   (`banco_relatorio`), IDHM/Gini (`socioeconomicas`) e gênero do **incumbente** (prefeito

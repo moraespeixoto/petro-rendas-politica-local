@@ -76,7 +76,7 @@ plot_love <- function(m, titulo = NULL, subtitulo = NULL, compacto = FALSE) {
     ggplot2::coord_cartesian(xlim = c(0, max_x)) +
     labs_fig(
       title = titulo,   # só rótulo curto de painel (figura composta); nunca subtítulo
-      x = "Diferença padronizada de médias (SMD, valor absoluto)",
+      x = if (compacto) "SMD, em valor absoluto" else "Diferença padronizada de médias (SMD, valor absoluto)",
       y = NULL,
       caption = if (compacto) NULL else paste0(
         if (!is.null(subtitulo)) paste0("Nota: ", subtitulo, "\n") else "",
@@ -104,8 +104,8 @@ faz_fig_love_ratio <- function(dados, salvar = TRUE) {
   })
   p <- patchwork::wrap_plots(paineis, ncol = 2) +
     patchwork::plot_annotation(
-      caption = paste0("Nota: cada ponto é a SMD de uma covariável antes (círculo, azul claro) e depois ",
-                       "(triângulo, azul escuro) do matching;\nk = pares de controle por tratado; ",
+      caption = paste0("Nota: cada ponto é a SMD de uma covariável antes (círculo, azul claro)\ne depois ",
+                       "(triângulo, azul escuro) do matching; k = pares de controle por tratado;\n",
                        "SMD médio pós-matching no rótulo do painel. Escalas idênticas nos quatro painéis.\n",
                        "Linha tracejada: limiar convencional de 0,10."),
       theme = tema_fig())

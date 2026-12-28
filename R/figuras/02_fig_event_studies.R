@@ -178,8 +178,8 @@ faz_fig_es_painel <- function(dados, salvar = TRUE) {
   })
   p <- patchwork::wrap_plots(paineis, ncol = 2) +
     patchwork::plot_annotation(
-      caption = paste0("Nota: efeito por unidade da escala de dose (×5 para Insignificante → Ext. Alta); cada painel ",
-                       "tem sua unidade no eixo y,\nsem comparação entre painéis. IC 95%, erro-padrão clusterizado ",
+      caption = paste0("Nota: efeito por unidade da escala de dose (×5 para Insignificante → Ext. Alta);\ncada painel ",
+                       "tem sua unidade no eixo y, sem comparação entre painéis. IC 95%, erro-padrão\nclusterizado ",
                        "por município; referência 2012; traço tracejado: choque de 2014.\n",
                        "p = teste de Wald conjunto da pré-tendência (gl = coeficientes pré-choque); ",
                        "n/c = não calculável."),

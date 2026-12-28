@@ -5,7 +5,7 @@ source("R/00_numeros.R")
 ```
 
 
-Como medir se um município depende *demais* do petróleo? A resposta a essa pergunta define o instrumento analítico central de todo o livro. Este capítulo a constrói em três etapas. A primeira distingue royalties de participações especiais e explica como a legislação brasileira determina quem recebe quanto. Quem recebe depende da geologia e da lei, não do mérito da gestão; o orçamento que serve de denominador, porém, depende também das escolhas da prefeitura. A segunda documenta a geometria da distribuição: entre `r numeros$c3_ano_ini` e `r numeros$c3_ano_fim`, a ANP pagou aos municípios R$ `r fmt(numeros$royalties_bi, 0)` bilhões em royalties e participações especiais, em reais de janeiro de 2023. A concentração é extrema: o Índice de Gini entre todos os municípios nunca ficou abaixo de `r fmt(numeros$gini, 3)`, e os dez maiores recebedores ficaram com `r fmt(numeros$conc_10, 0)`% do total. A terceira operacionaliza a petrodependência em seis graus de intensidade, calculados por ciclos de quatro anos coincidentes com os mandatos eletivos, de modo a capturar exposição crônica e não flutuações pontuais do preço do barril. Essa variável de dose será o tratamento em todos os capítulos empíricos seguintes.
+Como medir se um município depende *demais* do petróleo? A resposta a essa pergunta define o instrumento analítico central de todo o livro. Este capítulo a constrói em três etapas. A primeira distingue royalties de participações especiais e explica como a legislação brasileira determina quem recebe quanto. Quem recebe depende da geologia e da lei, não do mérito da gestão; o orçamento que serve de denominador, porém, depende também das escolhas da prefeitura. A segunda documenta a geometria da distribuição: entre `r numeros$c3_ano_ini` e `r numeros$c3_ano_fim`, a ANP pagou aos municípios R$ `r fmt(numeros$royalties_bi, 0)` bilhões em royalties e participações especiais, em reais de janeiro de 2023. A concentração é extrema: o Índice de Gini entre todos os municípios nunca ficou abaixo de `r fmt(numeros$gini, 3)`, e os dez maiores recebedores ficaram com `r fmt(numeros$conc_10, 0)`% do total. A terceira operacionaliza a petrodependência em seis graus de intensidade, calculados por ciclos de quatro anos coincidentes com os mandatos eletivos, de modo a capturar exposição crônica e não flutuações pontuais do preço do barril. A escala de graus é a medida de exposição dos capítulos 4, 5 e 8, calculada sobre os anos de 2009 a 2013 nos capítulos 4 e 8 e sobre os anos de cada mandato no capítulo 5.
 
 ```{r}
 #| code-fold: true
@@ -128,7 +128,7 @@ A distribuição geográfica dos royalties *per capita* mostra um padrão nítid
 mapa_brasil(d_mapas$brasil_a, d_mapas$estado_a)
 ```
 
-O mapa mostra que a concentração ocorre entre estados e também dentro deles. Em 2020, a ANP pagou royalties ou participações especiais a `r format(numeros$c3_rj20_receb, big.mark = ".")` municípios fluminenses, e o valor mediano entre eles foi de R$ `r fmt(numeros$c3_rj20_pc_med, 0)` por habitante. Macaé recebeu R$ `r format(numeros$c3_rj20_pc_macae, big.mark = ".")` por habitante. Campos dos Goytacazes, o maior recebedor em valor total, recebeu R$ `r fmt(numeros$c3_rj20_pc_campos, 0)` por habitante, na mesma faixa de municípios do interior como Cambuci (R$ `r fmt(numeros$c3_rj20_pc_cambuci, 0)`) e Itaocara (R$ `r fmt(numeros$c3_rj20_pc_itaocara, 0)`). O valor por habitante depende tanto da regra de distribuição quanto da população, e por isso a análise usa a participação na receita, e não o valor recebido. Uma análise por estado esconderia essa variação.
+O mapa mostra que a concentração ocorre entre estados e também dentro deles. Em 2020, a ANP pagou royalties ou participações especiais a `r format(numeros$c3_rj20_receb, big.mark = ".")` municípios fluminenses, e o valor mediano entre eles foi de R$ `r fmt(numeros$c3_rj20_pc_med, 0)` por habitante. Macaé recebeu R$ `r format(round(numeros$c3_rj20_pc_macae), big.mark = ".")` por habitante. Campos dos Goytacazes, o maior recebedor em valor total, recebeu R$ `r fmt(numeros$c3_rj20_pc_campos, 0)` por habitante, na mesma faixa de municípios do interior como Cambuci (R$ `r fmt(numeros$c3_rj20_pc_cambuci, 0)`) e Itaocara (R$ `r fmt(numeros$c3_rj20_pc_itaocara, 0)`). O valor por habitante depende tanto da regra de distribuição quanto da população, e por isso a análise usa a participação na receita, e não o valor recebido. Uma análise por estado esconderia essa variação.
 
 Entre `r numeros$c3_ano_ini` e `r numeros$c3_ano_fim`, `r format(numeros$recebedores, big.mark = ".")` dos `r format(numeros$municipios, big.mark = ".")` municípios receberam algum pagamento da ANP. Os vinte maiores recebedores ficaram com `r fmt(numeros$conc_20, 0)`% do total, e os dez maiores, com `r fmt(numeros$conc_10, 0)`%. Essa concentração não é acidental: ela decorre diretamente da regra legal de "confrontância" com campos offshore, em que Campos dos Goytacazes, por estar próximo à maior bacia produtora do país, herda naturalmente a maior fatia dos recursos.
 
@@ -271,7 +271,7 @@ Entre todos os municípios, o Gini ficou entre `r fmt(numeros$gini, 3)` e `r fmt
 
 ## Quem recebe e quem fica de fora
 
-Em 2020, a ANP pagou royalties ou participações especiais a `r format(numeros$c3_receb_2020, big.mark = ".")` dos `r format(numeros$municipios, big.mark = ".")` municípios do país. Os outros `r format(numeros$sem_repasse_2020, big.mark = ".")` não receberam pagamento direto da ANP. Isso não quer dizer que não receberam nada: o fundo especial e a cota estadual chegam a eles por outros caminhos, em valores pequenos. Os pagamentos diretos se concentram em municípios do litoral do Rio de Janeiro, do Espírito Santo e de São Paulo e em municípios produtores do Nordeste.
+Em 2020, a ANP pagou royalties ou participações especiais a `r format(numeros$c3_receb_2020, big.mark = ".")` dos `r format(numeros$municipios, big.mark = ".")` municípios do país. Os outros `r format(numeros$municipios - numeros$c3_receb_2020, big.mark = ".")` não receberam pagamento direto da ANP. Isso não quer dizer que não receberam nada: o fundo especial e a cota estadual chegam a eles por outros caminhos, em valores pequenos. Os pagamentos diretos se concentram em municípios do litoral do Rio de Janeiro, do Espírito Santo e de São Paulo e em municípios produtores do Nordeste.
 
 ## Evolução longitudinal da petrodependência
 
@@ -374,8 +374,16 @@ ciclo_petrodependencia <- ciclo_petrodependencia |>
 
 as.data.frame(ciclo_petrodependencia) |>
    filter(!is.na(perc_dependencia)) |>
-   select(grau_dependencia, ciclo) |>
-   tbl_summary(by = ciclo)
+   count(ciclo, grau_dependencia) |>
+   group_by(ciclo) |>
+   mutate(celula = paste0(format(n, big.mark = ".", decimal.mark = ",", trim = TRUE), " (", fmt(100 * n / sum(n), 1), "%)"),
+          ciclo = paste0(ciclo, " (N = ", format(sum(n), big.mark = ".", decimal.mark = ","), ")")) |>
+   ungroup() |>
+   select(`Grau de petrodependência` = grau_dependencia, ciclo, celula) |>
+   tidyr::pivot_wider(names_from = ciclo, values_from = celula, values_fill = "0") |>
+   arrange(`Grau de petrodependência`) |>
+   kbl(booktabs = TRUE, align = "lcccc", linesep = "") |>
+   kable_styling(font_size = 8, latex_options = "scale_down")
 ```
 
 ```{r}
@@ -394,7 +402,7 @@ O boxplot por categoria e ciclo permite uma leitura intuitiva: dentro de cada gr
 
 Seria de esperar que a queda dos pagamentos em 2015 e 2016 rebaixasse muitos municípios de grau. Não foi o que aconteceu. Do ciclo 2009–2012 para o 2013–2016, `r format(numeros$c3_ciclo_sobem, big.mark = ".")` municípios subiram de grau e `r format(numeros$c3_ciclo_descem, big.mark = ".")` desceram. A média de quatro anos suaviza o choque, e o ciclo da crise começa com dois anos de pagamentos altos. Por isso os capítulos seguintes não usam a mudança de grau entre ciclos como variação: o capítulo 4 usa a dose medida antes do choque, na janela 2009–2013, e a queda dos pagamentos depois dela.
 
-Essa queda também não atingiu todos. Dos `r format(numeros$c3_tratados, big.mark = ".")` municípios de dependência alta ou extremamente alta na janela 2009–2013, `r format(numeros$c3_trat_subiram, big.mark = ".")` receberam mais petro-rendas por habitante, em reais, na média de 2016–2020 do que na de 2009–2013. Para o grupo inteiro, a mediana da razão entre os dois períodos é de `r fmt(numeros$c3_trat_razao_med, 2)`. Maricá é o caso mais visível: os pagamentos da ANP subiram de R$ `r fmt(numeros$c3_marica_2009, 0)` milhões em 2009 para R$ `r fmt(numeros$c3_marica_2013, 0)` milhões em 2013 e R$ `r fmt(numeros$c3_marica_2014, 0)` milhões em 2014, ficaram em R$ `r fmt(numeros$c3_marica_2016, 0)` milhões em 2016 e chegaram a R$ `r format(numeros$c3_marica_2018, big.mark = ".")` milhões em 2018, quando equivaliam a `r fmt(numeros$c3_marica_perc_2018, 1)`% da receita. A dose mede a exposição antes do choque, e não a perda que cada município sofreu depois dele.
+Essa queda também não atingiu todos. Dos `r format(numeros$c3_tratados, big.mark = ".")` municípios de dependência alta ou extremamente alta na janela 2009–2013, `r format(numeros$c3_trat_subiram, big.mark = ".")` receberam mais petro-rendas por habitante, em reais, na média de 2016–2020 do que na de 2009–2013. Para o grupo inteiro, a mediana da razão entre os dois períodos é de `r fmt(numeros$c3_trat_razao_med, 2)`. Maricá é o caso mais visível: os pagamentos da ANP subiram de R$ `r fmt(numeros$c3_marica_2009, 0)` milhões em 2009 para R$ `r fmt(numeros$c3_marica_2013, 0)` milhões em 2013 e R$ `r fmt(numeros$c3_marica_2014, 0)` milhões em 2014, ficaram em R$ `r fmt(numeros$c3_marica_2016, 0)` milhões em 2016 e chegaram a R$ `r format(round(numeros$c3_marica_2018), big.mark = ".")` milhões em 2018, quando equivaliam a `r fmt(numeros$c3_marica_perc_2018, 1)`% da receita. A dose mede a exposição antes do choque, e não a perda que cada município sofreu depois dele.
 
 ## Conclusão
 
