@@ -33,3 +33,17 @@ DADOS/serie_s3/receita_municipio_ano.csv	DADOS/serie_s3/receita_municipio_ano.cs
 DADOS/serie_s3/serie_s3.csv	DADOS/serie_s3/serie_s3.csv	11175495	e5f95d1edf02bbcf15ee54e5e7cd0650	GERADO por R/dados/0*.R (série S3, Fase 1 da correção 2; 13/12/2026)
 DADOS/banco_modelo.Rda	DADOS/banco_modelo.Rda	1302479	6502cfa7d68ee2c6cdd26ed287ad035d	GERADO por reconstrucao/construir_banco_modelo.R a partir da série S3 (Fase 1 da correção 2; 14/12/2026: tratamento grau_alto e robustez grau_ext_alto; dose pré-eleitoral, NEP anterior e concorreu para o cap. 5)
 DADOS/objetos/csap_municipio_ano.csv	DADOS/objetos/csap_municipio_ano.csv	1955276	2593ebb281c39435ba63373e78664e95	GERADO por R/dados/10_csap_bd.R (SIH e SIM da Base dos Dados, 2009-2020; 15/12/2026)
+DADOS/objetos/c5_base_2016_original.rds	DADOS/objetos/c5_base_2016_original.rds	174663	168504f68c4867621fac8a6cd3058043	GERADO por R/dados/14_base_2016_original.R (TSE, SIOPS, INEP, RAIS, IBGE); 27/12/2026
+DADOS/objetos/c5_situacao_2016.tsv	DADOS/objetos/c5_situacao_2016.tsv	55724	e1c9041d217632a70d7364004dc1c67f	GERADO por R/dados/14_base_2016_original.R (TSE, SIOPS, INEP, RAIS, IBGE); 27/12/2026
+DADOS/objetos/campos_2020_candidatos.tsv	DADOS/objetos/campos_2020_candidatos.tsv	936	bcf0d67a1a61551e2266083faf18013b	GERADO por R/dados/13_campos_2020.R (TSE e HGPE do estudo original); 27/12/2026
+DADOS/objetos/campos_2020_participacao.tsv	DADOS/objetos/campos_2020_participacao.tsv	267	feabe6cdc2b0bdfa0939c36f86644d42	GERADO por R/dados/13_campos_2020.R (TSE e HGPE do estudo original); 27/12/2026
+DADOS/objetos/rj_abstencao_turno.tsv	DADOS/objetos/rj_abstencao_turno.tsv	1298	f7034632a9b66aeb284eea848ad7af6e	GERADO por R/dados/11_sistema_partidario_rj.R (TSE); 27/12/2026
+DADOS/objetos/rj_cadeiras.tsv	DADOS/objetos/rj_cadeiras.tsv	8324	fc0d94364f6c75aeef09a2c05507658a	GERADO por R/dados/11_sistema_partidario_rj.R (TSE); 27/12/2026
+DADOS/objetos/rj_comparacao_uf.tsv	DADOS/objetos/rj_comparacao_uf.tsv	9948	087522aa1f21aa9d50a3523549b3a302	GERADO por R/dados/11_sistema_partidario_rj.R (TSE); 27/12/2026
+DADOS/objetos/rj_indices.tsv	DADOS/objetos/rj_indices.tsv	1949	0a34695ff6f164985c2c451343a0c775	GERADO por R/dados/11_sistema_partidario_rj.R (TSE); 27/12/2026
+DADOS/objetos/rj_participacao_cargo.tsv	DADOS/objetos/rj_participacao_cargo.tsv	4061	e5737a645a91f506be5550f0ad77b323	GERADO por R/dados/11_sistema_partidario_rj.R (TSE); 27/12/2026
+DADOS/objetos/rj_participacao_municipio.tsv	DADOS/objetos/rj_participacao_municipio.tsv	41011	a48c980de0592a93c43da08ac19eaf14	GERADO por R/dados/11_sistema_partidario_rj.R (TSE); 27/12/2026
+DADOS/objetos/rj_volatilidade.tsv	DADOS/objetos/rj_volatilidade.tsv	1797	b0ef22b6fde0f1c4986f910056ef48df	GERADO por R/dados/11_sistema_partidario_rj.R (TSE); 27/12/2026
+DADOS/objetos/rj_votos_partido.tsv	DADOS/objetos/rj_votos_partido.tsv	23630	7fbb946fa8b91c7347b0ecac39894eaf	GERADO por R/dados/11_sistema_partidario_rj.R (TSE); 27/12/2026
+DADOS/objetos/siops_impostos_municipio_ano.csv	DADOS/objetos/siops_impostos_municipio_ano.csv	6026661	334ef0815a367e66148a0ac0b7de7bb9	GERADO por R/dados/12_saude_impostos_siops.R (SIOPS); 27/12/2026
+DADOS/objetos/siops_rj_municipio_ano.csv	DADOS/objetos/siops_rj_municipio_ano.csv	117703	be7cdcff28ee09aad639bd9b3adc0e43	GERADO por R/dados/12_saude_impostos_siops.R (SIOPS); 27/12/2026

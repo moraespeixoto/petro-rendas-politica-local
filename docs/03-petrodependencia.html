@@ -466,6 +466,7 @@ div.csl-indent {
 <a href="#uma-bonan%C3%A7a-e-uma-crise-o-mesmo-experimento-natural" id="toc-uma-bonança-e-uma-crise-o-mesmo-experimento-natural" class="nav-link" data-scroll-target="#uma-bonan%C3%A7a-e-uma-crise-o-mesmo-experimento-natural"><span class="header-section-number">3.4</span> Uma bonança e uma crise: o mesmo experimento natural</a>
   <ul class="collapse">
 <li><a href="#o-mapa-da-concentra%C3%A7%C3%A3o" id="toc-o-mapa-da-concentração" class="nav-link" data-scroll-target="#o-mapa-da-concentra%C3%A7%C3%A3o"><span class="header-section-number">3.4.1</span> O mapa da concentração</a></li>
+  <li><a href="#os-munic%C3%ADpios-fluminenses" id="toc-os-municípios-fluminenses" class="nav-link" data-scroll-target="#os-munic%C3%ADpios-fluminenses"><span class="header-section-number">3.4.2</span> Os municípios fluminenses</a></li>
   </ul>
 </li>
   <li><a href="#desigualdade-na-distribui%C3%A7%C3%A3o-o-%C3%ADndice-de-gini" id="toc-desigualdade-na-distribuição-o-índice-de-gini" class="nav-link" data-scroll-target="#desigualdade-na-distribui%C3%A7%C3%A3o-o-%C3%ADndice-de-gini"><span class="header-section-number">3.5</span> Desigualdade na distribuição: o Índice de Gini</a></li>
@@ -577,7 +578,7 @@ div.csl-indent {
 <p>A oscilação entre 2004 e 2020 não é apenas um dado estatístico: ela é o <strong>coração metodológico</strong> desta pesquisa. Ao observar como os mesmos municípios se comportaram em momentos radicalmente opostos — com dinheiro sobrando e com dinheiro faltando — podemos testar hipóteses causais sobre o efeito das petro-rendas na gestão pública e nos resultados eleitorais. Em linguagem de ciência política, temos um <em>experimento natural</em> em larga escala.</p>
 <section id="o-mapa-da-concentração" class="level3" data-number="3.4.1"><h3 data-number="3.4.1" class="anchored" data-anchor-id="o-mapa-da-concentração">
 <span class="header-section-number">3.4.1</span> O mapa da concentração</h3>
-<p>A distribuição geográfica dos royalties <em>per capita</em> mostra um padrão nítido: a riqueza petrolífera se concentra no litoral fluminense e em alguns municípios do Espírito Santo e Rio Grande do Norte, com o resto do país recebendo valores próximos de zero.</p>
+<p>A distribuição geográfica dos royalties <em>per capita</em> mostra um padrão nítido: a riqueza petrolífera se concentra no litoral fluminense e em alguns municípios do Espírito Santo, de São Paulo e do Rio Grande do Norte, com o resto do país recebendo valores próximos de zero.</p>
 <div class="cell">
 <details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">mapa_brasil</span><span class="op">(</span><span class="va">d_mapas</span><span class="op">$</span><span class="va">brasil_a</span>, <span class="va">d_mapas</span><span class="op">$</span><span class="va">estado_a</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
@@ -745,17 +746,362 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 </table>
 </div>
 </div>
+<p>A tabela soma o período inteiro e não mostra quando cada município recebeu. A <a href="#fig-petro-maiores" class="quarto-xref">Figura&nbsp;<span>3.2</span></a> apresenta, para os dez primeiros da lista, o valor pago pela ANP em cada ano, de 2005 a 2020, em milhões de reais de janeiro de 2023. Os painéis estão em ordem decrescente da soma recebida e dividem a mesma escala.</p>
+<div class="cell">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_petro_maiores</span><span class="op">(</span><span class="va">p3</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-petro-maiores" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-petro-maiores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="03-petrodependencia_files/figure-html/fig-petro-maiores-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figura&nbsp;3.2: Petro-rendas dos dez municípios que mais receberam, 2005–2020"><img alt="Figura 3.2: Petro-rendas dos dez municípios que mais receberam, 2005–2020" src="03-petrodependencia_files/figure-html/fig-petro-maiores-1.png" class="img-fluid figure-img" loading="lazy" width="975"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-petro-maiores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.2: Petro-rendas dos dez municípios que mais receberam, 2005–2020
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Dos dez municípios, 8 são fluminenses, e os outros dois são Ilhabela, em São Paulo, e Presidente Kennedy, no Espírito Santo. Eles não seguiram a mesma trajetória. Campos dos Goytacazes, Macaé, Rio das Ostras, Cabo Frio e São João da Barra receberam menos em 2020 do que em 2013, e Campos passou de R$ 2,3 bilhões para R$ 355 milhões. Maricá, Niterói e Ilhabela receberam mais depois de 2014 do que antes, e Niterói foi de R$ 234 milhões em 2013 a R$ 1,5 bilhão em 2020. A lista dos maiores recebedores do período reúne, portanto, municípios que perderam a maior parte da renda depois do choque e municípios que só passaram a recebê-la em grande volume depois dele.</p>
+<p>A mesma mudança aparece quando os pagamentos são somados por região e por estado. A <a href="#fig-petro-regioes" class="quarto-xref">Figura&nbsp;<span>3.3</span></a> soma os pagamentos aos municípios de cada região, ano a ano, em bilhões de reais de janeiro de 2023. Há um painel para cada região, todos na mesma escala.</p>
+<div class="cell">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_petro_regioes</span><span class="op">(</span><span class="va">p3</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-petro-regioes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-petro-regioes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="03-petrodependencia_files/figure-html/fig-petro-regioes-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;3.3: Petro-rendas municipais por região, 2005–2020"><img alt="Figura 3.3: Petro-rendas municipais por região, 2005–2020" src="03-petrodependencia_files/figure-html/fig-petro-regioes-1.png" class="img-fluid figure-img" loading="lazy" width="945"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-petro-regioes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.3: Petro-rendas municipais por região, 2005–2020
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Os municípios do Sudeste receberam mais de quatro quintos do total em todos os anos, e a menor parcela da região na série foi de 81,8%. O Nordeste vem em segundo lugar, com R$ 1,5 bilhão em 2013, e as outras três regiões recebem valores que mal se distinguem do zero na escala da figura. Como quase todo o dinheiro vai para o Sudeste, a queda de 2015 e 2016 e a recuperação posterior são, na prática, movimentos dessa região, que recebeu R$ 11,0 bilhões em 2014 e R$ 5,3 bilhões em 2016.</p>
+<p>A concentração no Sudeste não mudou no período, mas a divisão entre os estados da região mudou. A <a href="#fig-petro-ufs" class="quarto-xref">Figura&nbsp;<span>3.4</span></a> mostra a parcela dos municípios de cada estado no total pago aos municípios brasileiros em cada ano. Quatro estados aparecem em separado (Rio de Janeiro, Espírito Santo, São Paulo e Bahia), e os demais formam uma só linha.</p>
+<div class="cell">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_petro_ufs</span><span class="op">(</span><span class="va">p3</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-petro-ufs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-petro-ufs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="03-petrodependencia_files/figure-html/fig-petro-ufs-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;3.4: Parcela dos estados nas petro-rendas municipais, 2005–2020"><img alt="Figura 3.4: Parcela dos estados nas petro-rendas municipais, 2005–2020" src="03-petrodependencia_files/figure-html/fig-petro-ufs-1.png" class="img-fluid figure-img" loading="lazy" width="915"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-petro-ufs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.4: Parcela dos estados nas petro-rendas municipais, 2005–2020
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Os municípios fluminenses ficaram com 75,5% do total em 2005, com 54,3% em 2016 e com 67,9% em 2020. A parcela do Rio de Janeiro começou a cair em 2011, antes do choque de preço, à medida que cresciam as do Espírito Santo, que foi de 2,5% em 2005 a 14,4% em 2015, e de São Paulo, que foi de 3,5% a 14,8% em 2017. Nos anos seguintes, as parcelas desses dois estados recuaram e a do Rio de Janeiro voltou a subir, embora sem alcançar o nível do começo da série. A queda da parcela fluminense não se deve, portanto, à crise de 2014, e a sua recuperação tampouco devolveu a renda aos municípios que a recebiam antes, como mostra a divisão dentro do estado.</p>
+</section><section id="os-municípios-fluminenses" class="level3" data-number="3.4.2"><h3 data-number="3.4.2" class="anchored" data-anchor-id="os-municípios-fluminenses">
+<span class="header-section-number">3.4.2</span> Os municípios fluminenses</h3>
+<p>A <a href="#fig-petro-mesorregioes" class="quarto-xref">Figura&nbsp;<span>3.5</span></a> separa os pagamentos aos municípios do estado do Rio de Janeiro pelas seis mesorregiões do IBGE, de 2005 a 2020, em bilhões de reais de janeiro de 2023. O painel da esquerda traz a soma do estado, em escala própria, e os seis da direita trazem as mesorregiões em uma escala comum. No painel da Região Metropolitana, a linha tracejada mostra o que Maricá recebeu sozinha.</p>
+<div class="cell">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_petro_mesorregioes</span><span class="op">(</span><span class="va">p3</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-petro-mesorregioes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-petro-mesorregioes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="03-petrodependencia_files/figure-html/fig-petro-mesorregioes-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figura&nbsp;3.5: Petro-rendas municipais no Rio de Janeiro, por mesorregião, 2005–2020"><img alt="Figura 3.5: Petro-rendas municipais no Rio de Janeiro, por mesorregião, 2005–2020" src="03-petrodependencia_files/figure-html/fig-petro-mesorregioes-1.png" class="img-fluid figure-img" loading="lazy" width="975"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-petro-mesorregioes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.5: Petro-rendas municipais no Rio de Janeiro, por mesorregião, 2005–2020
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Os municípios do estado receberam R$ 7,8 bilhões em 2013 e R$ 3,5 bilhões em 2016, uma queda de 55%, e em 2020 recebiam R$ 8,5 bilhões, mais do que antes do choque. A soma voltou ao nível anterior, mas o dinheiro mudou de lugar dentro do estado. Até 2014, a maior parte ia para o Norte Fluminense, onde estão Campos dos Goytacazes e Macaé, e para as Baixadas Litorâneas, onde estão Cabo Frio e Rio das Ostras. Em 2020, a maior parte ia para a Região Metropolitana.</p>
+<p>O Norte Fluminense recebia R$ 3,9 bilhões em 2013 e recebeu R$ 1,5 bilhão em 2020, pouco acima do valor de 2016. As Baixadas Litorâneas caíram de R$ 1,7 bilhão em 2013 para R$ 0,5 bilhão em 2016 e depois recuperaram a maior parte da perda. A Região Metropolitana caiu pouco em 2015 e 2016 e passou de R$ 1,5 bilhão em 2013 a R$ 4,7 bilhões em 2020. Dois municípios respondem por essa alta, pois Maricá e Niterói receberam juntos R$ 3,5 bilhões em 2020. O Sul, o Centro e o Noroeste Fluminense recebem pouco em toda a série.</p>
+<p>A queda de 2013 a 2016 atingiu quase todos os municípios que mais dependiam dessa renda. A <a href="#tbl-petro-dependentes-rj" class="quarto-xref">Tabela&nbsp;<span>3.1</span></a> lista os 17 municípios fluminenses de dependência alta ou extremamente alta na janela 2009–2013, chamados daqui em diante de petrodependentes, com o valor recebido em cada ano de 2013 a 2020, em milhões de reais de janeiro de 2023, e a variação de 2013 a 2016 e de 2013 a 2020.</p>
+<div class="cell">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">tab_petro_dependentes_rj</span><span class="op">(</span><span class="va">p3</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">kbl</span><span class="op">(</span>booktabs <span class="op">=</span> <span class="cn">TRUE</span>, linesep <span class="op">=</span> <span class="st">""</span>, align <span class="op">=</span> <span class="st">"lrrrrrrrrrr"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">kable_styling</span><span class="op">(</span>font_size <span class="op">=</span> <span class="fl">8</span>, latex_options <span class="op">=</span> <span class="st">"scale_down"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">footnote</span><span class="op">(</span>general <span class="op">=</span> <span class="st">"ANP, série do livro. R$ milhões de jan/2023 (IPCA). Municípios de dose Alta ou Ext. Alta na média de 2009 a 2013."</span>, general_title <span class="op">=</span> <span class="st">"Fonte:"</span>, footnote_as_chunk <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-petro-dependentes-rj" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-petro-dependentes-rj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;3.1: Petro-rendas dos municípios fluminenses petrodependentes, 2013–2020
+</figcaption><div aria-describedby="tbl-petro-dependentes-rj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table cell caption-top table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Município</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">2013</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">2014</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">2015</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">2016</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">2017</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">2018</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">2019</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">2020</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">2013–2016 (%)</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">2013–2020 (%)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Campos dos Goytacazes</td>
+<td style="text-align: right;">2.295</td>
+<td style="text-align: right;">2.116</td>
+<td style="text-align: right;">1.051</td>
+<td style="text-align: right;">528</td>
+<td style="text-align: right;">628</td>
+<td style="text-align: right;">907</td>
+<td style="text-align: right;">615</td>
+<td style="text-align: right;">355</td>
+<td style="text-align: right;">-77</td>
+<td style="text-align: right;">-85</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Macaé</td>
+<td style="text-align: right;">906</td>
+<td style="text-align: right;">901</td>
+<td style="text-align: right;">554</td>
+<td style="text-align: right;">411</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">797</td>
+<td style="text-align: right;">748</td>
+<td style="text-align: right;">723</td>
+<td style="text-align: right;">-55</td>
+<td style="text-align: right;">-20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cabo Frio</td>
+<td style="text-align: right;">578</td>
+<td style="text-align: right;">539</td>
+<td style="text-align: right;">218</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">165</td>
+<td style="text-align: right;">253</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">-78</td>
+<td style="text-align: right;">-65</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rio das Ostras</td>
+<td style="text-align: right;">576</td>
+<td style="text-align: right;">542</td>
+<td style="text-align: right;">233</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">267</td>
+<td style="text-align: right;">184</td>
+<td style="text-align: right;">131</td>
+<td style="text-align: right;">-78</td>
+<td style="text-align: right;">-77</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">São João da Barra</td>
+<td style="text-align: right;">398</td>
+<td style="text-align: right;">406</td>
+<td style="text-align: right;">264</td>
+<td style="text-align: right;">137</td>
+<td style="text-align: right;">154</td>
+<td style="text-align: right;">213</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">-66</td>
+<td style="text-align: right;">-71</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maricá</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">382</td>
+<td style="text-align: right;">415</td>
+<td style="text-align: right;">417</td>
+<td style="text-align: right;">1.006</td>
+<td style="text-align: right;">1.830</td>
+<td style="text-align: right;">1.994</td>
+<td style="text-align: right;">1.963</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">666</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Casimiro de Abreu</td>
+<td style="text-align: right;">214</td>
+<td style="text-align: right;">193</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">-76</td>
+<td style="text-align: right;">-64</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quissamã</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">172</td>
+<td style="text-align: right;">-64</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Armação dos Búzios</td>
+<td style="text-align: right;">147</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">-68</td>
+<td style="text-align: right;">-5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Paraty</td>
+<td style="text-align: right;">137</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">-45</td>
+<td style="text-align: right;">-10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Guapimirim</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">-47</td>
+<td style="text-align: right;">-36</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cachoeiras de Macacu</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">-46</td>
+<td style="text-align: right;">-28</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Carapebus</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">-57</td>
+<td style="text-align: right;">-27</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Silva Jardim</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">-48</td>
+<td style="text-align: right;">-35</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Laje do Muriaé</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">-46</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Macuco</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">-46</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">São José de Ubá</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">-46</td>
+<td style="text-align: right;">12</td>
+</tr>
+</tbody>
+<tfoot><tr class="odd">
+<td style="text-align: left; padding: 0;">
+<span style="font-style: italic;">Fonte:</span> <sup></sup> ANP, série do livro. R$ milhões de jan/2023 (IPCA). Municípios de dose Alta ou Ext. Alta na média de 2009 a 2013.</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr></tfoot>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Dos 17 municípios, 16 receberam menos em 2016 do que em 2013, e 9 deles receberam menos da metade, ao passo que só Maricá recebeu mais. As maiores quedas proporcionais foram as de Cabo Frio, Rio das Ostras e Campos dos Goytacazes, e a de Campos foi a maior em valor, de R$ 2,3 bilhões em 2013 para R$ 528 milhões em 2016. Os anos seguintes separaram o grupo. Em 2020, municípios como Quissamã e Armação dos Búzios tinham voltado para perto do valor de 2013, ao passo que Campos continuava a perder e recebia 85% menos do que em 2013.</p>
+<p>O valor recebido não diz quanto do orçamento ele representa, e a receita dos municípios também mudou no período. A <a href="#fig-petro-dependencia-rj" class="quarto-xref">Figura&nbsp;<span>3.6</span></a> mostra, para os mesmos municípios, a parcela das petro-rendas na receita orçamentária em 2013, 2016 e 2020. Cada linha é um município, com um ponto para cada ano, e os municípios estão em ordem da dependência de 2013.</p>
+<div class="cell">
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_petro_dependencia_rj</span><span class="op">(</span><span class="va">p3</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-petro-dependencia-rj" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-petro-dependencia-rj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="03-petrodependencia_files/figure-html/fig-petro-dependencia-rj-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figura&nbsp;3.6: Dependência de petro-rendas nos municípios fluminenses petrodependentes, 2013, 2016 e 2020"><img alt="Figura 3.6: Dependência de petro-rendas nos municípios fluminenses petrodependentes, 2013, 2016 e 2020" src="03-petrodependencia_files/figure-html/fig-petro-dependencia-rj-1.png" class="img-fluid figure-img" loading="lazy" width="915"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-petro-dependencia-rj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.6: Dependência de petro-rendas nos municípios fluminenses petrodependentes, 2013, 2016 e 2020
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Em 2013, as petro-rendas eram mais da metade da receita em São João da Barra (59,5%) e em Campos dos Goytacazes (53,5%). Em 2020, eram 22,4% e 17,9%. Maricá fez o percurso contrário, de 37,4% para 65,2%, e terminou o período como o município mais dependente do grupo. Na maior parte dos demais, o ponto de 2016 é o mais baixo dos três e o de 2020 fica entre ele e o de 2013. Os municípios que a janela 2009–2013 classifica como petrodependentes chegaram a 2020, portanto, em situações muito diferentes, alguns com uma fração da dependência que tinham e um deles com dependência bem maior.</p>
 </section></section><section id="desigualdade-na-distribuição-o-índice-de-gini" class="level2" data-number="3.5"><h2 data-number="3.5" class="anchored" data-anchor-id="desigualdade-na-distribuição-o-índice-de-gini">
 <span class="header-section-number">3.5</span> Desigualdade na distribuição: o Índice de Gini</h2>
 <p>Saber que os 10 maiores ficam com metade é uma forma de medir concentração. Mas para acompanhar a evolução da desigualdade ao longo do tempo — se ela está aumentando ou diminuindo — precisamos de uma medida mais precisa.</p>
-<p>O Índice de Gini, a medida de desigualdade mais usada na literatura, varia de 0 (distribuição perfeitamente igual) a 1 (concentração absoluta em uma única unidade). Um Gini de 0,983 ou mais indica uma distribuição muito próxima daquela em que um único município recebe tudo. O índice não diz que fração do dinheiro vai para quem; essa leitura está na tabela anterior. Boa parte do Gini vem dos municípios que a ANP não paga, que entram no cálculo com zero. Entre os que recebem, o índice ficou entre 0,90 e 0,94 ao longo do período, ainda muito alto.</p>
+<p>O Índice de Gini, a medida de desigualdade mais usada na literatura, varia de 0 (distribuição perfeitamente igual) a 1 (concentração absoluta em uma única unidade). Um Gini de 0,983 ou mais indica uma distribuição muito próxima daquela em que um único município recebe tudo. O índice não diz que fração do dinheiro vai para quem; essa leitura está na tabela dos vinte maiores recebedores. Boa parte do Gini vem dos municípios que a ANP não paga, que entram no cálculo com zero. Entre os que recebem, o índice ficou entre 0,90 e 0,94 ao longo do período, ainda muito alto.</p>
 <div class="cell">
-<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Gini entre todos os municípios, com o zero que a ANP publica para quem não</span></span>
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Gini entre todos os municípios, com o zero que a ANP publica para quem não</span></span>
 <span><span class="co"># recebe (cálculo em R/figuras/17_fig_cap3.R)</span></span>
 <span><span class="fu">faz_fig_cap3_gini</span><span class="op">(</span><span class="va">anual_s3</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)"></a></p>
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)"></a></p>
 <figcaption>Evolução do Índice de Gini na distribuição de royalties e participações especiais entre municípios brasileiros (2005–2020)</figcaption></figure>
 </div>
 </div>
@@ -769,10 +1115,10 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 <p>Concentração absoluta não significa que <em>todos</em> os beneficiários sejam igualmente dependentes. Um município que recebe R$ 500 milhões em royalties mas tem orçamento de R$ 2 bilhões depende menos do petróleo do que um que recebe R$ 50 milhões com orçamento de R$ 60 milhões.</p>
 <p>Por isso, a medida de petrodependência correta é o <strong>percentual das receitas orçamentárias totais</strong> que vem do petróleo — não o valor absoluto recebido. Essa proporção captura a real vulnerabilidade do município: qual seria o rombo no orçamento se os royalties secassem amanhã?</p>
 <div class="cell">
-<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_cap3_dist_anual</span><span class="op">(</span><span class="va">anual_s3</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_cap3_dist_anual</span><span class="op">(</span><span class="va">anual_s3</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)"></a></p>
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)"></a></p>
 <figcaption>Distribuição do percentual de royalties na receita municipal, por ano (municípios com pelo menos 1%)</figcaption></figure>
 </div>
 </div>
@@ -785,7 +1131,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 <strong>Efeito da crise</strong>: a mediana caiu de 6,3% em 2014 para 4,5% em 2016 e voltou a 6,0% em 2020.</li>
 </ol>
 <div class="cell" data-tbl-cap="Estatísticas descritivas do percentual de dependência de royalties (municípios com ≥1%)">
-<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="op">(</span><span class="va">royalties</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">anual_s3</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="op">(</span><span class="va">royalties</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">anual_s3</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html">filter</a></span><span class="op">(</span><span class="va">perc_petro_anual</span> <span class="op">&gt;=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu">group_by</span><span class="op">(</span><span class="va">ano</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">get_summary_stats</span><span class="op">(</span><span class="va">perc_petro_anual</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1052,7 +1398,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 <span class="header-section-number">3.10</span> A exclusão de Cutias do Amapá</h2>
 <p>O município de Cutias do Amapá (código IBGE 1600212) fica fora das análises de ciclos. Na série anterior deste projeto, montada com os royalties que as prefeituras declaravam ao Tesouro, ele aparecia com um percentual muito alto sobre um orçamento mínimo. Na série atual, a ANP não lhe pagou nada no período, e a exclusão não muda nenhum grupo de tratamento.</p>
 <div class="cell" data-tbl-cap="Percentual de dependência de royalties por ciclo político (municípios com ≥1%)">
-<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ciclo_petrodependencia</span> <span class="op">&lt;-</span> <span class="fu">calcular_dependencia_ciclos</span><span class="op">(</span><span class="va">serie_s3</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ciclo_petrodependencia</span> <span class="op">&lt;-</span> <span class="fu">calcular_dependencia_ciclos</span><span class="op">(</span><span class="va">serie_s3</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>perc_dependencia <span class="op">=</span> <span class="va">perc_petrodependencia</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">ciclo_petrodependencia</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1141,10 +1487,10 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_cap3_ciclos</span><span class="op">(</span><span class="va">ciclo_petrodependencia</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_cap3_ciclos</span><span class="op">(</span><span class="va">ciclo_petrodependencia</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)"></a></p>
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)"></a></p>
 <figcaption>Comparação da petrodependência entre ciclos políticos (municípios com ≥1%)</figcaption></figure>
 </div>
 </div>
@@ -1160,7 +1506,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 <strong>Identificação de limiares</strong>: as categorias permitem testar se os efeitos sobre gastos sociais e eleições ocorrem <em>a partir de</em> determinados graus de dependência — ou seja, se há efeitos de limiar (<em>threshold effects</em>).</li>
 </ol>
 <div class="cell" data-tbl-cap="Distribuição dos municípios por grau de petrodependência e ciclo político">
-<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ciclo_petrodependencia</span> <span class="op">&lt;-</span> <span class="va">ciclo_petrodependencia</span> <span class="op">|&gt;</span></span>
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ciclo_petrodependencia</span> <span class="op">&lt;-</span> <span class="va">ciclo_petrodependencia</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>grau_dependencia <span class="op">=</span> <span class="fu">categorizar_dependencia</span><span class="op">(</span><span class="va">perc_dependencia</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">ciclo_petrodependencia</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1168,23 +1514,23 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
 <span>   <span class="fu">select</span><span class="op">(</span><span class="va">grau_dependencia</span>, <span class="va">ciclo</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>   <span class="fu">tbl_summary</span><span class="op">(</span>by <span class="op">=</span> <span class="va">ciclo</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="ryhbjcgndt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ryhbjcgndt table {
+<div id="owciiotsgq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#owciiotsgq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ryhbjcgndt thead, #ryhbjcgndt tbody, #ryhbjcgndt tfoot, #ryhbjcgndt tr, #ryhbjcgndt td, #ryhbjcgndt th {
+#owciiotsgq thead, #owciiotsgq tbody, #owciiotsgq tfoot, #owciiotsgq tr, #owciiotsgq td, #owciiotsgq th {
   border-style: none;
 }
 
-#ryhbjcgndt p {
+#owciiotsgq p {
   margin: 0;
   padding: 0;
 }
 
-#ryhbjcgndt .gt_table {
+#owciiotsgq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1210,12 +1556,12 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-left-color: #D3D3D3;
 }
 
-#ryhbjcgndt .gt_caption {
+#owciiotsgq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ryhbjcgndt .gt_title {
+#owciiotsgq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1227,7 +1573,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-bottom-width: 0;
 }
 
-#ryhbjcgndt .gt_subtitle {
+#owciiotsgq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1239,7 +1585,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-top-width: 0;
 }
 
-#ryhbjcgndt .gt_heading {
+#owciiotsgq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1251,13 +1597,13 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-right-color: #D3D3D3;
 }
 
-#ryhbjcgndt .gt_bottom_border {
+#owciiotsgq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ryhbjcgndt .gt_col_headings {
+#owciiotsgq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1272,7 +1618,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-right-color: #D3D3D3;
 }
 
-#ryhbjcgndt .gt_col_heading {
+#owciiotsgq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1292,7 +1638,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   overflow-x: hidden;
 }
 
-#ryhbjcgndt .gt_column_spanner_outer {
+#owciiotsgq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1304,15 +1650,15 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 4px;
 }
 
-#ryhbjcgndt .gt_column_spanner_outer:first-child {
+#owciiotsgq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ryhbjcgndt .gt_column_spanner_outer:last-child {
+#owciiotsgq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ryhbjcgndt .gt_column_spanner {
+#owciiotsgq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1324,11 +1670,11 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   width: 100%;
 }
 
-#ryhbjcgndt .gt_spanner_row {
+#owciiotsgq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ryhbjcgndt .gt_group_heading {
+#owciiotsgq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1354,7 +1700,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   text-align: left;
 }
 
-#ryhbjcgndt .gt_empty_group_heading {
+#owciiotsgq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1369,15 +1715,15 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   vertical-align: middle;
 }
 
-#ryhbjcgndt .gt_from_md > :first-child {
+#owciiotsgq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ryhbjcgndt .gt_from_md > :last-child {
+#owciiotsgq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ryhbjcgndt .gt_row {
+#owciiotsgq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1396,7 +1742,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   overflow-x: hidden;
 }
 
-#ryhbjcgndt .gt_stub {
+#owciiotsgq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1409,7 +1755,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#ryhbjcgndt .gt_stub_row_group {
+#owciiotsgq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1423,15 +1769,15 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   vertical-align: top;
 }
 
-#ryhbjcgndt .gt_row_group_first td {
+#owciiotsgq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ryhbjcgndt .gt_row_group_first th {
+#owciiotsgq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ryhbjcgndt .gt_summary_row {
+#owciiotsgq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1441,16 +1787,16 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#ryhbjcgndt .gt_first_summary_row {
+#owciiotsgq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ryhbjcgndt .gt_first_summary_row.thick {
+#owciiotsgq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ryhbjcgndt .gt_last_summary_row {
+#owciiotsgq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1460,7 +1806,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-bottom-color: #D3D3D3;
 }
 
-#ryhbjcgndt .gt_grand_summary_row {
+#owciiotsgq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1470,7 +1816,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#ryhbjcgndt .gt_first_grand_summary_row {
+#owciiotsgq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1480,7 +1826,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-top-color: #D3D3D3;
 }
 
-#ryhbjcgndt .gt_last_grand_summary_row_top {
+#owciiotsgq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1490,11 +1836,11 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-bottom-color: #D3D3D3;
 }
 
-#ryhbjcgndt .gt_striped {
+#owciiotsgq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ryhbjcgndt .gt_table_body {
+#owciiotsgq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1503,7 +1849,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-bottom-color: #D3D3D3;
 }
 
-#ryhbjcgndt .gt_footnotes {
+#owciiotsgq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1517,7 +1863,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-right-color: #D3D3D3;
 }
 
-#ryhbjcgndt .gt_footnote {
+#owciiotsgq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1526,7 +1872,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#ryhbjcgndt .gt_sourcenotes {
+#owciiotsgq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1540,7 +1886,7 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   border-right-color: #D3D3D3;
 }
 
-#ryhbjcgndt .gt_sourcenote {
+#owciiotsgq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1548,72 +1894,72 @@ Figura&nbsp;3.1: Distribuição de royalties e participações especiais per cap
   padding-right: 5px;
 }
 
-#ryhbjcgndt .gt_left {
+#owciiotsgq .gt_left {
   text-align: left;
 }
 
-#ryhbjcgndt .gt_center {
+#owciiotsgq .gt_center {
   text-align: center;
 }
 
-#ryhbjcgndt .gt_right {
+#owciiotsgq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ryhbjcgndt .gt_font_normal {
+#owciiotsgq .gt_font_normal {
   font-weight: normal;
 }
 
-#ryhbjcgndt .gt_font_bold {
+#owciiotsgq .gt_font_bold {
   font-weight: bold;
 }
 
-#ryhbjcgndt .gt_font_italic {
+#owciiotsgq .gt_font_italic {
   font-style: italic;
 }
 
-#ryhbjcgndt .gt_super {
+#owciiotsgq .gt_super {
   font-size: 65%;
 }
 
-#ryhbjcgndt .gt_footnote_marks {
+#owciiotsgq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ryhbjcgndt .gt_asterisk {
+#owciiotsgq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ryhbjcgndt .gt_indent_1 {
+#owciiotsgq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ryhbjcgndt .gt_indent_2 {
+#owciiotsgq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ryhbjcgndt .gt_indent_3 {
+#owciiotsgq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ryhbjcgndt .gt_indent_4 {
+#owciiotsgq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ryhbjcgndt .gt_indent_5 {
+#owciiotsgq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ryhbjcgndt .katex-display {
+#owciiotsgq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ryhbjcgndt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#owciiotsgq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1705,10 +2051,10 @@ N = 5,563<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_cap3_graus_ciclo</span><span class="op">(</span><span class="va">ciclo_petrodependencia</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Ver código</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">faz_fig_cap3_graus_ciclo</span><span class="op">(</span><span class="va">ciclo_petrodependencia</span><span class="op">)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Distribuição dos graus de petrodependência por ciclo político"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Distribuição dos graus de petrodependência por ciclo político"></a></p>
+<figure class="figure"><p><a href="03-petrodependencia_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Distribuição dos graus de petrodependência por ciclo político"><img src="03-petrodependencia_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" loading="lazy" width="915" alt="Distribuição dos graus de petrodependência por ciclo político"></a></p>
 <figcaption>Distribuição dos graus de petrodependência por ciclo político</figcaption></figure>
 </div>
 </div>

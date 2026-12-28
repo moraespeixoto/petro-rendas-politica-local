@@ -1,94 +1,402 @@
 # Competição e Sistema Partidário no Rio de Janeiro {#sec-competicao}
 
-```{r setup-numeros, include=FALSE}
+```{r setup-cap7, include=FALSE}
 source("R/00_numeros.R")
+source("R/figuras/00_util.R")
+source("R/figuras/20_fig_sistema_partidario.R")
+library(kableExtra)
+s7 <- dados_sistema_rj()
+n0 <- function(x) fmt(x, 0); n1 <- function(x) fmt(x, 1)
 ```
 
+Além de o estado ser domicílio eleitoral do maior fenômeno político da história das eleições do Brasil, o ex-presidente Jair Messias Bolsonaro, a política fluminense ganhou as páginas dos noticiários nacionais menos pelos atributos de celeiro de grandes nomes do que por escândalos policiais. A história política do estado se confunde com uma ficha corrida. Cinco governadores e ex-governadores foram presos entre 2016 e 2019[^presos] e um sexto perdeu o cargo por impeachment em 2021. Os desfechos judiciais dessas prisões foram diferentes, e entre eles há uma absolvição, anulações de condenação e de processos e um arquivamento. Cinco deputados estaduais tomaram posse presos em 2019, quatro de dentro do presídio e um em prisão domiciliar[^posse], e uma ex-deputada federal foi condenada pelo assassinato do marido, ocorrido durante o mandato[^flordelis]. Mais de uma dezena de políticos foram indiciados ou tiveram o caso remetido a outros órgãos pela comissão parlamentar de inquérito da Assembleia Legislativa (ALERJ) sobre as milícias, em 2008[^milicias]. Domingos Brazão, então conselheiro do Tribunal de Contas do Estado e ex-deputado estadual, e o seu irmão Chiquinho Brazão, ex-deputado federal, foram condenados em 2026 pelo Supremo Tribunal Federal como mandantes dos assassinatos da vereadora Marielle Franco e de Anderson Gomes, ocorridos em 2018[^brazao]. A mãe e a ex-mulher de um ex-capitão do BOPE apontado como chefe de milícia foram empregadas no gabinete de um dos filhos do ex-presidente na ALERJ, e a denúncia de desvio de salários nesse gabinete foi rejeitada pela Justiça em 2022[^adriano].
 
-O Estado do Rio de Janeiro ocupa uma posição singular no sistema político brasileiro: PT e PSDB, que organizaram as disputas presidenciais por mais de duas décadas e construíram bases sólidas em São Paulo e Minas Gerais, nunca conseguiram enraizar-se em terras fluminenses. O que preencheu esse espaço foram grupos regionais e famílias políticas que mudam de sigla sem perder seu eleitorado — um padrão que este capítulo documenta com os indicadores clássicos da ciência política comparada: número efetivo de partidos, volatilidade eleitoral e fragmentação parlamentar. O argumento central é que a petrodependência pode reforçar essa lógica na disputa pela prefeitura. O Capítulo 8 mostra que a eleição para prefeito tem menos concorrentes de peso nos municípios mais dependentes, e uma explicação possível é que os recursos do petróleo fortaleçam quem governa e desestimulem a entrada de adversários. Na eleição para vereador, a diferença varia de um ano para outro. O capítulo examina também a crise política de 2016–2018 — com dois governadores presos e o colapso fiscal do Estado — como expressão estadual do mesmo mecanismo que os capítulos anteriores documentaram no nível municipal.
+Nas oito eleições gerais de 1998 a 2026, o governo do Rio de Janeiro foi conquistado por cinco partidos, o PDT, o PSB, o PMDB, o PSC e o PL. O PT e o PSDB, que disputaram entre si a Presidência da República de 1994 a 2014, não elegeram governador no estado em nenhuma delas. O PSDB saiu da eleição de 1998 com a maior bancada da ALERJ, `r n0(numeros$c7_psdb_1998)` das 70 cadeiras, e quatro anos depois tinha `r n0(numeros$c7_psdb_2002)`. O partido de Bolsonaro na eleição de 2018 passou de `r n0(numeros$c7_psl_2014)` deputados estaduais em 2014 à maior bancada da casa naquele ano.
 
-*Este capítulo originou-se do artigo: [@peixoto_o_2022].*
+[^presos]: As prisões ocorreram entre novembro de 2016 e outubro de 2019, e os desfechos judiciais foram diferentes. Sérgio Cabral foi preso em 17 de novembro de 2016, na Operação Calicute, e ficou preso até dezembro de 2022. Em novembro de 2026 ele ainda não tinha condenação criminal definitiva nos processos da Lava Jato, que continuavam em fase de recurso [@ncnews2026cabral]. Anthony Garotinho foi preso pela primeira vez em novembro de 2016, na Operação Chequinho, e outras vezes até 2019. A condenação no caso Chequinho foi anulada em março de 2026 por decisão de Cristiano Zanin, do Supremo Tribunal Federal (STF), confirmada pela Segunda Turma em junho do mesmo ano [@sinfrerj2026garotinho]. Rosinha Garotinho foi presa em 22 de novembro de 2017 e em 2019, e os processos que embasaram as prisões foram anulados pela Justiça [@ndmais2026governadores]. Luiz Fernando Pezão foi preso em 29 de novembro de 2018, ainda no cargo, na Operação Boca de Lobo, e foi absolvido pelo Tribunal Regional Federal da 2ª Região em 2023 [@diariodorio2026governadores]. Moreira Franco foi preso em 21 de março de 2019. O STF anulou as decisões do juízo do Rio de Janeiro e remeteu o caso à Justiça Federal do Distrito Federal, que determinou o arquivamento da acusação [@ndmais2026governadores]. O sexto governador é Wilson Witzel, afastado pelo Superior Tribunal de Justiça (STJ) em agosto de 2020 e destituído por impeachment em abril de 2021, por 10 votos a 0 no Tribunal Especial Misto [@ndmais2026governadores].
 
-O capítulo anterior analisou Campos dos Goytacazes como um laboratório para entender a política petrolífera. Um dos seus achados mais reveladores foi que as disputas locais se organizam não em torno de partidos, mas em torno de **famílias** — Garotinho, Vianna, Barbosa/Diniz. Esse fenômeno não é particular a Campos: é um traço estrutural do sistema político fluminense. Para entendê-lo, é preciso olhar para o nível estadual.
+[^posse]: Os cinco haviam sido presos na Operação Furna da Onça. Em 21 de março de 2019, André Corrêa (DEM), Luiz Martins (PDT), Marcos Abrahão (Avante) e Marcus Vinicius Neskau (PTB) assinaram o livro de posse no presídio, e Chiquinho da Mangueira (PSC), em prisão domiciliar [@agenciabrasil2019posse]. A Justiça estadual suspendeu a posse em 8 de abril de 2019 [@tribunapr2019posse]. Os presos foram soltos depois que o plenário da ALERJ decidiu pela soltura, em 22 de outubro de 2019 [@temporeal2024correa]. Em 16 de dezembro de 2024, o Tribunal Regional Eleitoral do Rio de Janeiro (TRE-RJ) absolveu André Corrêa no caso Furna da Onça, por seis votos a um [@temporeal2024correa], e não se verificou se houve recurso. Para os outros quatro deputados, não foi localizada decisão final nas fontes consultadas em dezembro de 2026.
 
-## Por que o Rio de Janeiro é um caso privilegiado?
+[^flordelis]: Flordelis elegeu-se deputada federal em 2018 pelo PSD. A Câmara dos Deputados cassou o seu mandato em 11 de agosto de 2021, por 437 votos [@cnnbrasil2021flordelis]. Ela foi condenada pelo júri em 13 de novembro de 2022 a 50 anos e 28 dias de prisão pela morte do marido, Anderson do Carmo, ocorrida em 2019 [@agenciabrasil2022flordelis]. O STJ manteve a condenação em setembro de 2026 [@agenciabrasil2026flordelis].
 
-Uma das características que fazem do Estado do Rio de Janeiro um caso privilegiado de análise é a total fraqueza dos dois principais partidos políticos do Brasil pós-1988. PT e PSDB, que dominaram as disputas presidenciais entre 1994 e 2018 e construíram bases sólidas em São Paulo, Minas Gerais e Rio Grande do Sul, nunca foram capazes de enraizar-se no Rio de Janeiro — seja nas disputas para governador, seja na Assembleia Legislativa (ALERJ), seja nas prefeituras do interior.
+[^milicias]: O relatório final da CPI das Milícias indiciou 225 pessoas, das quais sete eram parlamentares [@alerj2008milicias, p. 261-262 e 274]. O indiciamento por CPI é um pedido de investigação e não equivale a condenação, e os desfechos judiciais desses casos não foram levantados. Os sete são o deputado estadual Natalino José Guimarães (ex-DEM), os vereadores do Rio de Janeiro Jerônimo Guimarães Filho, o Jerominho (PMDB), Josinaldo Francisco da Cruz, o Nadinho de Rio das Pedras (DEM), e André Ferreira da Silva, o Deco (PR), o vereador de São Gonçalo Geiso Pereira Turques, o Geiso do Castelo (PDT), e dois recém-eleitos para a Câmara do Rio de Janeiro, Carmen Glória Guinâncio Guimarães, a Carminha Jerominho (PT do B), e Cristiano Girão Matias (PMN). Entre os outros 218 indiciados está o ex-deputado estadual e ex-chefe da Polícia Civil Álvaro Lins (p. 274). Outros três políticos citados no relatório não foram indiciados, mas tiveram o caso remetido a outros órgãos. A comissão pediu o envio ao Ministério Público Eleitoral dos casos do vereador de Duque de Caxias Sebastião Ferreira da Silva, o Chiquinho Grandão (PTB), e do vereador eleito Elton Babu (PT), e encaminhou à Corregedoria o caso do deputado estadual Jorge Babu (PT) (p. 262 e 264).
 
-Essa ausência não criou um vácuo. No lugar dos grandes partidos nacionais, o sistema fluminense foi preenchido por **partidos de médio porte com fortes lideranças personalizadas**: o PDT de Brizola, o PMDB (hoje MDB) de Garotinho, o PSB, o PL e uma série de partidos que funcionam mais como veículos de candidatos individuais do que como organizações com identidade programática estável.
+[^brazao]: Em 25 de fevereiro de 2026, a Primeira Turma do STF condenou por unanimidade Domingos e Chiquinho Brazão a 76 anos e 3 meses de prisão cada um, por organização criminosa armada, pelos homicídios de Marielle Franco e Anderson Gomes e pela tentativa de homicídio de Fernanda Chaves. Domingos era conselheiro do Tribunal de Contas, e Chiquinho era vereador na época do crime e depois foi eleito deputado federal [@mpf2026brazao]. O trânsito em julgado foi declarado em julho de 2026, e as penas começaram a ser cumpridas [@cnnbrasil2026brazao]. A Câmara dos Deputados havia declarado a perda do mandato de Chiquinho em 24 de abril de 2025, por faltas às sessões, e não por causa do crime [@cnnbrasil2025brazao]. O relatório da CPI das Milícias, de 2008, já citava o então deputado estadual Domingos Brazão e o então vereador Chiquinho Brazão como influência política na área da milícia de Oswaldo Cruz, sem indiciá-los [@alerj2008milicias, p. 139].
 
-O resultado é um sistema altamente volátil — no qual os eleitores mudam de partido com frequência — e paradoxalmente estável nas *lideranças*, que migram de partido em partido sem perder suas bases eleitorais pessoais.
+[^adriano]: Raimunda Veras Magalhães e Danielle Mendonça da Costa, mãe e ex-mulher de Adriano da Nóbrega, foram empregadas no gabinete de Flávio Bolsonaro na ALERJ [@gazetadopovo2020adriano]. Adriano da Nóbrega foi morto em 9 de fevereiro de 2020, em Esplanada (BA), em operação conjunta das polícias da Bahia e do Rio de Janeiro [@agenciabrasil2020adriano]. A Secretaria da Segurança Pública da Bahia o apontava como chefe da milícia Escritório do Crime [@radioagencia2020adriano]. O Ministério Público do Rio de Janeiro sustentava que havia um esquema de desvio de salários no gabinete e que ele o integrava. As provas dessa investigação foram anuladas pelo STJ e pelo STF, e o Tribunal de Justiça do Rio de Janeiro rejeitou a denúncia contra Flávio Bolsonaro em 16 de maio de 2022, a pedido do próprio Ministério Público [@agenciabrasil2022rachadinhas]. O STF manteve o arquivamento em fevereiro de 2025 [@infomoney2025rachadinhas].
 
-A literatura sobre sistemas partidários tem enfatizado as dificuldades do enraizamento partidário na sociedade brasileira. A concepção clássica de Barry Ames e Scott Mainwaring diagnosticou um sistema com partidos fracos, descentralizados e indisciplinados. Pesquisas posteriores mostraram que o comportamento parlamentar federal é mais disciplinado do que parecia [@figueiredo_partidos_1995] — mas isso não elimina a heterogeneidade estadual. Cada estado tem seu próprio subsistema partidário, com lógicas que podem diferir significativamente do quadro nacional. O Estado do Rio de Janeiro é um dos exemplos mais extremos dessa lógica própria: o que organiza a política fluminense não são os partidos, mas grupos regionais, famílias e projetos pessoais.
+A literatura sobre o sistema partidário brasileiro discute há décadas a dificuldade dos partidos de criar vínculos duradouros com o eleitorado, com exigências maiores ou menores sobre a correspondência entre partidos e grupos sociais [@Lamounier_Meneguello_1986]. O Rio de Janeiro é um caso exigente para qualquer dessas abordagens, porque nele os partidos que governam mudam com frequência e as lideranças mudam de partido. Este capítulo segue o caminho do estudo de @Schmitt_1997 sobre o estado, publicado na coletânea organizada por @Lima_1997, e do trabalho de @Alkmim_2018_a sobre a geografia do voto fluminense. @rodrigues_realinhamentos_2020 tratou do mesmo objeto pelos partidos dos governadores, dos senadores e das bancadas eleitas entre 1982 e 2018, e descreveu o período como uma sequência de realinhamentos partidários (p. 332).
 
-## O contexto histórico-político do Rio de Janeiro
+O capítulo descreve as disputas que tiveram o estado como circunscrição entre 1998 e 2026 com os indicadores usuais da ciência política para sistemas partidários, que são a volatilidade eleitoral, o número efetivo de partidos, a desproporcionalidade e a fragmentação parlamentar [ver @Nicolau_1997]. Antes deles vêm os indicadores de participação, que são o comparecimento, os votos em branco e os votos nulos. Os dados são os resultados oficiais do Tribunal Superior Eleitoral (TSE) para o primeiro turno de cada eleição. O capítulo não estima nenhum modelo, e os indicadores estaduais não testam se a renda do petróleo altera a competição entre partidos. Eles descrevem o sistema político em que estão os municípios estudados nos outros capítulos.
 
-Para entender o sistema partidário fluminense atual, é necessário situar historicamente suas especificidades. Após a traumática transferência da Capital para Brasília (1960) e a fusão do estado da Guanabara com o estado do Rio de Janeiro em 1975, o Rio viveu décadas de declínio político e econômico relativo. Pesquisadores constataram uma queda abrupta da participação fluminense no Governo Federal a partir do Regime Militar [@Amorim_Santos_2013].
+Três resultados organizam a descrição. A volatilidade é muito maior nas eleições majoritárias do que nas proporcionais, pois variou de `r n1(numeros$c7_vol_gov[1])` a `r n1(numeros$c7_vol_gov[2])` na disputa para governador e de `r n1(numeros$c7_vol_depest[1])` a `r n1(numeros$c7_vol_depest[2])` na de deputado estadual, numa escala de 0 a 100. O número efetivo de partidos na eleição para a ALERJ dobrou entre 1998 e 2018 e voltou em 2026 ao valor inicial. Na comparação com as outras assembleias, o Rio de Janeiro tinha em 2002 a quarta maior volatilidade do país, aproximou-se da mediana nas eleições seguintes e teve em 2026 a menor entre `r n0(numeros$c7_uf_vol_n_2026)` unidades. Nos indicadores que o capítulo compara com as outras unidades da federação, que são a volatilidade, o número efetivo de partidos em cadeiras, a fragmentação e a presença do PT e do PSDB, o movimento do Rio de Janeiro até 2018 acompanha o das outras assembleias, embora tenha sido mais acentuado na fragmentação daquele ano, e a explicação defendida aqui está fora do sistema partidário, na queda da receita do petróleo e na prisão das lideranças do grupo que governava.
 
-Na década de 1980 e início dos anos 1990, o estado era uma das piores unidades da federação em desempenho econômico, com alto desemprego e violência crescente. A política estadual foi dominada pelos governos PDT de Leonel Brizola (1983–1987; 1991–1994), que construíram uma base eleitoral personalista sem conseguir institucionalizar o partido como força organizadora estável.
+A primeira seção situa o capítulo na literatura sobre os subsistemas partidários estaduais, e a segunda apresenta o contexto político e econômico do estado. Seguem-se a participação eleitoral, a volatilidade, o número efetivo de partidos, a desproporcionalidade entre votos e cadeiras, a composição da ALERJ e a comparação com os outros estados. As duas últimas seções tratam da crise de 2016 a 2018 e da competição nos municípios petrodependentes.
 
-A partir dos anos 2000, o estado passou por uma **virada fiscal impulsionada diretamente pelas receitas de petróleo**. O início da produção em larga escala na Bacia de Campos e, posteriormente, no pré-sal transformou as contas públicas estaduais e de vários municípios — mas sem necessariamente fortalecer as instituições políticas.
+*Este capítulo originou-se do estudo publicado em @peixoto_o_2022. Os indicadores foram recalculados com os dados abertos do TSE, e a série, que no estudo ia até 2018, foi estendida até 2026.*
 
-> *"A organização federativa, nas suas dimensões legal, fiscal e militar, fizeram dos estados as unidades básicas da política brasileira. A oficialização dessas condições e sua transformação em política, chamada de política dos governadores, foi feita por Campos Sales, que preferia chamá-la de política dos estados."* [@Soares_2001, p. 13]
+## Pressupostos teóricos: as unidades subnacionais no sistema partidário brasileiro
 
-A herança da Primeira República — em que o poder econômico dos estados condicionava o sistema político nacional [@Carvalho_2001] — ressoa na política fluminense contemporânea: o acesso a recursos (petrorendas, cargos, contratos) substitui a identidade partidária como moeda de organização política.
+Desde a reabertura política, na passagem da década de 1970 para a de 1980, a ciência política brasileira acompanhou a reorganização dos partidos com uma produção extensa sobre o sistema partidário. Rever essa literatura não é objetivo deste capítulo[^revisoes]. Esta seção situa no campo teórico as análises que vêm a seguir e sustenta que os subsistemas estaduais são necessários para compreender o sistema partidário nacional.
 
-## Indicadores de competição eleitoral
+[^revisoes]: Sobre o sistema partidário de 1946 a 1964, ver @Lamounier_Kinzo_1978. Sobre a produção a partir da década de 1980, ver @Lima_Schimitt_NIcolau_1992, e sobre a da década de 1990, @Lima_1999. Um panorama atualizado dessa produção está em @Braga_2013.
 
-Este capítulo mobiliza quatro indicadores clássicos da ciência política comparada para medir a estrutura da competição. O Número Efetivo de Partidos (NEP) captura quantos partidos efetivamente disputam, ponderando pelo tamanho de cada um — um NEP de 2 indica disputa bipolar, enquanto um NEP de 5 indica cinco partidos com força real. A volatilidade eleitoral, calculada pelo índice de Pedersen, mede a transferência de votos entre partidos de uma eleição para a seguinte: alta volatilidade significa eleitorado que muda de partido com frequência, o que no Rio de Janeiro coincide com a mudança de partido de seus líderes pessoais. A fragmentação parlamentar, medida pelo índice de Rae, avalia a concentração de cadeiras na Assembleia Legislativa — valores próximos a 1 indicam muitos partidos com representação sem maioria clara. Por fim, o índice de desproporcionalidade de Gallagher mede o quanto o sistema eleitoral distorce votos em cadeiras, evidenciando sobre-representações sistemáticas de partidos maiores em sistemas majoritários.
+A divisão dos poderes políticos entre o centro e as unidades é uma questão que remonta à Constituinte de 1823, com o debate entre federalistas e centralizadores, e se confunde com as próprias concepções de liberdade e de interesse nacional [@Coser_2008; @Coser_2011]. No Império os poderes das províncias variaram conforme as configurações ministeriais, e na Primeira República as lideranças políticas estaduais tiveram talvez a sua maior expansão de poder econômico, político e militar [@Carvalho_2001; @Carvalho_2019]. O mesmo período ficou marcado no imaginário político brasileiro como o das fraudes eleitorais [@Leal_1976] e de partidos que não eram considerados como tais por serem descentralizados, descoordenados e dominados pelas oligarquias.
 
-## Principais achados
+> A organização federativa, nas suas dimensões legal, fiscal e militar, fizeram dos estados as unidades básicas da política brasileira. A oficialização dessas condições e sua transformação em política, chamada de política dos governadores, foi feita por Campos Sales, que preferia chamá-la de política dos estados. [@Soares_2001, p. 13]
 
-A análise das disputas partidárias no Estado do Rio de Janeiro nos últimos 20 anos revela um sistema com características singulares no cenário nacional. Os achados podem ser organizados em torno de quatro padrões:
+A imagem corrente da política estadual tem raízes nessas concepções sobre a Primeira República, embora pesquisas mais recentes sobre a competição eleitoral e as práticas consensuais do período indiquem que a historiografia construiu um estereótipo [@Ricci_Zulini_2015]. Um elemento dessas análises se repete de um período a outro. A descentralização partidária é tratada como sinal de que o sistema político brasileiro não se nacionalizou, e o poder das lideranças partidárias nos estados é contraposto a um modelo de organização coordenada de cima para baixo. Os partidos da República de 1946 a 1964 foram criticados quanto à institucionalização pelo mesmo caráter descentralizado.
 
-**1. Fraqueza estrutural dos partidos nacionais**
+Não havia consenso na literatura sobre os partidos de 1946 a 1964, e o sistema que surgiu com a abertura, ainda no fim da ditadura militar, também divide os analistas. Uma das concepções mais pessimistas foi inaugurada pelos brasilianistas Barry Ames [@Ames_1995; @Ames_2003] e Scott Mainwaring [@Mainwaring_1993], que diagnosticaram um sistema de partidos fracos, descentralizados e indisciplinados no Congresso. Apoiados no modelo da conexão eleitoral, construído para o sistema dos Estados Unidos [@Mayhew_1974], os dois autores responsabilizaram a lista aberta por essa força centrífuga, que seria um dos principais problemas para a governabilidade no Brasil. Os subsistemas estaduais entram nesse argumento como exemplos de indisciplina e de falta de coesão. Para @Mainwaring_1993, os partidos brasileiros dos dois períodos democráticos não ofereceram base estável de sustentação aos presidentes e toleraram dissidências estaduais e defecções individuais por não conseguirem impor uma disciplina centralizada, e os estudos sobre o regime de 1945 a 1964 já registravam a autonomia das organizações estaduais diante do Estado e das direções partidárias nacionais.
 
-PT e PSDB, que estruturaram a competição presidencial por mais de duas décadas, nunca construíram raízes no Rio de Janeiro. A ausência é explicável historicamente: quando PT e PSDB se fortaleciam no Sudeste (anos 1980–1990), o Rio de Janeiro vivia sob a hegemonia do PDT de Brizola — que ocupou o espaço de centro-esquerda que o PT ocupou em outros estados. O PSDB, de base paulista e mineira, nunca conseguiu se diferenciar suficientemente do PMDB fluminense para criar uma identidade própria no estado.
+Essa literatura deu origem, no Brasil, a uma linhagem de estudos de geografia eleitoral, ainda que os prognósticos dos analistas não sigam um padrão único. A obra de @Carvalho_2003 é exemplo da influência teórica e metodológica dos trabalhos de Ames [@Ames_1995; @Ames_2003]. Ela trouxe inovações analíticas para compreender o componente espacial das eleições e as suas implicações para o comportamento parlamentar, na concepção dos próprios deputados federais, e foi seguida por análises de emendas orçamentárias e de projetos de lei [@Correa_2011; @Correa_2016].
 
-**2. Alta volatilidade eleitoral**
+No mesmo campo, mas com conclusões opostas, outros estudos investigaram os padrões espaciais das votações dos partidos e dos candidatos e chegaram a resultados sobre o comportamento parlamentar e sobre a coordenação que os partidos exercem na competição entre eles e dentro de cada um [@Silva_2013; @Avelino_Biderman_Silva_2011; @Avelino_Biderman_Silva_2016]. Esses avanços importam para este capítulo porque tratam o subsistema estadual como uma arena de disputa com regularidades próprias e com consequências no plano nacional. O distrito eleitoral estadual volta à análise como dimensão da política nacional, sem o caráter desagregador que lhe era atribuído, e os padrões das disputas nos estados e dentro dos partidos passam a ser lidos como evidência de coordenação e de poder partidário.
 
-O eleitorado fluminense é notavelmente instável. A volatilidade eleitoral entre eleições consecutivas está entre as mais altas do Brasil — o que reflete tanto a debilidade do enraizamento partidário quanto a lógica personalista do sistema: quando o líder muda de partido, seu eleitorado o segue.
+@Kinzo_2004, embora discorde da concepção pessimista baseada na conexão eleitoral, expõe a complexidade do caso brasileiro, que depois de 1988 avançou nas dimensões de inclusão e de contestação pública, formuladas por Dahl, ao mesmo tempo que manteve partidos de baixa institucionalização. Em outro artigo, sobre os partidos no eleitorado, a autora deixa clara essa posição.
 
-**3. Fragmentação parlamentar intensa**
+> Embora as estratégias utilizadas pelos políticos e seus respectivos partidos no sentido de aumentar seus ganhos nesse contexto de disputa tenham sido bem-sucedidas, as consequências para o eleitorado estão longe de ser positivas. Os eleitores apresentam dificuldade de identificar os partidos como atores políticos distintos, isto é, como entidades que estruturam a escolha eleitoral e criam identidades. [@Kinzo_2005, p. 76]
 
-O número efetivo de partidos nas disputas para a ALERJ é alto, com muitos partidos de médio porte competindo por cadeiras. O resultado são legislativos muito fragmentados, nos quais maiorias dependem de grandes coalinhamentos inter-partidários e o poder de agenda se concentra no executivo.
+As características do sistema eleitoral brasileiro e as suas consequências para o sistema partidário foram examinadas por uma literatura extensa [@Tavares_1994; @Nicolau_2000; @Nicolau_1996; @Nicolau_2006; @LimaJr_1991]. Em maior ou menor grau, ela responsabilizou a combinação das regras eleitorais pelo número elevado de partidos em disputa. Entre essas regras estavam a possibilidade de partidos com registro provisório lançarem candidatos, a lista aberta, as coligações, a alta magnitude dos distritos, os recursos públicos destinados aos partidos, o horário eleitoral gratuito, a migração partidária e a exclusão dos votos em branco do quociente eleitoral. O desenho institucional incentivava a multiplicação de legendas e, por consequência, dificultava a criação de laços entre partidos e eleitores. Esse diagnóstico interessa a este capítulo por duas razões, pois trata da ligação entre partidos e eleitores e envolve aspectos institucionais que variam de um estado para outro, como a magnitude dos distritos.
 
-**4. Polarização por grupos, não por ideologia**
+Uma abordagem alternativa recusa o caráter exclusivamente negativo do personalismo para a consolidação do sistema partidário. @Speck_2018 trata o voto pessoal como uma característica presente mesmo nos sistemas políticos de forte partidarização e lembra que a história da representação política começou com a seleção de pessoas e só depois incorporou os partidos. A escolha de pessoas seria, portanto, um traço universal dos sistemas eleitorais, ao passo que a escolha de partidos varia muito de um sistema para outro. Nessa abordagem, personalismo e fraqueza dos partidos não se contrapõem.
 
-O espectro político fluminense foi historicamente organizado não pela clivagem esquerda-direita (como no plano nacional), mas por dinâmicas de grupos regionais e famílias políticas. O Capítulo 6 documentou este padrão em Campos dos Goytacazes; ele se repete, com variações, em todo o estado.
+Em análises voltadas à estrutura interna dos partidos, @Braga_Bourdoukan_2010 identificaram variação no grau de centralização e de descentralização política, o que recoloca a importância de investigar os partidos nas suas expressões administrativas. Essa variação das estruturas organizacionais indica que as seções estaduais trazem informação útil para compreender o quadro partidário nacional.
 
-## A crise política do Estado (2016–2018)
+A relação entre o Executivo e o Legislativo também foi revista. @figueiredo_partidos_1995 mostraram que os deputados federais se comportavam de forma disciplinada em relação aos seus partidos, o inverso do que previa a teoria da conexão eleitoral, e essa descoberta mudou o rumo da pesquisa sobre o comportamento parlamentar no Brasil. Nessa dimensão a governabilidade não estava ameaçada, e logo surgiram análises que separaram a arena eleitoral da arena parlamentar [@Pereira_Mueller_2003].
 
-O Rio de Janeiro vivenciou entre 2016 e 2018 uma das piores crises políticas de uma unidade federativa brasileira na história recente. O estado chegou à situação de não conseguir pagar salários de servidores públicos, custeando o mais básico com empréstimos emergenciais. A Operação Lava Jato e investigações conexas resultaram na prisão do governador Sérgio Cabral (2016) e de seu sucessor Luiz Fernando Pezão (2018) — dois governadores presos consecutivos, um feito sem precedente na república brasileira. A crise fiscal não foi apenas produto de má gestão, embora essa componente não possa ser descartada: foi impulsionada diretamente pela queda das transferências de petróleo a partir de 2014, que desarticulou um modelo de finanças públicas construído sobre receitas estruturalmente voláteis.
+As consequências atribuídas à conexão eleitoral, que eram o comportamento parlamentar indisciplinado, centrífugo e imprevisível, tornaram-se difíceis de sustentar, mas as causas apontadas, que eram as regras eleitorais, continuaram no centro do debate público, como atestam as sucessivas reformas políticas. As assembleias estaduais, ainda assim, eram vistas como reprodução farsesca do Congresso Nacional ou como lugar de clientelismo e de patronagem, dada a concentração de poderes no Executivo estadual [@Abrucio_1994]. O poder dos governadores e as configurações das assembleias foram analisados, com métodos comparados e estudos de caso, na coletânea organizada por @FSantos__2001_a, e um dos seus principais achados foi a variação dos diagnósticos conforme a organização de poderes de cada casa legislativa.
 
-## A dimensão fluminense da petrodependência
+Apesar das formas pejorativas de tratar os sistemas subnacionais, os resultados das pesquisas na arena eleitoral e na parlamentar indicam que os casos estaduais são unidades de análise necessárias para compreender o sistema partidário nacional. Essa foi uma das razões que levaram @Lima_1997 a organizar um trabalho dedicado aos subsistemas estaduais, obra que orienta teórica e metodologicamente este capítulo.
 
-A crise política e fiscal do Estado do Rio de Janeiro entre 2016 e 2018 é a expressão estadual do mesmo fenômeno que este livro analisa para os municípios: a **petrodependência**.
+## Contexto político e econômico do estado
 
-O governo Sérgio Cabral expandiu gastos — infraestrutura, Copa do Mundo, Olimpíadas — custeando com receitas de royalties que não eram estruturalmente sustentáveis. Quando os preços do petróleo caíram e as transferências de royalties diminuíram, o estado não tinha base fiscal alternativa para honrar seus compromissos.
+A transferência da capital para Brasília, em 1960, e a fusão do estado da Guanabara com o do Rio de Janeiro, em 1975, estão na origem de um debate sobre o declínio político e econômico fluminense que chega às análises da crise recente. @Amorim_Santos_2013 constataram uma queda abrupta da participação do estado no governo federal a partir do regime militar, medida principalmente pela presença nos ministérios. Descontada a transferência da capital, os autores atribuem essa queda ao esforço bem-sucedido do regime para enfraquecer politicamente a antiga capital e, de 1985 em diante, à disputa política interna do estado e às ambições eleitorais das suas lideranças.
 
-O mecanismo é idêntico ao identificado nos municípios: abundância de royalties → expansão fiscal além da capacidade estrutural → crise quando os royalties caem → contágio político (escândalos, prisões, perda de legitimidade). A diferença é apenas de escala: no município, perde-se o Cheque Cidadão; no estado, perde-se o salário dos servidores públicos.
+Na economia, a participação da Guanabara e do antigo estado do Rio de Janeiro no produto nacional já caía antes da mudança da capital, e o tema entrou no debate público por estratégia do governador Carlos Lacerda (1960-1965), segundo @Vieira_2016. Nas décadas de 1980 e 1990 o estado esteve entre as unidades da federação de pior desempenho econômico, com desemprego elevado [@Alkmim_2018_a]. O governo de Marcello Alencar (1995-1998), do PSDB, aproximou-se da política do governo Fernando Henrique Cardoso e privatizou empresas estaduais, entre elas o banco estadual, a companhia de eletricidade e o metrô [@rodrigues_realinhamentos_2020, p. 341].
 
-## Petrodependência e competição eleitoral
+A série deste capítulo começa em 1998, quando Anthony Garotinho, do PDT, venceu no segundo turno com uma coligação dos partidos de esquerda. Em 2002 a eleita foi Rosinha Garotinho, do PSB, no primeiro turno. Até ali nenhum governador em exercício havia conseguido eleger o candidato que apoiava, regularidade que Schmitt tinha apontado em 1997 e que se manteve até 2002 [@rodrigues_realinhamentos_2020, p. 344]. Ela se interrompeu quando o grupo de Garotinho se filiou ao PMDB, em 2003, e apoiou Sérgio Cabral, eleito em 2006 no segundo turno e reeleito em 2010 no primeiro. Luiz Fernando Pezão, vice de Cabral, venceu em 2014 no segundo turno, e o PMDB completou três mandatos seguidos no governo.
 
-A questão central para os objetivos deste livro é: **a dependência de royalties afeta a competição eleitoral nos municípios fluminenses?**
+A recuperação econômica veio no segundo governo Lula, com as descobertas do pré-sal. Com o petróleo vieram os royalties, os projetos da indústria naval e da petroquímica e a construção de portos ligados à atividade extrativa. Pela primeira vez no período democrático, o governo do estado, a prefeitura da capital e o governo federal estiveram politicamente alinhados, e o PMDB presidia também a ALERJ. Esse alinhamento sustentou a organização dos Jogos Pan-Americanos, da Copa do Mundo e das Olimpíadas e uma política de segurança financiada em parte com recursos federais, as Unidades de Polícia Pacificadora [@Gomes_Burlamaqui_2016]. As UPPs exemplificam o apogeu e o declínio dessa aliança, porque nos primeiros anos os indicadores de violência caíram, territórios foram retomados e chefes do tráfico foram presos. Quando a crise econômica atingiu o país, o estado deixou de pagar em dia a folha do funcionalismo, inclusive a dos policiais militares, e ficou claro que as suas políticas dependiam do apoio federal e de uma receita que não se manteve.
 
-A hipótese teórica é que sim — e na direção de redução da competição. Royalties ampliam os recursos do incumbente. O Capítulo 5 mostrou que, nos municípios petrodependentes, os prefeitos tentam mais a reeleição (chances `r pct_aumento(numeros$reel_tenta_or)` maiores de concorrer); entre os que tentam, a vantagem na urna é de `r pct_aumento(numeros$reel_vence_or)`, com intervalo que inclui a ausência de efeito. Se o titular tem vantagem, potenciais desafiantes podem fazer cálculos racionais e desistir de entrar na disputa, reduzindo o número efetivo de partidos competitivos e, por consequência, diminuindo a pressão de accountability sobre o governante. Se esse mecanismo opera, ele cria um círculo vicioso, porque um prefeito com menos adversários tem menos pressão para converter os royalties em resultados para a população. Isso ajudaria a explicar o paradoxo do Capítulo 2, em que os royalties chegam e o bem-estar pouco melhora. O Capítulo 8 compara a competição entre municípios em sete eleições. A disputa para prefeito é menor nos petrodependentes em todas elas, mas a comparação não testa o mecanismo nem a sua consequência para a prestação de contas.
+As três eleições seguintes foram vencidas por candidatos de fora do grupo que havia governado. Wilson Witzel, do PSC, elegeu-se em 2018 no segundo turno, depois de associar a sua campanha à de Jair Bolsonaro [@rodrigues_realinhamentos_2020, p. 349]. Cláudio Castro, vice de Witzel que assumiu o governo com o afastamento do titular, elegeu-se em 2022 pelo PL no primeiro turno. Em 2026 o eleito foi Douglas Ruas, também do PL e também no primeiro turno, com Eduardo Paes, do PSD, em segundo lugar. Na eleição presidencial, o candidato da extrema direita teve mais da metade dos votos válidos do estado no primeiro turno de 2018, de 2022 e de 2026.
 
-## Rentismo político e accountability
+## Participação eleitoral
 
-Na literatura sobre a maldição dos recursos, o petróleo enfraquece a prestação de contas porque o governo que vive dele cobra menos imposto, e a população, menos tributada, exige menos [@ross2001]. A relação foi encontrada entre países e é contestada por outros autores, como se viu na @sec-cap2-teoria.
+No Brasil, a participação eleitoral cresceu ao longo do século XX, de 3,3% da população na Primeira República para 51,6% em 1998, com a expansão contínua do eleitorado e a volta do voto do analfabeto na década de 1980 [@WGS_2003; @Carvalho_2001]. Esta seção examina, para o Rio de Janeiro, o comparecimento e as duas formas de voto que não escolhem candidato, o branco e o nulo.
 
-No Brasil, a conexão é indireta: o prefeito petrodependente não deixa de depender dos votos, mas pode enfrentar menos adversários de peso, e a pressão para converter recursos em resultados tende a ser menor. Campos dos Goytacazes, no pico da bonança, era ao mesmo tempo o município mais rico de royalties e um dos que menos melhorava seus indicadores sociais. Não é coincidência.
+### Comparecimento
+
+A pergunta sobre por que as pessoas votam precede, nas teorias do voto, a pergunta sobre em quem elas votam [@Blais_2007]. Os fatores que levam alguém a comparecer costumam ser separados em institucionais, como o sistema eleitoral e o número de cadeiras em disputa, contextuais, como o grau de incerteza do resultado, e individuais, como o engajamento e a percepção de que o voto não altera o resultado. A abstenção tem ainda causas que não são políticas, como lembra @Alkmim_2018_a.
+
+> Na verdade, a abstenção apresenta diversos outros motivos que não a insatisfação eleitoral, como a migração sem a atualização do título, fazendo com que o eleitor não faça o trajeto de retorno ao seu colégio eleitoral no dia da votação; ou o próprio perfil etário da população em determinada área, podendo a abstenção ser maior onde é maior a proporção de idosos. [@Alkmim_2018_a, p. 23]
+
+A @fig-cap7-comparecimento apresenta o comparecimento no primeiro turno de cada eleição geral, de 1998 a 2026, como percentual dos eleitores aptos. Cada ponto é um município, a caixa vai do primeiro ao terceiro quartil dos municípios e o losango marca o comparecimento do estado inteiro, de modo que a figura permite comparar as eleições entre si e, em cada uma, o estado com os seus municípios.
+
+```{r}
+#| label: fig-cap7-comparecimento
+#| fig-cap: "Comparecimento eleitoral nos municípios fluminenses, eleições gerais, 1998–2026"
+#| fig-width: 6.3
+#| fig-height: 3.9
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_comparecimento_rj(s7)
+```
+
+O comparecimento do estado caiu de `r n1(numeros$c7_comp_2002)`% em 2002 para `r n1(numeros$c7_comp_2018)`% em 2018, o menor valor da série, e ficou em `r n1(numeros$c7_comp_2026)`% em 2026. A queda ocorreu em quase todos os municípios, pois a caixa inteira se desloca para baixo a cada eleição entre 2006 e 2018, e ocorreu enquanto o cadastro eleitoral era revisto com a biometria. Depois de 2018 a maior parte dos municípios recuperou parte do comparecimento, mas o valor do estado quase não se alterou, porque a capital, que concentra a maior parcela do eleitorado, esteve em 2026 entre os municípios de menor comparecimento. Naquele ano os municípios variaram de `r n1(numeros$c7_comp_min_2026)`% a `r n1(numeros$c7_comp_max_2026)`%.
+
+A abstenção do segundo turno foi maior que a do primeiro em todas as eleições até 2018, e menor em 2022 e em 2026. Em 2026, ela passou de `r n1(numeros$c7_abst_pres_2026_1)`% no primeiro turno para `r n1(numeros$c7_abst_pres_2026_2)`% no segundo. Duas hipóteses explicariam a abstenção maior do segundo turno até 2018, a de que o eleitor cujo candidato foi eliminado tem menos motivo para voltar à urna e a de que o eleitor mobilizado no primeiro turno por candidatos a deputado deixa de ser procurado pelos partidos. Nenhuma delas explica a inversão das duas últimas eleições, e o teste de ambas pede um desenho de pesquisa que este capítulo não tem.
+
+A @fig-cap7-mapa-comparecimento distribui o mesmo indicador no território, com um mapa por eleição e as mesmas classes de comparecimento em todos eles, o que permite acompanhar cada município ao longo do tempo.
+
+```{r}
+#| label: fig-cap7-mapa-comparecimento
+#| fig-cap: "Comparecimento eleitoral por município do Rio de Janeiro, 1998–2026"
+#| fig-width: 6.3
+#| fig-height: 5.3
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_mapa_comparecimento_rj(s7)
+```
+
+Os mapas de 2002 e de 2006 são os mais escuros, com a maior parte do estado acima de 80% de comparecimento, e o de 2018 é o mais claro, com muitos municípios nas duas classes mais baixas. A queda não se concentrou em uma região. Em 1998 o comparecimento mais baixo estava em municípios do Norte e do Noroeste Fluminense e do litoral, e em 2018 os municípios das classes mais baixas estavam espalhados do sul ao norte do estado. Em 2022 e em 2026 a recuperação parcial aparece no interior, e não na capital.
+
+### Votos em branco
+
+O eleitor que vota em branco ou anula o voto arca com o custo de comparecer e não escolhe ninguém, embora a penalidade para quem falta seja mais burocrática do que financeira. Desde a Lei nº 9.504, de 1997, o voto em branco não entra no cálculo da distribuição de cadeiras entre os partidos. Com a urna eletrônica, que tem uma tecla própria para o voto em branco, o percentual desses votos nas eleições presidenciais caiu de forma brusca no país e depois se estabilizou em torno de 5% [@Nicolau_2018].
+
+A @fig-cap7-brancos mostra o percentual de votos em branco no estado, em um painel para cada cargo, de 1998 a 2026. O denominador são os votos possíveis, que equivalem ao comparecimento e são contados em dobro para o Senado nas eleições em que cada eleitor escolheu dois senadores (2002, 2010, 2018 e 2026).
+
+```{r}
+#| label: fig-cap7-brancos
+#| fig-cap: "Votos em branco por cargo, Rio de Janeiro, 1998–2026"
+#| fig-width: 6.3
+#| fig-height: 4.1
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_brancos_rj(s7)
+```
+
+O cargo de presidente tem o menor percentual de votos em branco em todas as eleições, `r n1(numeros$c7_br_pres_2026)`% em 2026, e o de senador tem o maior em quase todas, `r n1(numeros$c7_br_sen_2026)`% no mesmo ano. Governador e deputados ficam entre os dois. Nos cinco cargos o percentual caiu de 1998 para 2002 e voltou a subir nas eleições seguintes. Para deputado federal ele foi de `r n1(numeros$c7_br_depfed_2002)`% em 2002 a `r n1(numeros$c7_br_depfed_2014)`% em 2014 e recuou a `r n1(numeros$c7_br_depfed_2026)`% em 2026, e os cargos de presidente e de deputado estadual seguiram o mesmo percurso, com o máximo em 2014. Para governador o percentual ficou entre `r n1(numeros$c7_br_gov_1022[1])`% e `r n1(numeros$c7_br_gov_1022[2])`% de 2010 a 2022. No Senado a série não alterna de forma regular entre as eleições de uma vaga e as de duas, quando o denominador conta os dois votos de cada eleitor.
+
+A @fig-cap7-mapa-brancos apresenta os votos em branco para governador por município, em percentual do comparecimento, com as mesmas classes nas oito eleições.
+
+```{r}
+#| label: fig-cap7-mapa-brancos
+#| fig-cap: "Votos em branco para governador por município do Rio de Janeiro, 1998–2026"
+#| fig-width: 6.3
+#| fig-height: 5.3
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_mapa_brancos_rj(s7)
+```
+
+O mapa de 2002 é o mais claro, com quase todos os municípios abaixo de 4%. O de 2010 é o mais escuro, com `r n0(numeros$c7_br8_n_2010)` municípios acima de `r n0(numeros$c7_br_corte)`%, dos quais `r n0(numeros$c7_br8_norte_2010)` no Norte e `r n0(numeros$c7_br8_noroeste_2010)` no Noroeste Fluminense, além de Angra dos Reis, Nova Friburgo, Petrópolis e Teresópolis. Os municípios de percentual mais alto mudam de uma eleição para outra. Em 2014 eles estavam na Costa Verde, na Região Serrana e no Norte Fluminense, e em 2022 no Médio Paraíba e em Três Rios. O voto em branco para governador acompanha, portanto, a eleição de cada ano mais do que uma característica fixa de alguma região.
+
+### Votos nulos
+
+Para anular o voto, o eleitor digita um número que não corresponde a nenhum partido ou candidato e confirma. Por isso o resultado agregado não distingue a intenção de anular do erro ao digitar. As duas coisas ocorrem, pois a correlação entre analfabetismo e proporção de votos nulos é indício de erro, e em toda eleição circulam campanhas de desinformação segundo as quais uma maioria de votos nulos anularia o pleito, afirmação que confunde o voto nulo do eleitor com o voto anulado pela Justiça Eleitoral.
+
+Essa segunda categoria muda a interpretação dos dados. O total de nulos divulgado pelo TSE soma os votos que o eleitor anulou na urna e os votos dados a candidatos cuja candidatura a Justiça Eleitoral depois invalidou. A fonte só separa os dois tipos a partir de 2022. O pico de nulos para o Senado em 2022 se deve a uma candidatura anulada, e os nulos para governador em 2026 incluem os votos dados a Anthony Garotinho, concentrados em Campos dos Goytacazes e no Norte Fluminense. Nos dois casos o eleitor escolheu um candidato, e o voto aparece como nulo por decisão posterior.
+
+A @fig-cap7-nulos mostra o percentual de votos nulos por cargo, de 1998 a 2026, sobre os votos possíveis. A linha inclui os votos anulados pela Justiça Eleitoral, e o círculo vazado, disponível para 2022 e 2026, marca apenas os votos nulos digitados na urna.
+
+```{r}
+#| label: fig-cap7-nulos
+#| fig-cap: "Votos nulos por cargo, Rio de Janeiro, 1998–2026"
+#| fig-width: 6.3
+#| fig-height: 4.1
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_nulos_rj(s7)
+```
+
+Os votos nulos para governador subiram de `r n1(numeros$c7_nu_gov_2002)`% em 2002 para `r n1(numeros$c7_nu_gov_2018)`% em 2018, e os de deputado estadual, de `r n1(numeros$c7_nu_depest_2002)`% para `r n1(numeros$c7_nu_depest_2018)`% no mesmo intervalo. A alta foi contínua para governador e para os dois cargos de deputado, e o cargo de presidente teve os menores percentuais desde 2010. Depois de 2018 os nulos ficaram abaixo do nível daquele ano em todos os cargos, com exceção do Senado em 2022.
+
+A separação entre os dois tipos de voto nulo altera os dois valores mais altos do período recente. No Senado, os nulos de 2022 foram `r n1(numeros$c7_nu_sen_2022)`% dos votos possíveis, e os digitados na urna, `r n1(numeros$c7_nu_sen_2022_dig)`%. Para governador em 2026, o total foi de `r n1(numeros$c7_nu_gov_2026)`% e os digitados, `r n1(numeros$c7_nu_gov_2026_dig)`%. Medido só pelo voto que o eleitor anulou, o percentual de nulos de 2022 e de 2026 está abaixo do de 2018 nos cinco cargos, embora para 2018 e para os anos anteriores não seja possível saber quanto do total vinha de votos anulados.
+
+A @fig-cap7-mapa-nulos apresenta os votos nulos para governador por município, em percentual do comparecimento. Os valores incluem os votos anulados pela Justiça Eleitoral em todas as eleições, porque só assim os oito mapas são comparáveis.
+
+```{r}
+#| label: fig-cap7-mapa-nulos
+#| fig-cap: "Votos nulos para governador por município do Rio de Janeiro, 1998–2026"
+#| fig-width: 6.3
+#| fig-height: 5.3
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_mapa_nulos_rj(s7)
+```
+
+O mapa de 1998 tem percentuais altos em todo o estado, os de 2002 e de 2006 são os mais claros, e o percentual volta a crescer até 2018. Em 2026 só dois municípios passam de 18%, Campos dos Goytacazes e São Fidélis, ambos no Norte Fluminense, onde se concentraram os votos anulados de Garotinho. Em Campos os nulos para governador foram `r n1(numeros$c7_nu_campos_2026)`% do comparecimento, e os digitados na urna, `r n1(numeros$c7_nu_campos_2026_dig)`%. Em São Fidélis o total de nulos foi de `r n1(numeros$c7_nu_sfidelis_2026)`%. No mapa de 2018 os municípios acima de 18% se dividem entre o Norte Fluminense, com Campos e São João da Barra, e a Região Serrana. Naquela eleição a Justiça também impediu a candidatura de Garotinho durante a campanha [@rodrigues_realinhamentos_2020, p. 349], o que é compatível com os percentuais de Campos e de São João da Barra, embora a fonte não separe os dois tipos de voto nulo para aquele ano. A mancha escura do norte do estado em 2026 indica, portanto, voto em um candidato local invalidado, e não recusa de votar.
+
+## Volatilidade eleitoral
+
+A instabilidade dos resultados eleitorais é uma das características mais citadas para sustentar que os partidos brasileiros são fracos. Nessa interpretação, a mudança do desempenho dos partidos de uma eleição para outra indica laços frágeis entre eleitores e partidos. Para @Kinzo_2005 [p. 66], a estabilização da competição é um indicador de consolidação do sistema partidário, porque a democracia supõe incerteza sobre quem vence, mas a sua consolidação supõe algum padrão previsível sobre quem são os principais competidores.
+
+A medida usual dessa estabilidade é o índice de volatilidade proposto por Mogens Pedersen, que quantifica a variação líquida dos votos entre duas eleições consecutivas [@Nicolau_2011].
+
+$$
+V = \frac{1}{2}\sum_{i=1}^{n} \left|p_{i,t}-p_{i,t-1}\right|
+$$
+
+Na fórmula, $p_{i,t}$ é o percentual de votos do partido $i$ na eleição $t$. Calcula-se a diferença de cada partido entre as duas eleições, somam-se as diferenças em valor absoluto e divide-se o total por dois, porque o que um partido perde outro ganha. Se três partidos tiveram 46%, 24% e 30% dos votos em uma eleição e 40%, 35% e 25% na seguinte, as diferenças são de 6, 11 e 5 pontos, e a volatilidade é 11. O índice vai de 0, quando todos os partidos repetem a votação, a 100, quando nenhum partido da primeira eleição recebe votos na segunda. Ele exige cautela, porque mudanças de natureza diferente produzem o mesmo valor [@Nicolau_2000; @Nicolau_2011]. Neste capítulo, os votos de um partido que se fundiu ou foi incorporado a outro entre duas eleições foram somados aos do partido resultante, para que a fusão não conte como mudança do eleitorado.
+
+A @fig-cap7-volatilidade apresenta a volatilidade de cada eleição em relação à anterior, de 2002 a 2026, em um painel por cargo e na mesma escala, o que permite comparar os cargos majoritários com os proporcionais.
+
+```{r}
+#| label: fig-cap7-volatilidade
+#| fig-cap: "Volatilidade eleitoral por cargo, Rio de Janeiro, 2002–2026"
+#| fig-width: 6.3
+#| fig-height: 4.1
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_volatilidade_rj(s7)
+```
+
+A volatilidade das eleições proporcionais é bem menor que a das majoritárias em todas as eleições. Ela ficou entre `r n1(numeros$c7_vol_depfed[1])` e `r n1(numeros$c7_vol_depfed[2])` para deputado federal e entre `r n1(numeros$c7_vol_depest[1])` e `r n1(numeros$c7_vol_depest[2])` para deputado estadual, e o menor valor da série de deputado estadual é o de 2026. Na eleição proporcional o voto de cada partido é a soma dos votos de dezenas de candidatos, muitos deles com base eleitoral própria em um município ou em uma categoria, de modo que a saída ou a entrada de um nome desloca uma fração pequena do total.
+
+Na eleição para governador a volatilidade variou de `r n1(numeros$c7_vol_gov[1])` a `r n1(numeros$c7_vol_gov[2])`, e na de senador, de `r n1(numeros$c7_vol_sen[1])` a `r n1(numeros$c7_vol_sen[2])`. A razão está em como o índice é calculado. Em uma disputa majoritária cada partido tem um candidato, e o partido que vence uma eleição muitas vezes não disputa a seguinte, porque o governador mudou de legenda ou porque o grupo lançou o seu candidato por outra. O valor mais alto para governador é o de 2022. O PSC, que havia vencido em 2018 com Witzel, não repetiu a votação, e o governador em exercício, eleito vice na chapa do PSC, concorreu pelo PL e venceu no primeiro turno. O índice registrou quase o máximo possível em uma eleição que manteve no cargo quem já o ocupava. O valor mais baixo é o de 2014, quando o PMDB disputou o governo pela terceira vez seguida. No Senado, com uma ou duas vagas por eleição e mandatos de oito anos, os candidatos e os partidos que disputam cada vaga mudam quase por inteiro de uma eleição para outra.
+
+A eleição presidencial no estado mostra a mesma propriedade do índice. A volatilidade foi de `r n1(numeros$c7_vol_pres_2018)` em 2018, quando o PSL de Bolsonaro recebeu a maioria dos votos válidos no estado, e manteve-se perto desse valor em 2022, quando o mesmo candidato concorreu pelo PL. Em 2026, com o PL e o PT de novo nas duas primeiras posições e com votações próximas das de 2022, ela caiu para `r n1(numeros$c7_vol_pres_2026)`. A volatilidade alta das eleições majoritárias fluminenses mede, em boa parte, a troca de legendas por candidatos e grupos, que @rodrigues_realinhamentos_2020 descreve para os governadores do período (p. 342-345). Ela não autoriza concluir que o eleitor mudou de preferência na mesma proporção.
+
+## Número efetivo de partidos
+
+Contar os partidos de um sistema é um problema antigo da ciência política, pelo menos desde @Duverger_1980, porque a simples contagem das legendas dá o mesmo peso a um partido com metade dos votos e a outro com 1%. O índice mais usado para resolver esse problema é o número efetivo de partidos (NEP), proposto por Laakso e Taagepera em 1979, que pondera cada partido pelo seu tamanho [@Nicolau_1997].
+
+$$
+N = \frac{1}{\sum_{i=1}^{n} p_i^{2}}
+$$
+
+Na fórmula, $p_i$ é a proporção de votos do partido $i$. Eleva-se cada proporção ao quadrado, somam-se os resultados e divide-se um por essa soma. Se dois partidos dividem os votos ao meio, o índice é 2. Se um tem 70% e o outro 30%, o índice é 1,7, porque a disputa está mais perto de ter um partido só. O NEP não diz quais são os partidos efetivos, apenas a quantos partidos de mesmo tamanho a distribuição observada equivale. Em comparação entre os estados de 1982 a 2006, @Ferreira_et_al_2008 incluíram o Rio de Janeiro no grupo de unidades da federação em que o número de partidos em competição ficou sistematicamente acima do das demais.
+
+A @fig-cap7-nep apresenta o NEP calculado sobre os votos válidos do primeiro turno, por cargo, de 1998 a 2026. Os painéis têm a mesma escala, de modo que as eleições majoritárias e as proporcionais podem ser comparadas diretamente.
+
+```{r}
+#| label: fig-cap7-nep
+#| fig-cap: "Número efetivo de partidos por cargo, Rio de Janeiro, 1998–2026"
+#| fig-width: 6.3
+#| fig-height: 4.1
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_nep_rj(s7)
+```
+
+Nas eleições para presidente e para governador o NEP ficou entre dois e pouco mais de quatro partidos em todo o período. Para governador ele variou de `r n1(numeros$c7_nep_gov[1])`, na reeleição de Cabral em 2010, a `r n1(numeros$c7_nep_gov_2018)` em 2018, quando o PMDB não teve candidato próprio e o primeiro colocado teve `r n1(numeros$c7_gov_max_2018)`% dos votos válidos. Em 2026 o índice foi de `r n1(numeros$c7_nep_gov_2026)`, porque os candidatos do PL e do PSD somaram `r n1(numeros$c7_gov_pl_psd_2026)`% dos votos válidos. A disputa pelo governo é, portanto, concentrada em dois ou três competidores a cada eleição, embora os partidos desses competidores mudem.
+
+Nas eleições proporcionais o número de partidos é várias vezes maior e mudou mais. Na disputa para deputado estadual o NEP subiu de `r n1(numeros$c7_nep_depest_1998)` em 1998 para `r n1(numeros$c7_nep_depest_2018)` em 2018 e caiu para `r n1(numeros$c7_nep_depest_2026)` em 2026, praticamente o valor do início da série. Na de deputado federal o máximo veio antes, com `r n1(numeros$c7_nep_depfed_2006)` em 2006, e o índice de 2026, de `r n1(numeros$c7_nep_depfed_2026)`, também voltou ao nível de 1998.
+
+A queda depois de 2018 coincide com duas mudanças nas regras, ambas da Emenda Constitucional nº 97, de 2017. As coligações em eleições proporcionais foram proibidas e deixaram de valer, em eleições gerais, a partir de 2022. A cláusula de desempenho, que condiciona o acesso ao fundo partidário e ao tempo de propaganda a um mínimo de votos para a Câmara dos Deputados, passou a subir a cada eleição. Sem coligação, um partido pequeno depende só dos próprios votos para obter cadeiras, e isso desestimula a apresentação de listas com poucas chances. No mesmo período houve fusões, como a do DEM com o PSL no União Brasil, e foi criada a federação partidária, em que dois ou mais partidos concorrem como um só. A redução do número efetivo de partidos no Rio de Janeiro é compatível com essas mudanças, mas a série de um estado não permite separar a parte que cabe às regras da parte que cabe à concentração dos votos no PL.
+
+O NEP conta partidos pelo tamanho e não pela posição que ocupam no sistema. @Sartori_1996 propôs contar apenas os partidos relevantes, que são os que podem integrar uma coalizão de governo e os que, na oposição, têm força para condicionar a competição, e combinar essa contagem com a distância ideológica entre eles, o que o NEP não faz. As duas seções seguintes passam dos votos às cadeiras e tratam de como o sistema eleitoral converte a votação dos partidos em representação parlamentar.
+
+## Desproporcionalidade
+
+O sistema proporcional foi concebido para que a distribuição das cadeiras reproduza, tanto quanto possível, a distribuição dos votos entre os partidos. A diferença entre as duas distribuições é a desproporcionalidade. Ela depende da fórmula eleitoral e da magnitude do distrito, que é o número de cadeiras em disputa, e diminui quando a magnitude aumenta, porque um partido pequeno tem mais chance de obter ao menos uma cadeira. O Brasil distribui as cadeiras pelo quociente eleitoral e reparte as sobras pelo método das maiores médias, combinação que tende a ser proporcional quando aplicada a magnitudes elevadas. A menor bancada estadual na Câmara dos Deputados tem 8 cadeiras.
+
+Entre os muitos indicadores propostos para medir essa diferença [@Taagepera_Grofman_2003], o mais usado no Brasil é o de @Loosemore_Hanby_1971, por ser simples de calcular.
+
+$$
+D = \frac{1}{2}\sum_{i=1}^{n} \left|v_i-c_i\right|
+$$
+
+Na fórmula, $v_i$ é o percentual de votos do partido $i$ e $c_i$ o seu percentual de cadeiras. Somam-se as diferenças em valor absoluto e divide-se por dois. O resultado é o percentual de cadeiras que mudaria de partido se a distribuição fosse exatamente proporcional, e vai de 0 a 100.
+
+A @fig-cap7-desproporcionalidade compara a desproporcionalidade na eleição da ALERJ, com 70 cadeiras, e na da bancada fluminense na Câmara dos Deputados, com 46, de 1998 a 2026.
+
+```{r}
+#| label: fig-cap7-desproporcionalidade
+#| fig-cap: "Desproporcionalidade entre votos e cadeiras, ALERJ e Câmara dos Deputados, 1998–2026"
+#| fig-width: 6.3
+#| fig-height: 3.4
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_desproporcionalidade_rj(s7)
+```
+
+A desproporcionalidade ficou entre `r n1(numeros$c7_desp_alerj[1])` e `r n1(numeros$c7_desp_alerj[2])` na ALERJ e entre `r n1(numeros$c7_desp_camara[1])` e `r n1(numeros$c7_desp_camara[2])` na Câmara. O índice da Câmara está acima do da ALERJ em todas as eleições depois de 1998, quando os dois eram praticamente iguais, e essa ordem é a esperada pela diferença de magnitude. O valor mais alto da Câmara é o de 2014, e os mais altos da ALERJ, praticamente iguais, são os de 1998 e de 2014. Não há tendência de alta ou de queda no período.
+
+Uma desproporcionalidade que atingisse sempre o mesmo grupo de partidos poderia, a longo prazo, comprometer a legitimidade do sistema, mas esse não é o caso fluminense. Em todas as eleições, cerca de nove em cada dez cadeiras da ALERJ foram para o partido que as teria em uma distribuição exatamente proporcional. A crise política do estado não tem origem, portanto, na fórmula de distribuição de cadeiras nem na exclusão sistemática de uma parcela do eleitorado.
+
+## Evolução partidária e fragmentação na ALERJ
+
+A Assembleia Legislativa do Estado do Rio de Janeiro tem 70 deputados. @FSantos_2001_b classificou-a como uma assembleia de independência atípica diante do governador, ao contrário do que se esperava das assembleias estaduais. Essa independência foi posta em dúvida depois da descoberta dos esquemas de corrupção do governo Cabral, mas os estudos do processo legislativo estadual sustentam, em algum grau, que a ALERJ mantém com o Executivo uma relação que alterna cooperação e conflito. @Graca_2014 chegou a essa conclusão pela produção legislativa e pelos vetos.
+
+> [...] a produção da Alerj não pode em nenhum momento ser classificada dentro do paradigma do "Pacto Homologatório", que existe em todo o período um esforço do governador em barrar parte da produção legislativa oriunda da Alerj através do uso do veto e que esse uso do veto tem sido derrubado proporcionalmente mais desde as alterações que afetaram os recursos de patronagem dos governadores. [@Graca_2014, p. 15]
+
+@Gershon_2017 [p. 160] qualificou essa conclusão ao examinar como os deputados votaram os vetos. A autora descreve um processo decisório centralizado no líder do governo e um sistema de comissões pouco atuante. A ALERJ derrubou cerca de um terço dos vetos do governador, mas em grande medida com o consentimento do próprio governo, pois entre 2003 e 2014 o líder governista foi contrariado em apenas 2% das derrubadas.
+
+A @fig-cap7-cadeiras apresenta o número de cadeiras de cada partido na ALERJ nas oito eleições, de 1998 a 2026. Cada linha é um partido, com o nome anterior entre parênteses, e as legendas que nunca elegeram três deputados estão reunidas na última linha.
+
+```{r}
+#| label: fig-cap7-cadeiras
+#| fig-cap: "Cadeiras por partido na ALERJ, 1998–2026"
+#| fig-width: 6.3
+#| fig-height: 5.6
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_cadeiras_rj(s7)
+```
+
+A maior bancada da ALERJ acompanhou quase sempre o partido que ocupava ou conquistava o governo. O PSDB elegeu `r n0(numeros$c7_psdb_1998)` deputados em 1998, ao fim do governo de Marcello Alencar, além da maior bancada fluminense na Câmara, com `r n0(numeros$c7_psdb_1998_cam)` deputados[^alencar]. Em 2002 o partido caiu para `r n0(numeros$c7_psdb_2002)` cadeiras na ALERJ e não voltou a ter bancada desse tamanho. O PSB teve trajetória parecida e mais curta, pois passou de `r n0(numeros$c7_psb_1998)` para `r n0(numeros$c7_psb_2002)` cadeiras quando elegeu Rosinha Garotinho e voltou a `r n0(numeros$c7_psb_2006)` em 2006, depois que o grupo da governadora deixou a legenda.
+
+[^alencar]: Marcello Alencar filiou-se ao PSDB em 1993, depois de romper com Leonel Brizola, e governou o estado de 1995 a 1998. O PT ocupou o governo por nove meses em 2002, quando a vice-governadora Benedita da Silva substituiu Anthony Garotinho, que deixou o cargo para concorrer à Presidência. Nos dois casos a passagem pelo Executivo não se converteu em crescimento eleitoral duradouro do partido.
+
+O PMDB empatou com o PSB na primeira posição em 2002 e teve a maior bancada durante os seus três governos, com `r n0(numeros$c7_pmdb_2006)` cadeiras em 2006 e `r n0(numeros$c7_pmdb_2014)` em 2014. Em 2018, depois da prisão das suas principais lideranças no estado, o partido, já com o nome de MDB, elegeu `r n0(numeros$c7_mdb_2018)` deputados, e em 2026 elegeu `r n0(numeros$c7_mdb_2026)`.
+
+O espaço deixado pelo PMDB foi ocupado pela extrema direita. O PSL passou de `r n0(numeros$c7_psl_2014)` para `r n0(numeros$c7_psl_2018)` deputados em 2018, na eleição de Bolsonaro para a Presidência, o que @rodrigues_realinhamentos_2020 descreve como transferência de votos do candidato presidencial para a lista do seu partido (p. 350). Com a mudança de Bolsonaro para o PL, esse partido passou de `r n0(numeros$c7_pl_2018)` deputado em 2018 para `r n0(numeros$c7_pl_2022)` em 2022 e `r n0(numeros$c7_pl_2026)` em 2026, a maior bancada de um partido na série. O PT, que teve entre `r n0(numeros$c7_pt_2018)` e `r n0(numeros$c7_pt_2026)` cadeiras em todo o período, elegeu em 2026 a sua maior bancada.
+
+A dispersão das cadeiras entre os partidos é medida pelo índice de fragmentação de Rae [ver @Nicolau_1997].
+
+$$
+F = 1 - \sum_{i=1}^{n} c_i^{2}
+$$
+
+Na fórmula, $c_i$ é a proporção de cadeiras do partido $i$. O índice é a probabilidade de que dois deputados sorteados ao acaso pertençam a partidos diferentes. Ele vai de 0, quando um partido tem todas as cadeiras, a valores próximos de 1, quando as cadeiras estão divididas entre muitos partidos pequenos, e usa a mesma soma de quadrados do número efetivo de partidos, aplicada às cadeiras.
+
+A @fig-cap7-fragmentacao compara a fragmentação da ALERJ com a mediana das 27 assembleias, incluída a Câmara Legislativa do Distrito Federal, de 1998 a 2026. O eixo vertical não começa em zero, e as diferenças entre as duas linhas são de poucos centésimos.
+
+```{r}
+#| label: fig-cap7-fragmentacao
+#| fig-cap: "Fragmentação partidária da ALERJ e mediana das assembleias, 1998–2026"
+#| fig-width: 6.3
+#| fig-height: 3.4
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_fragmentacao_rj(s7)
+```
+
+A fragmentação da ALERJ subiu de `r fmt(numeros$c7_frag_1998, 3)` em 1998 para `r fmt(numeros$c7_frag_2018, 3)` em 2018 e caiu para `r fmt(numeros$c7_frag_2026, 3)` em 2026, o menor valor da série. O número de partidos com cadeira seguiu o mesmo percurso, de `r n0(numeros$c7_npart_1998)` em 1998 para `r n0(numeros$c7_npart_2018)` em 2018 e `r n0(numeros$c7_npart_2026)` em 2026. A ALERJ esteve acima da mediana das assembleias em quase todas as eleições, mas as duas linhas têm percurso parecido, com o pico em 2018 e a queda posterior. O aumento da fragmentação até 2018 e a redução depois dele foram, portanto, movimentos do conjunto das assembleias brasileiras, mais acentuados no Rio de Janeiro em 2018.
+
+## O Rio de Janeiro entre os estados
+
+A comparação com as outras unidades da federação serve para separar o que é próprio do Rio de Janeiro do que ocorreu em todo o país. A @fig-cap7-estados reúne três indicadores das eleições para as assembleias estaduais e para a Câmara Legislativa do Distrito Federal, de 1998 a 2026. O primeiro painel traz a volatilidade eleitoral, o segundo o número efetivo de partidos calculado sobre as cadeiras, e o terceiro o percentual de cadeiras do PT e do PSDB somados. Em cada painel o Rio de Janeiro aparece em triângulos, sobre os pontos das outras unidades e a linha tracejada da mediana.
+
+```{r}
+#| label: fig-cap7-estados
+#| fig-cap: "O Rio de Janeiro entre as assembleias dos estados, 1998–2026"
+#| fig-width: 6.3
+#| fig-height: 6.6
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_estados_rj(s7)
+```
+
+A volatilidade da eleição para deputado estadual no Rio de Janeiro deixou de ser uma das mais altas do país. Em 2002 o estado ocupava a `r n0(numeros$c7_uf_vol_pos_2002)`ª posição entre as 27 unidades. De 2010 a 2022 esteve próximo da mediana, ora um pouco acima, ora um pouco abaixo. Em 2026 a sua volatilidade foi de `r n1(numeros$c7_vol_depest_2026)`, a menor entre as `r n0(numeros$c7_uf_vol_n_2026)` unidades com dados, para uma mediana de `r n1(numeros$c7_uf_vol_med_2026)`.
+
+No número efetivo de partidos em cadeiras, a ALERJ esteve acima da mediana em todas as eleições, exceto a de 2014, em que ficou praticamente sobre ela. O estado ocupou a `r n0(numeros$c7_uf_nep_pos_2018)`ª posição em 2018 e a `r n0(numeros$c7_uf_nep_pos_2026)`ª em 2026. Como a mediana das assembleias também teve o máximo em 2018 e recuou depois, a queda fluminense não pode ser atribuída apenas a fatores do próprio estado.
+
+A presença do PT e do PSDB mudou de posição duas vezes. Em 1998 os dois partidos somavam `r n1(numeros$c7_uf_pp_1998)`% das cadeiras da ALERJ, acima da mediana das assembleias, de `r n1(numeros$c7_uf_med_pp_1998)`%, por causa da bancada do PSDB. De 2002 a 2022 o Rio de Janeiro ficou abaixo da mediana em todas as eleições, com o mínimo de `r n1(numeros$c7_uf_pp_2018)`% em 2018.
+
+Em 2026 o estado voltou a ficar acima da mediana, com `r n1(numeros$c7_uf_pp_2026)`% das cadeiras, desta vez pela bancada do PT e porque a mediana caiu de `r n1(numeros$c7_uf_med_pp_2010)`% em 2010 para `r n1(numeros$c7_uf_med_pp_2026)`% em 2026. Os dois partidos tiveram no Rio de Janeiro, durante vinte anos, uma presença parlamentar menor do que na maioria dos estados, depois de o PSDB ter sido o maior partido da casa e ter perdido essa posição em uma eleição.
+
+## A crise de 2016 a 2018 e a petrodependência do estado
+
+Entre 2016 e 2018 o governo do Rio de Janeiro atrasou salários do funcionalismo e teve presos o ex-governador Sérgio Cabral, em 2016, quando já não ocupava o cargo, e o governador Luiz Fernando Pezão, em 2018, no exercício do mandato. A palavra crise passou a ser usada em quase todas as análises do sistema político fluminense, com causas que variam de um analista para outro. Uma delas é a perda da condição de capital, tese que circula desde o governo Lacerda e que, por se referir a um fato de 1960, não explica por que a crise ocorreu naquele momento.
+
+A explicação defendida neste capítulo combina um fator fiscal e um fator político, ambos externos à competição entre partidos. No plano fiscal, a arrecadação do estado com royalties caiu de forma abrupta com a queda do preço do petróleo a partir de 2014, somada a incentivos tributários que reduziram a receita estadual e a esquemas de corrupção que envolveram integrantes dos três poderes e dos órgãos de controle. No plano político, as investigações da Justiça Federal derivadas da Operação Lava Jato atingiram as lideranças da aliança entre o PMDB e o PT, o mesmo grupo que havia alinhado os governos municipal, estadual e federal e conduzido a recuperação econômica apoiada na indústria naval, nos portos, na petroquímica e nos grandes eventos. Os empreendimentos que sustentaram a ascensão desse grupo foram os alvos das investigações que tornaram as suas lideranças inelegíveis ou eleitoralmente inviáveis. @rodrigues_realinhamentos_2020 chega a conclusão semelhante por outro caminho, ao datar o fim do predomínio do PMDB pela prisão dos seus dirigentes entre 2016 e 2018 (p. 349).
+
+Os indicadores deste capítulo são compatíveis com essa explicação, embora não a demonstrem. A participação eleitoral piorou até 2018, com o menor comparecimento da série e os maiores percentuais de votos nulos para governador e para deputado, mas a queda do comparecimento vinha desde 2006 e a alta dos nulos, desde 2002, muito antes da crise. A fragmentação da ALERJ chegou ao máximo em 2018, como a das outras assembleias, e a desproporcionalidade não aumentou. Outras unidades da federação tiveram a mesma dispersão partidária, e sinais de afastamento do eleitor como esses não são exclusivos do Rio de Janeiro, embora este capítulo só os meça para o estado. Os dados fluminenses têm de próprio, em 2018, a queda do PMDB de `r n0(numeros$c7_pmdb_2014)` para `r n0(numeros$c7_mdb_2018)` cadeiras e a ascensão do PSL, e os dois movimentos se seguem às prisões e à eleição presidencial.
+
+O sistema político fluminense tinha de específico o alinhamento com o governo federal e o fato de ter sido atingido pelo Judiciário como o PT o foi no plano nacional. A desarticulação do PMDB abriu espaço para candidatos de fora do sistema, impulsionados pelo bolsonarismo, e o primeiro governador eleito depois dessa ruptura, Witzel, foi afastado antes da metade do mandato e perdeu o cargo por impeachment. O declínio do grupo que governou o estado tem origem, assim, nos mesmos fatores que haviam permitido a sua ascensão, que são a receita do petróleo e o alinhamento político entre os três níveis de governo.
+
+Há um paralelo entre essa trajetória e a dos municípios estudados neste livro. O estado ampliou despesas permanentes durante os anos de receita alta do petróleo e não tinha outra base de arrecadação quando ela caiu, como ocorreu com as prefeituras petrodependentes, entre elas a de Campos dos Goytacazes (@sec-campos). O paralelo é de sequência dos fatos. Ele não prova que o mesmo mecanismo opere nos dois níveis, porque no estado a queda da receita coincidiu com as investigações judiciais e com uma recessão nacional, e os três fatores não podem ser separados com os dados deste capítulo.
+
+## Petrodependência e competição nos municípios
+
+A pergunta que interessa ao livro é se a dependência de royalties está associada a menos competição eleitoral nos municípios, e a resposta está em outros capítulos. O @sec-reeleicao-petro mostra que, nos municípios petrodependentes, as chances de o prefeito tentar a reeleição são `r pct_aumento(numeros$reel_tenta_or)` maiores, e que, entre os que tentam, a vantagem na urna é de `r pct_aumento(numeros$reel_vence_or)`, com intervalo que inclui a igualdade. O @sec-impactos compara a competição entre os municípios fluminenses em sete eleições. A disputa para prefeito tem menos concorrentes efetivos nos petrodependentes em todas elas, e na disputa para vereador a diferença não é clara, porque não se repete de um ano para outro.
+
+Uma hipótese para a disputa menor pela prefeitura é que a renda do petróleo amplie os recursos de quem governa e desestimule a entrada de adversários. Na literatura sobre a maldição dos recursos, o argumento correspondente é o de que o governo financiado pelo petróleo depende menos de impostos e é menos cobrado pela população [@ross2001], relação encontrada em comparações entre países e contestada por outros autores (@sec-cap2-teoria). Nos municípios brasileiros o prefeito continua a depender do voto, e a diferença observada está no número de candidatos competitivos. Os dados do livro não testam se isso reduz a pressão para converter a receita em serviços.
+
+As lideranças locais mudam de legenda como as estaduais, a exemplo do grupo de Garotinho, que passou por PDT, PSB, PMDB e PR ao longo do período [@rodrigues_realinhamentos_2020, p. 342-345]. Por isso uma medida de competição baseada em partidos, como o NEP, pede nos municípios a mesma cautela que neste capítulo.
 
 ## Conclusão
 
-A análise do sistema partidário fluminense revelou um padrão que a literatura nacional raramente trata com a profundidade que merece: a política subnacional no Brasil pode funcionar de forma radicalmente diferente da política nacional, com atores, lógicas e estruturas de competição próprias. No Rio de Janeiro, a ausência de enraizamento dos grandes partidos nacionais não é uma anomalia — é o resultado de décadas de organização política em torno de grupos familiares e redes regionais que precedem os próprios partidos e com frequência mudam de legenda sem perder seu eleitorado. Esse contexto torna o estado um laboratório privilegiado para estudar como recursos externos — como os royalties — interagem com sistemas políticos já predispostos à personalização e à concentração.
+O sistema partidário fluminense de 1998 a 2026 combina eleições majoritárias decididas entre dois ou três competidores, cujos partidos mudam a cada disputa, com eleições proporcionais mais estáveis e, até 2018, cada vez mais fragmentadas. A volatilidade chegou a `r n1(numeros$c7_vol_gov[2])` para governador e a `r n1(numeros$c7_vol_sen[2])` para senador, porque os candidatos trocam de partido e os partidos saem da disputa, e a de deputado não passou de `r n1(max(numeros$c7_vol_depfed, numeros$c7_vol_depest))`. O número efetivo de partidos na eleição da ALERJ dobrou até 2018 e voltou em 2026 ao nível de 1998, depois do fim das coligações proporcionais e com a concentração dos votos no PL.
 
-A petrodependência se soma a essas características, que são anteriores a ela. O Capítulo 8 mostra que, nos municípios mais dependentes, a disputa para prefeito tem menos concorrentes de peso, o que é compatível com a hipótese de que os recursos ajudem quem governa a manter uma rede de apoio e desestimulem adversários. O mesmo não se pode dizer das câmaras municipais, onde a diferença não é clara. O petróleo não criou a política de famílias no Rio de Janeiro, mas pode tê-la financiado, e nesse caso ela fica mais vulnerável quando o dinheiro diminui.
+O PT e o PSDB não elegeram governador no período e tiveram na ALERJ, de 2002 a 2022, menos cadeiras do que na maioria das assembleias. O PSDB, porém, foi o maior partido da casa em 1998 e perdeu essa posição em quatro anos, como depois ocorreu com o PSB e com o PMDB. A maior bancada acompanhou o partido do governador ou do candidato presidencial mais votado no estado, e desde 2018 ela pertence à extrema direita.
 
-A crise de 2016–2018, com dois governadores presos e o colapso fiscal do Estado do Rio de Janeiro, é a expressão estadual do mesmo mecanismo que este livro documenta no nível municipal. O modelo petrodependente fluminense — que permitia ao governo estadual operar com déficits crescentes enquanto os royalties cobriam o rombo — entrou em colapso precisamente quando os royalties estaduais desapareceram. O que os dados municipais mostram de forma difusa e gradual, o caso estadual mostrou de forma concentrada e aguda, tornando o Rio de Janeiro um caso extremo de uma fragilidade que é estrutural, não acidental.
+A crise de 2016 a 2018 não se explica pela fragmentação da ALERJ nem pela alienação eleitoral. A fragmentação seguiu o movimento das demais assembleias, a desproporcionalidade se manteve baixa, e a queda do comparecimento e a alta dos votos nulos começaram anos antes. A queda da receita do petróleo e a prisão das lideranças do grupo que governava são fatores externos ao sistema partidário, e a sequência dos fatos sustenta que deles veio o declínio desse grupo e a abertura para candidatos de fora, ainda que a evidência seja a de um caso único. Para os municípios, que são o objeto do livro, o caso estadual é um paralelo do que ocorre quando a receita do petróleo cai, e a associação entre petrodependência e competição local é examinada no @sec-impactos.
 
 ## Síntese do capítulo
 
-O que distingue o sistema político fluminense não é a ausência de competição eleitoral formal, mas a estrutura dessa competição: partidos fracos, lideranças personalistas, eleitorado que segue o líder independentemente da sigla, e uma crise política estadual de 2016–2018 que é a expressão mais acabada em escala estadual do que este livro documenta para os municípios. A petrodependência não cria esses traços — eles precedem o boom do petróleo —, mas está associada a uma disputa menor pela prefeitura, como mostra o Capítulo 8. Se a oposição tem mais dificuldade de competir, o governante tem menos pressão para converter recursos em resultados, e isso pode explicar parte da distância entre os royalties recebidos e o bem-estar da população. O livro apresenta evidência para o primeiro passo desse argumento e trata o segundo como hipótese.
+Entre 1998 e 2026, cinco partidos venceram a eleição para governador do Rio de Janeiro, e a maior bancada da ALERJ passou do PSDB ao PMDB e, em 2018, à extrema direita. Na eleição para deputado estadual o número efetivo de partidos foi de `r n1(numeros$c7_nep_depest_1998)` em 1998 a `r n1(numeros$c7_nep_depest_2018)` em 2018 e voltou a `r n1(numeros$c7_nep_depest_2026)` em 2026, e a volatilidade, que era a quarta do país em 2002, foi a menor em 2026. Esses indicadores acompanharam em boa parte o movimento das outras assembleias e não distinguem o estado na crise de 2016 a 2018, que este capítulo atribui à queda da receita do petróleo e à prisão das lideranças do grupo que governava. O caso estadual é um paralelo com os municípios petrodependentes, sem ser um teste do que ocorre neles.
+
+## Anexo: indicadores por cargo e eleição {#sec-cap7-anexo}
+
+A @tbl-cap7-indices traz, para cada cargo e eleição, o número efetivo de partidos, a volatilidade, a fragmentação e a desproporcionalidade apresentados nas figuras do capítulo. A @tbl-cap7-participacao traz a abstenção e os percentuais de votos em branco e de votos nulos.
+
+```{r}
+#| label: tbl-cap7-indices
+#| tbl-cap: "Indicadores do sistema partidário por cargo e eleição, Rio de Janeiro, 1998–2026"
+tab_indices_rj(s7) |> kbl(booktabs = TRUE, longtable = TRUE, linesep = "", align = "lrrrrrrr") |>
+  kable_styling(font_size = if (knitr::is_latex_output()) 7 else 8, latex_options = "repeat_header", repeat_header_continued = "(continua)", repeat_header_text = "(continuação)") |>
+  larguras_pdf(3:8, c("1.2cm", "1.45cm", "1.3cm", "1.65cm", "2.15cm", "1.35cm")) |>
+  footnote(general = "TSE, elaboração própria. NEP: número efetivo de partidos. Votos do 1º turno. O traço indica cargo sem cadeiras proporcionais ou eleição sem anterior na série.", general_title = "Fonte:", footnote_as_chunk = TRUE, threeparttable = TRUE)
+```
+
+```{r}
+#| label: tbl-cap7-participacao
+#| tbl-cap: "Abstenção, votos em branco e votos nulos por cargo, Rio de Janeiro, 1998–2026"
+tab_participacao_rj(s7) |> kbl(booktabs = TRUE, longtable = TRUE, linesep = "", align = "lrrrrr") |> kable_styling(font_size = if (knitr::is_latex_output()) 7 else 8, latex_options = "repeat_header", repeat_header_continued = "(continua)", repeat_header_text = "(continuação)") |>
+  footnote(general = "TSE, elaboração própria. 1º turno, em %. Abstenção sobre os eleitores aptos; brancos e nulos sobre os votos possíveis. Os nulos incluem os votos anulados pela Justiça Eleitoral; os digitados na urna são separados pela fonte desde 2022.", general_title = "Fonte:", footnote_as_chunk = TRUE, threeparttable = TRUE)
+```

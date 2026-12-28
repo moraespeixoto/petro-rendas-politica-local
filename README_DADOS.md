@@ -28,6 +28,17 @@ Gerada do zero, da raiz do repositório, nesta ordem (os dados ficam em `DADOS/`
 
 As decisões de cada fonte (conceito, filtros, perfil, âncora) estão em `FICHAS_EXTRACAO/`. Os municípios casam pelo código IBGE, via o ponte versionado `R/dados/ponte_municipios.tsv` (extraído de `~/dados_municipais/codigos.csv`) e os aliases conferidos de `R/dados/anp_nomes_alias.tsv`. Receita ausente ou implausível fica NA, nunca zero.
 
+## Eleições e gasto em saúde (caps. 3, 4, 6 e 7)
+
+As saídas ficam em `DADOS/objetos/`, fora do git; a ficha de cada fonte está em `FICHAS_EXTRACAO/`.
+
+| script | o que faz |
+|---|---|
+| `R/dados/11_sistema_partidario_rj.R` | votos, cadeiras, índices do sistema partidário e participação nas eleições gerais do Rio de Janeiro, 1998–2026 |
+| `R/dados/12_saude_impostos_siops.R` | despesa própria em saúde e parcela dos impostos na receita, por município |
+| `R/dados/13_campos_2020.R` | candidatos, votos e tempo de televisão na eleição de prefeito de Campos dos Goytacazes, 2020 |
+| `R/dados/14_base_2016_original.R` | situação do prefeito em 2016 e base dos modelos alternativos de reeleição do capítulo 5 |
+
 ## Fontes primárias
 
 - **Royalties e participações especiais:** ANP (dados abertos) e Tesouro Nacional; agregação municipal no banco do projeto.

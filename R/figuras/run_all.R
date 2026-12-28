@@ -40,6 +40,10 @@ etapas <- list(
   list(arquivo = "06_fig_sintese_cs.R",    chamada = "faz_sintese_cs()"),
   list(arquivo = "07_fig_cap5.R",          chamada = "faz_fig_cap5()"),
   list(arquivo = "19_nep_serie.R",         chamada = "faz_fig_nep_serie()"),
+  list(arquivo = "20_fig_sistema_partidario.R", chamada = "faz_fig_cap7()"),
+  list(arquivo = "21_fig_hgpe_campos.R",   chamada = "faz_fig_cap6()"),
+  list(arquivo = "22_fig_recuperadas_cap5_cap8.R", chamada = "faz_recuperadas()"),
+  list(arquivo = "23_fig_petrorendas_saude.R", chamada = "faz_fig_recuperadas_cap3_cap4()"),
   list(arquivo = "08_fig_cap9.R",          chamada = "faz_cap9()")
 )
 

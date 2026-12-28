@@ -115,7 +115,7 @@ A oscilação entre 2004 e 2020 não é apenas um dado estatístico: ela é o **
 
 ### O mapa da concentração
 
-A distribuição geográfica dos royalties *per capita* mostra um padrão nítido: a riqueza petrolífera se concentra no litoral fluminense e em alguns municípios do Espírito Santo e Rio Grande do Norte, com o resto do país recebendo valores próximos de zero.
+A distribuição geográfica dos royalties *per capita* mostra um padrão nítido: a riqueza petrolífera se concentra no litoral fluminense e em alguns municípios do Espírito Santo, de São Paulo e do Rio Grande do Norte, com o resto do país recebendo valores próximos de zero.
 
 ```{r}
 #| label: fig-mapa-royalties
@@ -156,11 +156,104 @@ maiores_20 |>
   kable_classic(full_width = F)
 ```
 
+```{r carga-petro-territorio}
+#| include: false
+if (!exists("faz_fig_petro_regioes")) source("R/figuras/23_fig_petrorendas_saude.R")
+p3 <- dados_petrorendas()
+```
+
+A tabela soma o período inteiro e não mostra quando cada município recebeu. A @fig-petro-maiores apresenta, para os dez primeiros da lista, o valor pago pela ANP em cada ano, de 2005 a 2020, em milhões de reais de janeiro de 2023. Os painéis estão em ordem decrescente da soma recebida e dividem a mesma escala.
+
+```{r}
+#| label: fig-petro-maiores
+#| fig-cap: "Petro-rendas dos dez municípios que mais receberam, 2005–2020"
+#| fig-width: 6.5
+#| fig-height: 4.3
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_petro_maiores(p3)
+```
+
+Dos dez municípios, `r numeros$ps_top10_rj` são fluminenses, e os outros dois são Ilhabela, em São Paulo, e Presidente Kennedy, no Espírito Santo. Eles não seguiram a mesma trajetória. Campos dos Goytacazes, Macaé, Rio das Ostras, Cabo Frio e São João da Barra receberam menos em 2020 do que em 2013, e Campos passou de R$ `r fmt(numeros$ps_campos_2013 / 1000, 1)` bilhões para R$ `r fmt(numeros$ps_campos_2020, 0)` milhões. Maricá, Niterói e Ilhabela receberam mais depois de 2014 do que antes, e Niterói foi de R$ `r fmt(numeros$ps_niteroi_2013, 0)` milhões em 2013 a R$ `r fmt(numeros$ps_niteroi_2020 / 1000, 1)` bilhão em 2020. A lista dos maiores recebedores do período reúne, portanto, municípios que perderam a maior parte da renda depois do choque e municípios que só passaram a recebê-la em grande volume depois dele.
+
+A mesma mudança aparece quando os pagamentos são somados por região e por estado. A @fig-petro-regioes soma os pagamentos aos municípios de cada região, ano a ano, em bilhões de reais de janeiro de 2023. Há um painel para cada região, todos na mesma escala.
+
+```{r}
+#| label: fig-petro-regioes
+#| fig-cap: "Petro-rendas municipais por região, 2005–2020"
+#| fig-width: 6.3
+#| fig-height: 2.9
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_petro_regioes(p3)
+```
+
+Os municípios do Sudeste receberam mais de quatro quintos do total em todos os anos, e a menor parcela da região na série foi de `r fmt(numeros$ps_se_min, 1)`%. O Nordeste vem em segundo lugar, com R$ `r fmt(numeros$ps_ne_bi_2013, 1)` bilhão em 2013, e as outras três regiões recebem valores que mal se distinguem do zero na escala da figura. Como quase todo o dinheiro vai para o Sudeste, a queda de 2015 e 2016 e a recuperação posterior são, na prática, movimentos dessa região, que recebeu R$ `r fmt(numeros$ps_se_bi_2014, 1)` bilhões em 2014 e R$ `r fmt(numeros$ps_se_bi_2016, 1)` bilhões em 2016.
+
+A concentração no Sudeste não mudou no período, mas a divisão entre os estados da região mudou. A @fig-petro-ufs mostra a parcela dos municípios de cada estado no total pago aos municípios brasileiros em cada ano. Quatro estados aparecem em separado (Rio de Janeiro, Espírito Santo, São Paulo e Bahia), e os demais formam uma só linha.
+
+```{r}
+#| label: fig-petro-ufs
+#| fig-cap: "Parcela dos estados nas petro-rendas municipais, 2005–2020"
+#| fig-width: 6.1
+#| fig-height: 4.2
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_petro_ufs(p3)
+```
+
+Os municípios fluminenses ficaram com `r fmt(numeros$ps_rj_2005, 1)`% do total em 2005, com `r fmt(numeros$ps_rj_2016, 1)`% em 2016 e com `r fmt(numeros$ps_rj_2020, 1)`% em 2020. A parcela do Rio de Janeiro começou a cair em 2011, antes do choque de preço, à medida que cresciam as do Espírito Santo, que foi de `r fmt(numeros$ps_es_2005, 1)`% em 2005 a `r fmt(numeros$ps_es_2015, 1)`% em 2015, e de São Paulo, que foi de `r fmt(numeros$ps_sp_2005, 1)`% a `r fmt(numeros$ps_sp_2017, 1)`% em 2017. Nos anos seguintes, as parcelas desses dois estados recuaram e a do Rio de Janeiro voltou a subir, embora sem alcançar o nível do começo da série. A queda da parcela fluminense não se deve, portanto, à crise de 2014, e a sua recuperação tampouco devolveu a renda aos municípios que a recebiam antes, como mostra a divisão dentro do estado.
+
+### Os municípios fluminenses
+
+A @fig-petro-mesorregioes separa os pagamentos aos municípios do estado do Rio de Janeiro pelas seis mesorregiões do IBGE, de 2005 a 2020, em bilhões de reais de janeiro de 2023. O painel da esquerda traz a soma do estado, em escala própria, e os seis da direita trazem as mesorregiões em uma escala comum. No painel da Região Metropolitana, a linha tracejada mostra o que Maricá recebeu sozinha.
+
+```{r}
+#| label: fig-petro-mesorregioes
+#| fig-cap: "Petro-rendas municipais no Rio de Janeiro, por mesorregião, 2005–2020"
+#| fig-width: 6.5
+#| fig-height: 4.2
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_petro_mesorregioes(p3)
+```
+
+Os municípios do estado receberam R$ `r fmt(numeros$ps_rj_bi_2013, 1)` bilhões em 2013 e R$ `r fmt(numeros$ps_rj_bi_2016, 1)` bilhões em 2016, uma queda de `r fmt(abs(numeros$ps_rj_var_1316), 0)`%, e em 2020 recebiam R$ `r fmt(numeros$ps_rj_bi_2020, 1)` bilhões, mais do que antes do choque. A soma voltou ao nível anterior, mas o dinheiro mudou de lugar dentro do estado. Até 2014, a maior parte ia para o Norte Fluminense, onde estão Campos dos Goytacazes e Macaé, e para as Baixadas Litorâneas, onde estão Cabo Frio e Rio das Ostras. Em 2020, a maior parte ia para a Região Metropolitana.
+
+O Norte Fluminense recebia R$ `r fmt(numeros$ps_norte_2013, 1)` bilhões em 2013 e recebeu R$ `r fmt(numeros$ps_norte_2020, 1)` bilhão em 2020, pouco acima do valor de 2016. As Baixadas Litorâneas caíram de R$ `r fmt(numeros$ps_baix_2013, 1)` bilhão em 2013 para R$ `r fmt(numeros$ps_baix_2016, 1)` bilhão em 2016 e depois recuperaram a maior parte da perda. A Região Metropolitana caiu pouco em 2015 e 2016 e passou de R$ `r fmt(numeros$ps_metro_2013, 1)` bilhão em 2013 a R$ `r fmt(numeros$ps_metro_2020, 1)` bilhões em 2020. Dois municípios respondem por essa alta, pois Maricá e Niterói receberam juntos R$ `r fmt((numeros$ps_marica_2020 + numeros$ps_niteroi_2020) / 1000, 1)` bilhões em 2020. O Sul, o Centro e o Noroeste Fluminense recebem pouco em toda a série.
+
+A queda de 2013 a 2016 atingiu quase todos os municípios que mais dependiam dessa renda. A @tbl-petro-dependentes-rj lista os `r numeros$ps_n_dep_rj` municípios fluminenses de dependência alta ou extremamente alta na janela 2009–2013, chamados daqui em diante de petrodependentes, com o valor recebido em cada ano de 2013 a 2020, em milhões de reais de janeiro de 2023, e a variação de 2013 a 2016 e de 2013 a 2020.
+
+```{r}
+#| label: tbl-petro-dependentes-rj
+#| tbl-cap: "Petro-rendas dos municípios fluminenses petrodependentes, 2013–2020"
+#| code-fold: true
+#| code-summary: "Ver código"
+tab_petro_dependentes_rj(p3) |> kbl(booktabs = TRUE, linesep = "", align = "lrrrrrrrrrr") |> kable_styling(font_size = 8, latex_options = "scale_down") |>
+  footnote(general = "ANP, série do livro. R$ milhões de jan/2023 (IPCA). Municípios de dose Alta ou Ext. Alta na média de 2009 a 2013.", general_title = "Fonte:", footnote_as_chunk = TRUE)
+```
+
+Dos `r numeros$ps_n_dep_rj` municípios, `r numeros$ps_n_dep_caem` receberam menos em 2016 do que em 2013, e `r numeros$ps_n_dep_metade` deles receberam menos da metade, ao passo que só Maricá recebeu mais. As maiores quedas proporcionais foram as de Cabo Frio, Rio das Ostras e Campos dos Goytacazes, e a de Campos foi a maior em valor, de R$ `r fmt(numeros$ps_campos_2013 / 1000, 1)` bilhões em 2013 para R$ `r fmt(numeros$ps_campos_2016, 0)` milhões em 2016. Os anos seguintes separaram o grupo. Em 2020, municípios como Quissamã e Armação dos Búzios tinham voltado para perto do valor de 2013, ao passo que Campos continuava a perder e recebia `r fmt(abs(numeros$ps_campos_var_1320), 0)`% menos do que em 2013.
+
+O valor recebido não diz quanto do orçamento ele representa, e a receita dos municípios também mudou no período. A @fig-petro-dependencia-rj mostra, para os mesmos municípios, a parcela das petro-rendas na receita orçamentária em 2013, 2016 e 2020. Cada linha é um município, com um ponto para cada ano, e os municípios estão em ordem da dependência de 2013.
+
+```{r}
+#| label: fig-petro-dependencia-rj
+#| fig-cap: "Dependência de petro-rendas nos municípios fluminenses petrodependentes, 2013, 2016 e 2020"
+#| fig-width: 6.1
+#| fig-height: 5.4
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_petro_dependencia_rj(p3)
+```
+
+Em 2013, as petro-rendas eram mais da metade da receita em São João da Barra (`r fmt(numeros$ps_dep_sjb_2013, 1)`%) e em Campos dos Goytacazes (`r fmt(numeros$ps_dep_campos_2013, 1)`%). Em 2020, eram `r fmt(numeros$ps_dep_sjb_2020, 1)`% e `r fmt(numeros$ps_dep_campos_2020, 1)`%. Maricá fez o percurso contrário, de `r fmt(numeros$ps_dep_marica_2013, 1)`% para `r fmt(numeros$ps_dep_marica_2020, 1)`%, e terminou o período como o município mais dependente do grupo. Na maior parte dos demais, o ponto de 2016 é o mais baixo dos três e o de 2020 fica entre ele e o de 2013. Os municípios que a janela 2009–2013 classifica como petrodependentes chegaram a 2020, portanto, em situações muito diferentes, alguns com uma fração da dependência que tinham e um deles com dependência bem maior.
+
 ## Desigualdade na distribuição: o Índice de Gini
 
 Saber que os 10 maiores ficam com metade é uma forma de medir concentração. Mas para acompanhar a evolução da desigualdade ao longo do tempo — se ela está aumentando ou diminuindo — precisamos de uma medida mais precisa.
 
-O Índice de Gini, a medida de desigualdade mais usada na literatura, varia de 0 (distribuição perfeitamente igual) a 1 (concentração absoluta em uma única unidade). Um Gini de `r fmt(numeros$gini, 3)` ou mais indica uma distribuição muito próxima daquela em que um único município recebe tudo. O índice não diz que fração do dinheiro vai para quem; essa leitura está na tabela anterior. Boa parte do Gini vem dos municípios que a ANP não paga, que entram no cálculo com zero. Entre os que recebem, o índice ficou entre `r fmt(numeros$gini_rec_min, 2)` e `r fmt(numeros$gini_rec_max, 2)` ao longo do período, ainda muito alto.
+O Índice de Gini, a medida de desigualdade mais usada na literatura, varia de 0 (distribuição perfeitamente igual) a 1 (concentração absoluta em uma única unidade). Um Gini de `r fmt(numeros$gini, 3)` ou mais indica uma distribuição muito próxima daquela em que um único município recebe tudo. O índice não diz que fração do dinheiro vai para quem; essa leitura está na tabela dos vinte maiores recebedores. Boa parte do Gini vem dos municípios que a ANP não paga, que entram no cálculo com zero. Entre os que recebem, o índice ficou entre `r fmt(numeros$gini_rec_min, 2)` e `r fmt(numeros$gini_rec_max, 2)` ao longo do período, ainda muito alto.
 
 ```{r}
 #| code-fold: true

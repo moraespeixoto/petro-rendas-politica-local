@@ -69,9 +69,9 @@ O código que produziu cada figura está oculto por padrão. Para examiná-lo, c
 | **2 — Revisão da literatura** | O que a pesquisa acadêmica já sabe sobre royalties e política local? |
 | **3 — Petrodependência** | Como medir a dependência de um município em relação ao petróleo? |
 | **4 — Royalties e saúde** | Como a crise dos royalties afetou o financiamento da saúde pública? |
-| **5 — Royalties, gastos e reeleição** | Gastar em saúde reelege prefeitos? Como os royalties amplificam esse efeito? |
-| **6 — Campos dos Goytacazes** | O que o maior caso de petrodependência do Brasil nos ensina? |
-| **7 — Sistema partidário fluminense** | Como o petróleo moldou a competição entre partidos no Rio de Janeiro? |
+| **5 — Royalties, gastos e reeleição** | Os royalties ajudam a reeleger prefeitos? O gasto em saúde acompanha a reeleição? |
+| **6 — Campos dos Goytacazes** | Como a queda das petro-rendas apareceu na eleição de 2020 no maior recebedor do país? |
+| **7 — Sistema partidário fluminense** | Como mudou a competição entre partidos no Rio de Janeiro de 1998 a 2026? |
 | **8 — Impactos políticos** | Municípios petrodependentes têm uma democracia diferente? |
 | **9 — Conclusões** | O que aprendemos e o que fazer com isso? |
 

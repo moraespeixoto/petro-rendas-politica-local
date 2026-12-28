@@ -8,7 +8,7 @@ fmt_n <- function(x) format(x, big.mark = ".", decimal.mark = ",", trim = TRUE)
 ```
 
 
-Desde 1997, quando a Emenda Constitucional 16 autorizou a reeleição de prefeitos, a pergunta sobre o que determina a permanência ou a derrota do incumbente tornou-se central na ciência política brasileira. Este capítulo acrescenta a essa discussão os royalties do petróleo, cuja relação com a reeleição muda de um estudo para outro, como mostrou a @sec-cap2-reeleicao. O argumento se desenvolve em duas frentes complementares. A primeira, analítica, aplica a regressão logística às eleições municipais de 2016: entre os prefeitos que concorreram, os que gastaram mais em saúde por habitante foram reeleitos com mais frequência, e o gasto em educação por aluno não mostra a mesma associação. Uma explicação possível é a clareza com que os eleitores atribuem ao prefeito a responsabilidade pela atenção básica. A segunda, empírica, aplica modelos multiníveis a quatro ciclos eleitorais (2005–2020), controlando desigualdade, porte, gênero e competição, e separa duas decisões: a do prefeito, de tentar a reeleição, e a do eleitor, de reelegê-lo. Nos municípios em que as rendas do petróleo superam `r L[4]`% da receita, a regra de petrodependência do livro, os prefeitos têm chances `r pct_aumento(numeros$reel_tenta_or)` maiores de tentar a reeleição. Entre os que tentam, as chances de vencer são `r pct_aumento(numeros$reel_vence_or)` maiores, com um intervalo de confiança que não descarta a ausência de efeito. A vantagem dos municípios petrodependentes está, sobretudo, na decisão de concorrer.
+Desde 1997, quando a Emenda Constitucional 16 autorizou a reeleição de prefeitos, a pergunta sobre o que determina a permanência ou a derrota do incumbente tornou-se central na ciência política brasileira. Este capítulo acrescenta a essa discussão os royalties do petróleo, cuja relação com a reeleição muda de um estudo para outro, como mostrou a @sec-cap2-reeleicao. O argumento se desenvolve em duas frentes complementares. A primeira, analítica, aplica a regressão logística às eleições municipais de 2016: entre os prefeitos que concorreram, os que gastaram mais em saúde por habitante foram reeleitos com mais frequência, e o gasto em educação por aluno não mostra a mesma associação, embora a associação da saúde diminua e a diferença entre os dois gastos perca precisão quando o modelo inclui a região e a receita de impostos do município. Uma explicação possível é a clareza com que os eleitores atribuem ao prefeito a responsabilidade pela atenção básica. A segunda, empírica, aplica modelos multiníveis a quatro ciclos eleitorais (2005–2020), controlando desigualdade, porte, gênero e competição, e separa duas decisões: a do prefeito, de tentar a reeleição, e a do eleitor, de reelegê-lo. Nos municípios em que as rendas do petróleo superam `r L[4]`% da receita, a regra de petrodependência do livro, os prefeitos têm chances `r pct_aumento(numeros$reel_tenta_or)` maiores de tentar a reeleição. Entre os que tentam, as chances de vencer são `r pct_aumento(numeros$reel_vence_or)` maiores, com um intervalo de confiança que não descarta a ausência de efeito. A vantagem dos municípios petrodependentes está, sobretudo, na decisão de concorrer.
 
 *Partes deste capítulo foram publicadas originalmente em: [@leal_barreto_reeleicao_2023]; [@peixoto_uma_2021].*
 
@@ -45,6 +45,7 @@ source("R/figuras/07_fig_cap5.R")
 dados_fig5 <- prepara_ch5()
 source("R/figuras/12_fig_cap5_2016.R")
 dados_2016 <- prepara_ch5_2016()
+source("R/figuras/22_fig_recuperadas_cap5_cap8.R")
 tp <- function(f) fmt(dados_2016$taxa_porte$taxa[dados_2016$taxa_porte$faixa_pop == f], 0)
 faixa <- function(k) tolower(.rotulos_pop[k])
 ```
@@ -111,7 +112,7 @@ A regressão logística é a técnica adequada quando a variável dependente é 
 
 : Variáveis do modelo de reeleição de 2016 {#tbl-variaveis-2016}
 
-O gasto e a eleição pertencem ao mesmo mandato, e por isso o modelo descreve uma associação. Um prefeito popular pode conseguir gastar mais em saúde, e uma prefeitura com mais receita pode gastar mais e reeleger mais, sem que o gasto mude o voto.
+O gasto e a eleição pertencem ao mesmo mandato, e por isso o modelo descreve uma associação. Um prefeito popular pode conseguir gastar mais em saúde, e uma prefeitura com mais receita pode gastar mais e reeleger mais, sem que o gasto mude o voto. Por isso o apêndice do capítulo traz três especificações alternativas, com o partido e a escolaridade do prefeito e a receita de impostos do município (@tbl-cap5-original-2016), e a seção sobre o gasto mostra quanto a associação muda com esses controles.
 
 ### Número Efetivo de Partidos (NEP)
 
@@ -121,7 +122,23 @@ Fórmula: $NEP = \frac{1}{\sum_{i} p_i^2}$, onde $p_i$ é a proporção de votos
 
 ### Resultados: o desempenho dos candidatos à reeleição em 2016
 
-Em 2016, dos `r fmt_n(numeros$r2016_concorreram)` prefeitos que buscaram a reeleição, `r fmt_n(numeros$r2016_reeleitos)` renovaram seus mandatos: taxa de sucesso de `r fmt(numeros$r2016_taxa, 0)`%, ante `r fmt(numeros$r2016_taxa_antes, 0)`% em média nas eleições de 2008 e 2012.
+A @fig-cap5-etapas-2016 mostra as etapas que separam a eleição municipal de 2016 da reeleição do prefeito. Cada barra é o número de municípios que chegaram a uma etapa, com a proporção em relação à etapa anterior entre parênteses, e a parte cinza indica os que ficaram fora naquela passagem.
+
+```{r}
+#| label: fig-cap5-etapas-2016
+#| fig-cap: "Da eleição municipal à reeleição do prefeito, Brasil, 2016"
+#| fig-width: 6.3
+#| fig-height: 2.95
+#| echo: false
+#| warning: false
+#| message: false
+
+faz_fig_etapas_2016()
+```
+
+Dos `r fmt_n(numeros$c5r_municipios)` municípios com eleição, em `r fmt_n(numeros$c5r_podiam)` o prefeito podia tentar a reeleição, e nos demais ele estava no segundo mandato ou impedido por outra razão. Entre os que podiam, `r fmt_n(numeros$c5r_nao_tentaram)` não tentaram, o que corresponde a `r fmt(numeros$c5r_pct_nao_tentaram, 0)`% deles. Concorreram `r fmt_n(numeros$c5r_concorreram)` prefeitos, número que passa a `r fmt_n(numeros$c5r_concorreram_banco)` nos modelos do capítulo, porque eles não incluem Cutias, no Amapá, e `r fmt_n(numeros$c5r_reeleitos)` foram reeleitos. A desistência retirou da disputa mais prefeitos do que a derrota, e por isso a segunda parte do capítulo trata em separado a decisão de concorrer e a de vencer.
+
+A taxa de sucesso dos que concorreram foi de `r fmt(numeros$r2016_taxa, 0)`%, ante `r fmt(numeros$r2016_taxa_antes, 0)`% em média nas eleições de 2008 e 2012.
 
 ```{r}
 #| label: fig-cap5-porte-2016
@@ -136,7 +153,9 @@ faz_fig_cap5_porte(dados_2016, salvar = FALSE)
 
 Em 2016, a taxa de reeleição foi maior nos municípios menores: `r tp(.rotulos_pop[1])`% nos de `r faixa(1)` habitantes, contra `r tp(.rotulos_pop[5])`% nos de `r faixa(5)` e `r tp(.rotulos_pop[6])`% nos de `r faixa(6)` (@fig-cap5-porte-2016). Dentro de cada região, as faixas de maior população têm poucos prefeitos, e as diferenças regionais nessas faixas não permitem leitura segura.
 
-## Gasto em saúde e reeleição em 2016: chances `r pct_aumento(numeros$r2016_saude_or, 1)` maiores a cada `r pct_num(numeros$r2016_passo, 0)` de gasto por habitante
+## Gasto em saúde, gasto em educação e reeleição em 2016
+
+A @fig-cap5-gastos-2016 acompanha o gasto mediano em saúde e em educação ao longo do mandato, pela situação do prefeito em 2016: reeleito, não reeleito, não tentou e impedido de concorrer.
 
 ```{r}
 #| label: fig-cap5-gastos-2016
@@ -149,11 +168,17 @@ Em 2016, a taxa de reeleição foi maior nos municípios menores: `r tp(.rotulos
 faz_fig_cap5_gastos(dados_2016, salvar = FALSE)
 ```
 
-A @fig-cap5-gastos-2016 acompanha o gasto mediano em saúde e em educação ao longo do mandato, pela situação do prefeito em 2016: reeleito, não reeleito, não tentou e impedido de concorrer. Na saúde, os prefeitos reeleitos têm o gasto mediano mais alto de 2014 a 2016, e os não reeleitos, o mais baixo nos quatro anos. Na educação, os não reeleitos também ficam abaixo dos demais, mas os reeleitos não se destacam: de 2014 a 2016, o gasto mediano por aluno é maior entre os que não tentaram.
+Na saúde, os prefeitos reeleitos têm o gasto mediano mais alto de 2014 a 2016, e os não reeleitos, o mais baixo nos quatro anos. Na educação, os não reeleitos também ficam abaixo dos demais, mas os reeleitos não se destacam: de 2014 a 2016, o gasto mediano por aluno é maior entre os que não tentaram.
 
-O modelo mede a diferença entre os dois gastos, e ela é modesta. Entre os `r fmt_n(numeros$r2016_n)` prefeitos que concorreram e têm os dois gastos registrados, um gasto em saúde por habitante `r pct_num(numeros$r2016_passo, 0)` maior está associado a chances `r pct_aumento(numeros$r2016_saude_or, 1)` maiores de reeleição (razão de chances de `r fmt(numeros$r2016_saude_or, 3)`, IC 95%: `r fmt(numeros$r2016_saude_ic[1], 3)`–`r fmt(numeros$r2016_saude_ic[2], 3)`). No prefeito mediano, esse acréscimo equivale a cerca de R$ `r fmt(numeros$r2016_passo * numeros$r2016_saude_mediana, 0)` por habitante por ano. Para a educação, um gasto por aluno `r pct_num(numeros$r2016_passo, 0)` maior corresponde a uma razão de chances de `r fmt(numeros$r2016_educ_or, 3)` (IC 95%: `r fmt(numeros$r2016_educ_ic[1], 3)`–`r fmt(numeros$r2016_educ_ic[2], 3)`).
+O modelo mede a diferença entre os dois gastos, e ela é modesta. Entre os `r fmt_n(numeros$r2016_n)` prefeitos que concorreram e têm os dois gastos registrados, um gasto em saúde por habitante `r pct_num(numeros$r2016_passo, 0)` maior está associado a chances `r pct_aumento(numeros$r2016_saude_or, 1)` maiores de reeleição (razão de chances de `r fmt(numeros$r2016_saude_or, 3)`, IC 95%: `r fmt(numeros$r2016_saude_ic[1], 3)`–`r fmt(numeros$r2016_saude_ic[2], 3)`). No prefeito mediano, esse acréscimo equivale a cerca de R$ `r fmt(numeros$r2016_passo * numeros$r2016_saude_mediana, 0)` por habitante por ano. Para a educação, um gasto por aluno `r pct_num(numeros$r2016_passo, 0)` maior corresponde a uma razão de chances de `r fmt(numeros$r2016_educ_or, 3)` (IC 95%: `r fmt(numeros$r2016_educ_ic[1], 3)`–`r fmt(numeros$r2016_educ_ic[2], 3)`). A tabela completa do modelo está no apêndice do capítulo (@tbl-cap5-modelo-2016).
 
 A diferença entre as duas associações, estimada no mesmo modelo, é uma razão de `r fmt(numeros$r2016_dif_or, 3)` (IC 95%: `r fmt(numeros$r2016_dif_ic[1], 3)`–`r fmt(numeros$r2016_dif_ic[2], 3)`): a saúde se associa mais à reeleição do que a educação, com intervalo que fica no limite da ausência de diferença. O intervalo da educação exclui uma associação do tamanho da estimada para a saúde, mas não exclui uma associação pequena, positiva ou negativa. O dado não mostra que a educação não importa; mostra que, se ela se associa à reeleição, a associação é menor do que a estimada para a saúde. Os dois gastos andam juntos (correlação de `r fmt(numeros$r2016_cor_gastos)` entre os logaritmos), o que torna as duas estimativas mais imprecisas do que seriam isoladas.
+
+A associação depende do que o modelo mantém constante. A @tbl-cap5-gastos-2016, no apêndice do capítulo, reestima as razões de chances dos dois gastos com conjuntos diferentes de controles. A linha A é o modelo descrito acima, e a linha E acrescenta a ele todos os controles da especificação 3 da @tbl-cap5-original-2016, que são a região, a região metropolitana, o PIB per capita, a receita de impostos, o partido e a escolaridade do prefeito e a variação do emprego formal.
+
+Com todos esses controles, a razão de chances da saúde passa de `r fmt(numeros$c5r_ponte_a_saude[1], 3)` para `r fmt(numeros$c5r_ponte_e_saude[1], 3)` (IC 95%: `r fmt(numeros$c5r_ponte_e_saude[2], 3)`–`r fmt(numeros$c5r_ponte_e_saude[3], 3)`). A região e a receita de impostos respondem pela maior parte da redução, como mostram as linhas C e D, que acrescentam uma de cada vez. A receita de impostos está ela própria associada à reeleição na @tbl-cap5-original-2016 e, quando entra no modelo, fica com parte da associação que antes aparecia no gasto em saúde.
+
+O sinal da saúde é o mesmo nas sete linhas da tabela, embora nas três especificações com mais controles o limite inferior do intervalo fique um pouco abaixo de 1. A educação fica perto de 1 em todas elas. A razão entre as duas associações, que é de `r fmt(numeros$c5r_ponte_a_dif[1], 3)` no modelo do capítulo, cai para `r fmt(numeros$c5r_ponte_e_dif[1], 3)` (IC 95%: `r fmt(numeros$c5r_ponte_e_dif[2], 3)`–`r fmt(numeros$c5r_ponte_e_dif[3], 3)`) na linha E, e o seu intervalo já inclui 1 quando só a região é acrescentada. Os dados sustentam, portanto, que mais gasto em saúde acompanhou mais reeleição em 2016, com magnitude que depende dos controles, e não sustentam com a mesma firmeza que a saúde se associe mais à reeleição do que a educação.
 
 No mesmo modelo, a população não se associa à reeleição (razão de chances de `r fmt(numeros$r2016_pop_or)`, IC 95%: `r fmt_ic(numeros$r2016_pop_ic)`), e a diferença entre prefeitos homens e mulheres tem intervalo que inclui 1 (`r fmt(numeros$r2016_genero_or)`, IC 95%: `r fmt_ic(numeros$r2016_genero_ic)`).
 
@@ -161,7 +186,7 @@ No mesmo modelo, a população não se associa à reeleição (razão de chances
 
 Uma explicação é institucional. A responsabilidade pela **atenção básica à saúde** é inequivocamente do município — o eleitor sabe quem é o responsável quando o posto de saúde fecha ou a fila cresce. Na **educação**, a responsabilidade é compartilhada entre União, estados e municípios: o eleitor tem mais dificuldade em atribuir crédito ou culpa ao prefeito especificamente.
 
-Maior clareza de responsabilidade produz maior possibilidade de ser responsabilizado eleitoralmente, o que por sua vez cria maior incentivo para o prefeito investir nessa área como estratégia eleitoral. Se essa explicação vale, a saúde é o setor onde o ciclo de accountability funciona com maior nitidez no nível municipal. O modelo de 2016 é compatível com ela, mas não a testa.
+Maior clareza de responsabilidade produz maior possibilidade de ser responsabilizado eleitoralmente, o que por sua vez cria maior incentivo para o prefeito investir nessa área como estratégia eleitoral. Se essa explicação vale, a saúde é o setor onde o ciclo de accountability funciona com maior nitidez no nível municipal. O modelo de 2016 é compatível com ela, mas não a testa, e a diferença entre saúde e educação que a motiva tem intervalo que inclui a igualdade quando a região e a receita de impostos entram no modelo (@tbl-cap5-gastos-2016).
 
 ## O elo com os royalties: quatro canais de influência
 
@@ -278,6 +303,22 @@ dados_fig5$taxas |>
   kable_styling(font_size = 10)
 ```
 
+A @tbl-margens-ciclo reúne os graus Alta e Ext. Alta em um só grupo. A @fig-cap5-taxa-grau separa os seis graus e mostra, para cada um e para cada eleição de 2008 a 2020, a proporção de reeleitos entre os prefeitos que tentaram, com o intervalo de 95% e, na base de cada painel, o número de prefeitos que tentaram. A linha tracejada repete em todos os painéis a proporção do conjunto dos municípios.
+
+```{r}
+#| label: fig-cap5-taxa-grau
+#| fig-cap: "Reeleitos entre os prefeitos que tentaram, por grau de petrodependência, 2008–2020"
+#| fig-width: 6.3
+#| fig-height: 4.7
+#| echo: false
+#| warning: false
+#| message: false
+
+faz_fig_taxa_grau(taxa_grau_ciclo(dados_fig5))
+```
+
+No grau Ext. Alta, a proporção de reeleitos entre os que tentaram foi de `r fmt(numeros$c5r_ext_2012, 1)`% em 2012 e de `r fmt(numeros$c5r_ext_2016, 1)`% em 2016, ano em que a do conjunto dos municípios foi de `r fmt(numeros$c5r_todos_2016, 1)`%. A estimativa de 2016 vem de `r numeros$c5r_ext_2016_n` prefeitos, e o seu intervalo vai de `r fmt(numeros$c5r_ext_2016_ic[1], 1)`% a `r fmt(numeros$c5r_ext_2016_ic[2], 1)`%. Nos graus Alta e Ext. Alta, cada ponto da figura corresponde a no máximo `r max(numeros$c5r_n_ext, numeros$c5r_n_alta)` prefeitos, e os intervalos quase sempre incluem a linha tracejada. A figura repete o desenho da @tbl-margens-ciclo, com a vantagem dos graus mais altos concentrada em 2016, e mostra que ela se apoia em poucos prefeitos.
+
 ## Os modelos multiníveis
 
 As taxas brutas mostram um padrão, mas não isolam a contribuição específica dos royalties sobre outras características dos municípios. Para isso, estimamos modelos de regressão logística multinível com efeitos mistos (GLMM — *Generalized Linear Mixed Model*), com efeitos aleatórios por ciclo eleitoral e unidade federativa, para cada uma das duas decisões. No modelo de tentar, o desfecho é o prefeito ter concorrido, entre os `r fmt_n(numeros$reeleicao_n)` prefeitos que podiam concorrer. No modelo de vencer, o desfecho é a reeleição, entre os `r fmt_n(numeros$reeleicao_n_concorreu)` que concorreram.
@@ -313,13 +354,13 @@ A vantagem dos municípios petrodependentes aparece sobretudo na decisão de con
 
 No grau Ext. Alta sozinho (`r numeros$reeleicao_mun_ext` municípios), as estimativas são maiores nas duas decisões e mais imprecisas: `r orn("reel_tenta_ext")` para tentar e `r orn("reel_vence_ext")` para vencer. Os dois intervalos incluem 1. Na forma contínua, a razão de chances de vencer é de `r fmt(numeros$vence_cont_or, 3)` por R$ 100 per capita (IC 95%: `r fmt(numeros$vence_cont_ic[1], 3)`–`r fmt(numeros$vence_cont_ic[2], 3)`), também com intervalo que inclui 1 (@fig-cap5-reeleicao).
 
-Juntando as duas decisões, a razão de chances de ser reeleito, entre todos os prefeitos que podiam concorrer, é de `r orn("reel_incond")` pela regra do livro e de `r orn("reel_incond_ext")` no grau Ext. Alta. É essa medida combinada que costuma ser lida como "chances de reeleição", e a decomposição mostra que ela vem mais da entrada na disputa do que da vitória.
+Juntando as duas decisões, a razão de chances de ser reeleito, entre todos os prefeitos que podiam concorrer, é de `r orn("reel_incond")` pela regra do livro e de `r orn("reel_incond_ext")` no grau Ext. Alta. É essa medida combinada que costuma ser lida como "chances de reeleição", e a decomposição mostra que ela vem mais da entrada na disputa do que da vitória. Os coeficientes de todas as variáveis estão no apêndice do capítulo, na @tbl-cap5-modelos-tentar para os modelos de tentar e de ser reeleito entre todos os que podiam concorrer, e na @tbl-cap5-modelos-vencer para os modelos de vencer.
 
 As duas decisões também não variam da mesma forma entre os ciclos, como mostra a seção seguinte.
 
 ### Tamanho da população
 
-Com a competição medida na eleição anterior, a população deixa de se associar à reeleição. Entre os prefeitos que concorreram, a razão de chances do logaritmo da população é de `r orn("populacao")`. O padrão descritivo de 2016, em que as maiores taxas de reeleição ocorrem nos municípios maiores, não aparece no painel quando se controlam desigualdade, desenvolvimento humano e competição anterior.
+Com a competição medida na eleição anterior, a população deixa de se associar à reeleição. Entre os prefeitos que concorreram, a razão de chances do logaritmo da população é de `r orn("populacao")`. O padrão descritivo de 2016, em que a maior taxa de reeleição ocorre nos municípios menores, não aparece no painel quando se controlam desigualdade, desenvolvimento humano e competição anterior.
 
 ### Desigualdade de renda
 
@@ -335,11 +376,11 @@ Entre os que concorreram, **prefeitos homens têm chances `r pct_aumento(numeros
 
 ## Variação por ciclo eleitoral
 
-Para ver se a vantagem muda com o ambiente econômico, os dois modelos foram reestimados com a interação entre o tratamento e o ciclo eleitoral, com os mesmos controles e efeito aleatório por UF. Na decisão de concorrer, a estimativa é parecida em todos os ciclos, de `r oc("tenta", "2005-2008")` em 2005–2008 a `r oc("tenta", "2017-2020")` em 2017–2020: os prefeitos petrodependentes tentam mais a reeleição tanto na bonança quanto na crise. Na vitória, entre os que concorreram, o desenho é outro. A razão de chances é de `r oc("vence", "2005-2008")` em 2005–2008 e de `r oc("vence", "2009-2012")` em 2009–2012, sobe para `r oc("vence", "2013-2016")` na crise de 2013–2016 e fica em `r oc("vence", "2017-2020")` em 2017–2020. No grau Ext. Alta, a estimativa da crise é maior e mais imprecisa: `r oc("vence_ext", "2013-2016")`.
+Para ver se a vantagem muda com o ambiente econômico, os dois modelos foram reestimados com a interação entre o tratamento e o ciclo eleitoral, com os mesmos controles e efeito aleatório por UF (@tbl-cap5-modelos-ciclo). Na decisão de concorrer, a estimativa é parecida em todos os ciclos, de `r oc("tenta", "2005-2008")` em 2005–2008 a `r oc("tenta", "2017-2020")` em 2017–2020: os prefeitos petrodependentes tentam mais a reeleição tanto na bonança quanto na crise. Na vitória, entre os que concorreram, o desenho é outro. A razão de chances é de `r oc("vence", "2005-2008")` em 2005–2008 e de `r oc("vence", "2009-2012")` em 2009–2012, sobe para `r oc("vence", "2013-2016")` na crise de 2013–2016 e fica em `r oc("vence", "2017-2020")` em 2017–2020. No grau Ext. Alta, a estimativa da crise é maior e mais imprecisa: `r oc("vence_ext", "2013-2016")`.
 
 Os intervalos são largos, porque cada ciclo tem de `r n_alta_ciclo[1]` a `r n_alta_ciclo[2]` municípios nos graus Alta e Ext. Alta, e nenhum intervalo por ciclo exclui 1. O que o dado sugere é um contraste entre as duas decisões: a entrada na disputa é maior em todos os ciclos, e a vantagem na urna aparece sobretudo na crise.
 
-Uma explicação compatível com esse padrão é o amortecimento fiscal. Mesmo depois da queda do petróleo, os municípios dos graus Alta e Ext. Alta (dose de 2009–2013) continuaram gastando mais em saúde por habitante do que os demais. A mediana do gasto deles era `r gr(2013)` maior em 2013, `r gr(2016)` maior em 2016 e `r gr(2020)` maior em 2020. A diferença encolheu, mas não sumiu. Numa crise que derrubou a taxa geral de reeleição, entre todos os que podiam concorrer, para `r tx("Todos", "2013-2016")`%, o prefeito que corta menos do que os vizinhos sai melhor na comparação, e a primeira parte deste capítulo mostrou que o gasto em saúde rende votos. O livro não estima essa mediação: ela fica como hipótese que os dados acima não contradizem.
+Uma explicação compatível com esse padrão é o amortecimento fiscal. Mesmo depois da queda do petróleo, os municípios dos graus Alta e Ext. Alta (dose de 2009–2013) continuaram gastando mais em saúde por habitante do que os demais. A mediana do gasto deles era `r gr(2013)` maior em 2013, `r gr(2016)` maior em 2016 e `r gr(2020)` maior em 2020. A diferença encolheu, mas não sumiu. Numa crise que derrubou a taxa geral de reeleição, entre todos os que podiam concorrer, para `r tx("Todos", "2013-2016")`%, o prefeito que corta menos do que os vizinhos sai melhor na comparação, e a primeira parte deste capítulo mostrou que o gasto em saúde está associado à reeleição. O livro não estima essa mediação: ela fica como hipótese que os dados acima não contradizem.
 
 ## O efeito de seleção eleitoral
 
@@ -351,10 +392,86 @@ O que os dados não dizem é por que esses prefeitos concorrem mais. Pode ser co
 
 Este capítulo respondeu a uma das perguntas mais diretas do livro — os royalties ajudam a reeleger prefeitos? — separando duas decisões. Pela regra do livro, os prefeitos petrodependentes tentam mais a reeleição: chances `r pct_aumento(numeros$reel_tenta_or)` maiores de concorrer. Entre os que concorrem, a vantagem na urna é menor e incerta (chances `r pct_aumento(numeros$reel_vence_or)` maiores, com intervalo que inclui a ausência de efeito) e aparece sobretudo na crise de 2013–2016, quando os municípios petrodependentes, mesmo perdendo royalties, continuaram gastando mais em saúde por habitante do que os demais. O mecanismo, portanto, não é apenas fiscal (royalties → gastos visíveis → votos): passa também pela decisão de concorrer, que é onde a diferença é mais nítida. Por que esses prefeitos concorrem mais, o capítulo não estabelece.
 
-O modelo das eleições de 2016 trouxe um achado que conecta os dois eixos do livro: entre os prefeitos que concorreram, um gasto em saúde por habitante `r pct_num(numeros$r2016_passo, 0)` maior se associa a chances `r pct_aumento(numeros$r2016_saude_or, 1)` maiores de reeleição, e o gasto em educação por aluno não mostra associação do mesmo tamanho. Uma explicação é institucional: a atribuição de responsabilidade pela atenção básica é municipal, enquanto a educação tem responsabilidade compartilhada entre os três níveis de governo. Como o gasto e a eleição são do mesmo mandato, o modelo não separa o efeito do gasto sobre o voto de outras razões pelas quais prefeitos que gastam mais em saúde são reeleitos. A cadeia que a introdução anunciou (petrodependência → orçamento → saúde → reeleição) fica, assim, com elos medidos separadamente, e não com o encadeamento estimado.
+O modelo das eleições de 2016 trouxe um achado que conecta os dois eixos do livro: entre os prefeitos que concorreram, um gasto em saúde por habitante `r pct_num(numeros$r2016_passo, 0)` maior se associa a chances `r pct_aumento(numeros$r2016_saude_or, 1)` maiores de reeleição, e o gasto em educação por aluno não mostra associação do mesmo tamanho. Com a região, a receita de impostos e os demais controles da especificação mais completa, a associação da saúde cai para `r pct_aumento(numeros$c5r_ponte_e_saude[1], 1)`, com intervalo que vai de chances `r pct_abs(1 - numeros$c5r_ponte_e_saude[2], 1)` menores a `r pct_aumento(numeros$c5r_ponte_e_saude[3], 1)` maiores, e o intervalo da diferença em relação à educação passa a incluir a igualdade. Uma explicação para essa diferença, onde ela aparece, é institucional: a atribuição de responsabilidade pela atenção básica é municipal, enquanto a educação tem responsabilidade compartilhada entre os três níveis de governo. Como o gasto e a eleição são do mesmo mandato, o modelo não separa o efeito do gasto sobre o voto de outras razões pelas quais prefeitos que gastam mais em saúde são reeleitos. A cadeia que a introdução anunciou (petrodependência → orçamento → saúde → reeleição) fica, assim, com elos medidos separadamente, e não com o encadeamento estimado.
 
-O resultado tem implicações para a teoria da democracia. O modelo de accountability eleitoral pressupõe que o eleitor pune os maus gestores e recompensa os bons. O que os dados mostram é mais complexo: os eleitores recompensam os gestores *visíveis*, e os royalties amplificam a visibilidade dos gestores independentemente da qualidade real dos serviços prestados. O paradoxo — royalties aumentam votos sem necessariamente aumentar bem-estar — não é irracionalidade do eleitor, mas a consequência lógica de um ambiente informacional em que o que é visível (obras, empregos) é mais saliente do que o que é medível (mortalidade infantil, taxa de escolarização). Essa assimetria de visibilidade é, ela própria, um achado político relevante que o estudo de caso do capítulo seguinte explorará em profundidade.
+O resultado tem implicações para a teoria da democracia. O modelo de accountability eleitoral pressupõe que o eleitor pune os maus gestores e recompensa os bons. O que os dados mostram é mais complexo: os eleitores recompensam os gestores *visíveis*, e os royalties amplificam a visibilidade dos gestores independentemente da qualidade real dos serviços prestados. O paradoxo — royalties aumentam votos sem necessariamente aumentar bem-estar — não é irracionalidade do eleitor, mas a consequência lógica de um ambiente informacional em que o que é visível (obras, empregos) é mais saliente do que o que é medível (mortalidade infantil, taxa de escolarização). Essa assimetria de visibilidade é, ela própria, um achado político relevante. O estudo de caso do capítulo seguinte não a testa. Ele descreve a eleição de 2020 em Campos dos Goytacazes, em que o prefeito de um município petrodependente tentou a reeleição e perdeu, e os temas que as candidaturas levaram ao horário eleitoral.
 
 ## Síntese do capítulo
 
-Os royalties estão associados, sobretudo, à decisão do prefeito de tentar a reeleição: pela regra do livro, as chances de concorrer são `r pct_aumento(numeros$reel_tenta_or)` maiores nos municípios petrodependentes. Entre os que concorrem, a vantagem na urna é de `r pct_aumento(numeros$reel_vence_or)`, com intervalo que inclui a ausência de efeito, e aparece mais na crise de 2013–2016, quando os petrodependentes, mesmo perdendo royalties, continuaram gastando mais em saúde do que os demais. A seleção, que a literatura costuma supor, aparece aqui medida: o que distingue os municípios petrodependentes é mais quem entra na disputa do que quem vence nela. O diferencial entre saúde e educação em 2016 é compatível com essa leitura: o gasto que o eleitor atribui claramente ao prefeito é o que se associa à reeleição. O paradoxo é político: mais petróleo está associado a mais prefeitos na disputa e, na crise, a mais vitórias, sem gerar necessariamente mais bem-estar — a assimetria de visibilidade entre o que é vistoso e o que é eficaz é ela própria um resultado de política relevante para a teoria democrática.
+Os royalties estão associados, sobretudo, à decisão do prefeito de tentar a reeleição: pela regra do livro, as chances de concorrer são `r pct_aumento(numeros$reel_tenta_or)` maiores nos municípios petrodependentes. Entre os que concorrem, a vantagem na urna é de `r pct_aumento(numeros$reel_vence_or)`, com intervalo que inclui a ausência de efeito, e aparece mais na crise de 2013–2016, quando os petrodependentes, mesmo perdendo royalties, continuaram gastando mais em saúde do que os demais. A seleção, que a literatura costuma supor, aparece aqui medida: o que distingue os municípios petrodependentes é mais quem entra na disputa do que quem vence nela. Em 2016, o gasto em saúde se associa à reeleição em todas as especificações, com magnitude que diminui quando o modelo inclui a região e a receita de impostos, e a diferença em relação ao gasto em educação não se mantém com esses controles. O paradoxo é político: mais petróleo está associado a mais prefeitos na disputa e, na crise, a mais vitórias, sem gerar necessariamente mais bem-estar — a assimetria de visibilidade entre o que é vistoso e o que é eficaz é ela própria um resultado de política relevante para a teoria democrática.
+
+## Apêndice: tabelas completas dos modelos {#sec-cap5-tabelas}
+
+Este apêndice reúne os coeficientes de todas as variáveis dos modelos do capítulo. Os valores são razões de chances, com o intervalo de 95% entre parênteses. As tabelas leem o Índice de Gini e os dois componentes do IDHM para uma diferença de 0,1, como o texto, ao passo que a @fig-cap5-reeleicao mostra o Gini para a diferença de 1, que é a amplitude inteira do índice. Os valores do Gini na figura são por isso muito menores do que os das tabelas, embora venham dos mesmos modelos.
+
+A @tbl-cap5-modelos-tentar traz os modelos estimados entre todos os prefeitos que podiam concorrer, nos quatro ciclos. As duas primeiras colunas têm como desfecho tentar a reeleição, e as duas últimas, ser reeleito, tenha o prefeito tentado ou não. Em cada par, a petrodependência entra primeiro pela regra do livro, acima de `r L[4]`% da receita, e depois pelo grau Ext. Alta, acima de `r L[5]`%.
+
+```{r}
+#| label: tbl-cap5-modelos-tentar
+#| tbl-cap: "Modelos multiníveis de tentar a reeleição e de ser reeleito, 2008–2020"
+#| echo: false
+#| warning: false
+#| message: false
+
+kbl_recuperada(tab_glmer_tentar(dados_fig5))
+```
+
+A @tbl-cap5-modelos-vencer traz os modelos de vencer, estimados só entre os prefeitos que concorreram, com as três formas da petrodependência: a regra do livro, o grau Ext. Alta e as rendas do petróleo per capita.
+
+```{r}
+#| label: tbl-cap5-modelos-vencer
+#| tbl-cap: "Modelos multiníveis de vencer entre os prefeitos que tentaram, 2008–2020"
+#| echo: false
+#| warning: false
+#| message: false
+
+kbl_recuperada(tab_glmer_vencer(dados_fig5))
+```
+
+A @tbl-cap5-modelos-ciclo traz os modelos em que a razão de chances da petrodependência é estimada em cada ciclo eleitoral, para a decisão de tentar e para a de vencer, esta com a regra do livro e com o grau Ext. Alta.
+
+```{r}
+#| label: tbl-cap5-modelos-ciclo
+#| tbl-cap: "Modelos multiníveis com a petrodependência separada por ciclo eleitoral, 2008–2020"
+#| echo: false
+#| warning: false
+#| message: false
+
+kbl_recuperada(tab_glmer_ciclo(dados_fig5))
+```
+
+A @tbl-cap5-modelo-2016 traz o modelo da reeleição em 2016, com os gastos em saúde e em educação e os controles do modelo de vencer.
+
+```{r}
+#| label: tbl-cap5-modelo-2016
+#| tbl-cap: "Modelo multinível da reeleição em 2016, com gastos em saúde e educação"
+#| echo: false
+#| warning: false
+#| message: false
+
+kbl_recuperada(tab_modelo_2016(dados_2016))
+```
+
+A @tbl-cap5-original-2016 traz três especificações alternativas da reeleição em 2016, estimadas por regressão logística sem efeito de estado. A primeira tem as características do município, entre elas a região, a região metropolitana e a parcela da receita que vem de impostos. A segunda acrescenta o gênero, a escolaridade e o partido do prefeito, e a terceira, os gastos em saúde e em educação e a variação do emprego formal. Nelas a competição é medida pelo NEP da própria eleição de 2016, e os gastos entram em reais, e não em logaritmo.
+
+```{r}
+#| label: tbl-cap5-original-2016
+#| tbl-cap: "Três especificações da reeleição em 2016 com partido, escolaridade e receita própria"
+#| echo: false
+#| warning: false
+#| message: false
+
+kbl_recuperada(tab_original_2016())
+```
+
+A @tbl-cap5-gastos-2016 liga o modelo do capítulo a essas especificações. Cada linha reporta a razão de chances de um gasto `r pct_num(numeros$r2016_passo, 0)` maior em saúde e em educação e a razão entre as duas. As linhas A e B são o modelo do capítulo, a segunda só com os municípios que têm todos os dados, as linhas C, D e E acrescentam controles a ele, e as linhas F e G partem da especificação 3, com os gastos em logaritmo, a primeira com a medida de gasto do capítulo e a segunda com a da @tbl-cap5-original-2016, que exige registro nos quatro anos do mandato.
+
+```{r}
+#| label: tbl-cap5-gastos-2016
+#| tbl-cap: "Gastos em saúde e educação e reeleição em 2016, por conjunto de controles"
+#| echo: false
+#| warning: false
+#| message: false
+
+kbl_recuperada(tab_gastos_2016(), primeira = "4.4cm")
+```

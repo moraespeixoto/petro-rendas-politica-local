@@ -96,7 +96,7 @@ painel <- dados_fig$painel
 
 ## Introdução
 
-Em 2013, Quissamã — um município de pouco mais de 20 mil habitantes no litoral norte fluminense — gastava mais de R$ 1.500 per capita em saúde, valor próximo ao de países europeus de renda média. Campos dos Goytacazes sustentava uma rede de atenção básica construída sobre uma bonança que representava mais de 70% do orçamento municipal. Rio das Ostras havia triplicado sua população em dez anos, financiando cada UBS, cada equipe de saúde da família e cada campanha de vacinação com petróleo extraído ao largo de sua costa. Quando o barril despencou de US$ 115, em junho de 2014, para US$ 35, em fevereiro de 2016, esses municípios não perderam apenas receita — perderam a infraestrutura fiscal sobre a qual haviam construído serviços de saúde para centenas de milhares de pessoas.
+Em 2013, Quissamã — um município de pouco mais de 20 mil habitantes no litoral norte fluminense — gastava mais de R$ 1.500 per capita em saúde, valor próximo ao de países europeus de renda média. Campos dos Goytacazes sustentava uma rede de atenção básica construída sobre uma renda que era mais da metade do orçamento municipal. Rio das Ostras havia triplicado sua população em dez anos, financiando cada UBS, cada equipe de saúde da família e cada campanha de vacinação com petróleo extraído ao largo de sua costa. Quando o barril despencou de US$ 115, em junho de 2014, para US$ 35, em fevereiro de 2016, esses municípios não perderam apenas receita — perderam a infraestrutura fiscal sobre a qual haviam construído serviços de saúde para centenas de milhares de pessoas.
 
 Este capítulo parte de uma constatação do capítulo anterior: os royalties chegam ao caixa municipal sem se converter proporcionalmente em bem-estar duradouro. A pergunta central é se o choque de 2014, ao reduzir as receitas de royalties, causou uma deterioração nos serviços públicos de saúde dos municípios petrodependentes, e se essa deterioração foi proporcional ao grau de dependência prévia. A resposta é mais modesta do que a hipótese de colapso sugere.
 
@@ -114,6 +114,36 @@ A resposta é mais estreita do que a pergunta. O gasto total em saúde dos munic
 A literatura sobre a maldição dos recursos, discutida na @sec-cap2-teoria, ajuda a prever o que acontece com a saúde quando a renda do petróleo sobe e depois cai. No modelo de Robinson, Torvik e Verdier [-@robinson2006], uma alta duradoura da renda torna o cargo mais valioso e leva o governante a contratar mais servidores entre os que o apoiam. O modelo não trata de saúde, mas sugere que parte da renda vira despesa difícil de cortar, como a de equipes e unidades de atendimento. Caselli e Michaels [-@caselliOilWindfallsImprove2013] mostram que o gasto declarado pelos municípios do litoral com petróleo aumentou sem melhora equivalente nos serviços. Este capítulo examina uma possibilidade diferente da do dinheiro que some, a de um sistema de saúde que cresce com uma receita instável e perde financiamento quando ela cai.
 
 A tese de Denise Terra [-@terra2007] mostra, para Campos dos Goytacazes, que a parte do investimento em obras destinada aos setores mais pobres da cidade caiu e não se recuperou quando os royalties cresceram, como se viu na @sec-cap2-campos. O estudo termina em 2004 e não trata da queda da renda. Se a atenção básica também depender dela, porém, quem mais perde com um corte são os moradores que só têm o SUS, em geral os dos bairros mais pobres.
+
+### A municipalização da saúde depois de 1988
+
+As eleições diretas dos anos 1980 devolveram a governadores e prefeitos a autoridade política baseada no voto, e a Constituição de 1988 descentralizou a receita, mas nenhuma das duas mudanças transferiu a estados e municípios, de imediato, a gestão das políticas sociais [@arretcheRelacoesFederativasNas2002, p. 29]. A parcela dos municípios na receita tributária disponível, que era de cerca de 11% em 1988, chegou a 16% em 2000 [@ribeiroPartidosPoliticasSociais2005, p. 18], ao passo que, no início da década de 1990, o governo federal ainda respondia pela gestão e pelo financiamento da saúde e da assistência social, entre outras políticas [@arretcheRelacoesFederativasNas2002, p. 30]. Os constituintes adotaram competências concorrentes na maior parte das políticas sociais, de modo que qualquer ente da federação estava autorizado a manter programas de saúde e nenhum estava obrigado a fazê-lo [@arretcheFederalismoPoliticasSociais2004, p. 22]. A descentralização dessas políticas foi um programa posterior, executado ao longo da década de 1990, depois de restabelecidas as instituições federativas [@arretcheRelacoesFederativasNas2002, p. 27].
+
+Desse programa resultou uma divisão de tarefas em que a União, com exceção do ensino fundamental, é o principal financiador das políticas sociais e normatiza e coordena as relações entre os governos [@arretcheFederalismoPoliticasSociais2004, p. 24], e os municípios executam. A coordenação se fez por transferências condicionadas, nas quais o governo federal repassa verbas segundo metas ou programas definidos nacionalmente, sem retirar dos governos subnacionais a autonomia de gestão [@abrucio_coordenacao_2005, p. 53]. Na saúde, as políticas dos governos locais passaram a depender das transferências federais e das regras do Ministério da Saúde [@arretcheFederalismoPoliticasSociais2004, p. 22], e o modelo separou o financiamento, dividido entre as três esferas, da provisão dos serviços, entregue aos municípios [@arretcheRelacoesFederativasNas2002, p. 41]. Em 2004, Souza já descrevia os governos locais como os principais provedores das ações de saúde pública no país [@souzaGovernosLocaisGestao2004, p. 29].
+
+O sistema que se municipalizou na década de 1990 tinha sido proposto antes da Constituição. O movimento sanitário, cuja origem coincide com os projetos de medicina comunitária da década de 1970 [@silvaMunicipalizacaoSaudePoder2001, p. 15-16], reuniu sanitaristas, profissionais da área médica, lideranças locais e movimentos sociais contra a centralização dos programas e da gestão dos recursos [@abrucio_coordenacao_2005, p. 58]. Em 1986, a VIII Conferência Nacional de Saúde levou a Brasília mais de 5.000 participantes e consolidou a doutrina do Sistema Único de Saúde (SUS), descrito como universal, igualitário, participativo, descentralizado e integral [@silvaMunicipalizacaoSaudePoder2001, p. 22]. O texto constitucional preservou os princípios aprovados na conferência [@silvaMunicipalizacaoSaudePoder2001, p. 28], e o SUS foi estabelecido com a universalidade, a integralidade e a igualdade da assistência como critérios básicos, ao lado da descentralização da gestão e da participação da comunidade [@abrucio_coordenacao_2005, p. 58].
+
+A regulamentação veio em duas leis de 1990. A Lei 8.080, de 19 de setembro, atribuiu à direção municipal do SUS a tarefa de planejar, organizar, controlar e avaliar as ações de saúde e de gerir e executar os serviços públicos [@silvaMunicipalizacaoSaudePoder2001, p. 50], mas foi sancionada com vetos aos pontos que previam a transferência direta e automática de recursos federais aos fundos estaduais e municipais e a participação da população em conferências e conselhos [@silvaMunicipalizacaoSaudePoder2001, p. 29]. A Lei 8.142, de 28 de dezembro, tratou dos dois pontos vetados, a participação da população e a transferência de recursos a estados e municípios [@silvaMunicipalizacaoSaudePoder2001, p. 29]. Nenhuma das duas leis definiu os montantes, as fontes e os fluxos do financiamento entre os governos [@levcovitz_politica_2001, p. 274], e os critérios e os fluxos dos repasses acabaram definidos por portarias do Ministério da Saúde, que normatizaram as relações entre as esferas de governo não previstas nas duas leis [@levcovitz_politica_2001, p. 273].
+
+### As Normas Operacionais Básicas
+
+As Normas Operacionais Básicas (NOBs) são portarias do ministro da Saúde que regulam a divisão de responsabilidades, as relações entre gestores e os critérios de transferência de recursos federais para estados e municípios [@levcovitz_politica_2001, p. 273]. Na década de 1990 foram editadas a de 1991, a de 1992, que substituiu a primeira [@levcovitz_politica_2001, p. 274], a de 1993 e a de 1996, e cada uma podia ser substituída à medida que a descentralização avançava. Como o financiamento federal era parcela grande do gasto público em saúde, o critério de repasse definia também a autonomia de gestão de cada esfera de governo [@levcovitz_politica_2001, p. 273]. As normas não tratam das fontes de financiamento do sistema nem das relações entre o setor público e o privado, e por isso não se pode esperar delas a solução dos problemas estruturais do sistema [@levcovitz_politica_2001, p. 273].
+
+A NOB 01/91 introduziu a habilitação, mecanismo pelo qual estados e municípios aderiam à política federal de descentralização e se capacitavam a receber as transferências [@arretcheRelacoesFederativasNas2002, p. 43]. O repasse dependia de convênio e era condicionado à produção de serviços [@levcovitz_politica_2001, p. 274], o que deixava estados e municípios na posição de produtores de procedimentos médicos, pagos como as empresas privadas contratadas [@levcovitz_politica_2001, p. 275]. A norma foi criticada pelo formato centralizador, e ainda assim 1.074 municípios tinham assinado o convênio dela ou da NOB 01/92, a sua substituta, até o fim de 1993 [@levcovitz_politica_2001, p. 274]. Levcovitz, Lima e Machado consideram que a ampliação do envolvimento municipal foi provavelmente o principal avanço das duas normas, porque os convênios foram, para muitos municípios, a primeira aproximação com as questões operacionais do SUS [@levcovitz_politica_2001, p. 275].
+
+A NOB 01/93, publicada pela Portaria 545, de 20 de maio de 1993, deu forma operacional ao documento de um grupo do Ministério da Saúde de que participavam representantes dos secretários municipais e estaduais de saúde [@levcovitz_politica_2001, p. 276]. A norma criou três formas de gestão municipal, a incipiente, a parcial e a semiplena, com responsabilidades e prerrogativas crescentes, e na semiplena o município passava a receber os recursos federais em tetos mensais globais, que não dependiam do volume de serviços produzidos [@silvaMunicipalizacaoSaudePoder2001, p. 33]. Foi a primeira vez que se fez a transferência do Fundo Nacional de Saúde aos fundos municipais, chamada de fundo a fundo e prevista na legislação de 1990, embora ela só tenha começado em novembro de 1994 e alcançasse 24 municípios em dezembro daquele ano e 137 em 1996 [@levcovitz_politica_2001, p. 277]. A mesma norma institucionalizou as comissões intergestores como instâncias permanentes de negociação [@silvaMunicipalizacaoSaudePoder2001, p. 33]. A Tripartite, com União, estados e municípios, já funcionava desde a vigência da NOB 01/91, e a norma de 1993 a tornou permanente. As Bipartites, com cada estado e os seus municípios, foram criadas por ela [@levcovitz_politica_2001, p. 284] e passaram a deliberar sobre a habilitação dos municípios e sobre o teto financeiro de cada um [@levcovitz_politica_2001, p. 278].
+
+A NOB 01/96, editada em novembro de 1996 e implantada a partir de 1998, substituiu as três formas por duas condições de gestão municipal, a plena da atenção básica e a plena do sistema municipal [@levcovitz_politica_2001, p. 279]. Na primeira, o município programa os serviços básicos, gerencia as unidades ambulatoriais próprias e executa as ações básicas de vigilância sanitária e epidemiológica. Na segunda, programa também os serviços especializados e hospitalares e garante a prestação de serviços em seu território. As duas exigem a comprovação de que o conselho e o fundo municipal de saúde funcionam [@silvaMunicipalizacaoSaudePoder2001, p. 35]. A norma criou para a atenção básica um piso por habitante, o Piso da Atenção Básica (PAB), que portarias posteriores dividiram em uma parte fixa, transferida todos os meses ao fundo municipal, e uma parte variável [@levcovitz_politica_2001, p. 279]. O piso não está sujeito a revisão pela produção de serviços [@levcovitz_politica_2001, p. 288]. A parte variável pagava um incentivo por equipe do Programa de Agentes Comunitários de Saúde (PACS) e do Programa de Saúde da Família (PSF), maior quanto maior a população coberta, e foi por ela que a norma, diferentemente das anteriores, procurou induzir a mudança do modelo de assistência [@levcovitz_politica_2001, p. 285-286].
+
+Em dezembro de 2000, 99% dos 5.506 municípios brasileiros estavam habilitados em uma das duas condições [@levcovitz_politica_2001, p. 280], e as transferências diretas entre fundos de saúde correspondiam a 60% dos recursos federais da assistência, a maior parte destinada aos fundos municipais [@levcovitz_politica_2001, p. 284]. Os estudos citados permitem três conclusões sobre as normas. A primeira é que a adesão dos municípios acompanhou a edição das normas, porque o Ministério da Saúde condicionou as transferências à adesão e os municípios se dispuseram a assumir os serviços quando a incerteza sobre o repasse diminuiu [@arretcheRelacoesFederativasNas2002, p. 43; @arretcheFederalismoPoliticasSociais2004, p. 22, 24]. A segunda é que a habilitação gradual serviu de aprendizado, pois o município que passou por vários tipos de habilitação e alcançou as modalidades mais exigentes tinha melhores condições institucionais e administrativas para gerir a saúde [@vianaDescentralizacaoFederalismoPolitica2002, p. 505]. A terceira é que a municipalização não reduziu a autoridade federal, já que o Ministério da Saúde ampliou o seu poder de induzir e de regular ao vincular as novas transferências a ações e programas [@levcovitz_politica_2001, p. 269].
+
+### O poder local e a receita do município
+
+A legislação do SUS delegou responsabilidades aos governantes municipais e a outros atores locais, como os conselhos de saúde, que em conjunto a literatura denomina poder local [@silvaMunicipalizacaoSaudePoder2001, p. 51]. O uso que cada município fez dessas responsabilidades variou, e Arretche e Marques examinaram a variação em 1.643 municípios [@arretche_municipalizacao_2002, p. 455]. A oferta de serviços ambulatoriais pela prefeitura era maior onde a capacidade de gasto ou de arrecadação era maior, embora com correlações baixas, próximas de 0,1 [@arretche_municipalizacao_2002, p. 471]. Essa oferta não acompanhou a intensidade da competição nas eleições majoritárias, nem a força do prefeito na Câmara de Vereadores [@arretche_municipalizacao_2002, p. 468]. Os autores concluem que a expansão dos serviços ambulatoriais municipais depende das regras de operação do SUS e da capacidade de investimento do município, e que a disputa entre partidos não a explica [@arretche_municipalizacao_2002, p. 478]. A gestão da rede hospitalar dependia de outras condições. As mais importantes, para os autores, são a adesão anterior do município às condições de gestão da NOB 01/93, cujo resultado se acumula no tempo, e a capacidade de arrecadação tributária já desenvolvida, que supõe burocracia e conhecimento técnico instalados na prefeitura [@arretche_municipalizacao_2002, p. 474, 478-479].
+
+A tese de Ribeiro chega a resultado próximo para o gasto. Em 3.213 municípios, o partido do prefeito, a competição na eleição para a prefeitura e a fragmentação da Câmara [@ribeiroPartidosPoliticasSociais2005, p. 8] explicam juntos 7,8% da variação do gasto com saúde e saneamento [@ribeiroPartidosPoliticasSociais2005, p. 157]. Mantidos constantes o gasto anterior e as condições socioeconômicas do município, as prefeituras do PT gastaram mais em saúde e saneamento do que as da maioria dos outros partidos [@ribeiroPartidosPoliticasSociais2005, p. 158-159], embora o próprio autor considere reduzida a diferença [@ribeiroPartidosPoliticasSociais2005, p. 160]. A competição política não teve relação estável com o gasto social, já que o sentido da associação muda de uma política para outra e de um modelo para outro [@ribeiroPartidosPoliticasSociais2005, p. 159]. A tese mede o esforço de gasto das prefeituras, e não a provisão dos serviços [@ribeiroPartidosPoliticasSociais2005, p. 10], de modo que as duas pesquisas tratam de desfechos diferentes e coincidem em que a disputa partidária explica pouco do que o município faz na saúde.
+
+As petro-rendas importam para a saúde porque o município executa a atenção básica e paga parte dela com os recursos do próprio caixa. A NOB 01/96 passou aos municípios a responsabilidade pela gestão e pela execução direta da atenção básica [@levcovitz_politica_2001, p. 279], o financiamento ficou dividido entre as três esferas de governo [@arretcheRelacoesFederativasNas2002, p. 41], e os recursos de que a esfera local dispõe influenciam o provimento de serviços públicos universais [@souzaGovernosLocaisGestao2004, p. 28]. Num município em que as petro-rendas são parcela grande da receita, a queda dessa renda reduz a capacidade de gasto de quem executa a atenção básica. As seções seguintes examinam se essa redução chegou ao gasto em saúde e aos serviços que ele paga.
 
 ### O canal institucional: a Lei 12.858/2013 e o gasto adicional
 
@@ -247,13 +277,142 @@ A escala ordinal — e não binária ou contínua — reflete uma decisão metod
 
 Os limiares (1%, 5%, 10%, 15%, 25%) refletem distinções substantivas: abaixo de 1%, os royalties são fiscalmente irrelevantes; entre 5% e 15%, começam a moldar decisões orçamentárias e a substituir receitas próprias; acima de 25%, a dependência é estrutural — o orçamento de saúde oscila com o barril. O Apêndice A.3 compara o resultado da dose com dois binários: o da regra do livro, que separa os graus Alta e Ext. Alta dos demais, e o do grau Ext. Alta sozinho, como teste de robustez.
 
-A distribuição confirma a concentração geográfica esperada: a grande maioria dos municípios está nas categorias de dose baixa, enquanto um grupo pequeno — principalmente municípios da Bacia de Campos no Rio de Janeiro — atinge Alta e Ext. Alta. Esse contraste é analiticamente favorável: o grupo de controle é grande e diverso, reduzindo o risco de comparações espúrias.
+A distribuição confirma a concentração geográfica esperada: a grande maioria dos municípios está nas categorias de dose baixa, enquanto um grupo pequeno, de `r numeros$c4_tratados` municípios, atinge Alta e Ext. Alta. O Rio de Janeiro é o estado com mais municípios nesse grupo, `r numeros$ps_n_dep_rj`, e os demais estão no Rio Grande do Norte, no Espírito Santo, em Sergipe, na Bahia e em outros sete estados. Esse contraste é analiticamente favorável: o grupo de controle é grande e diverso, reduzindo o risco de comparações espúrias.
 
 ## Análise descritiva
 
+```{r carga-saude-rj}
+#| include: false
+if (!exists("faz_fig_saude_areas")) source("R/figuras/23_fig_petrorendas_saude.R")
+p4 <- dados_petrorendas(); q4 <- dados_saude_rj()
+```
+
+Esta seção descreve os dados em três passos, antes dos modelos. O primeiro mostra quanto da receita dos municípios brasileiros vem dos impostos que eles mesmos arrecadam, porque é essa base que resta quando uma transferência cai. O segundo acompanha a despesa em saúde paga com recursos próprios nos municípios do estado do Rio de Janeiro. O terceiro, nas duas últimas subseções, passa ao gasto total em saúde, primeiro em alguns municípios fluminenses e depois em todos os municípios do país, por categoria de dose.
+
+### A base própria de arrecadação
+
+A maior parte da receita de um município brasileiro vem de transferências da União e do estado, e a parte que ele arrecada é pequena. A @fig-impostos-regiao mede essa parte pela parcela dos impostos municipais, como o IPTU e o ISS, na receita total, segundo os indicadores do SIOPS, de 2006 a 2019. Cada linha é a média simples dos municípios de uma região, e a linha preta é a média de todos os municípios do país.
+
+```{r}
+#| label: fig-impostos-regiao
+#| fig-cap: "Impostos na receita dos municípios, por região, 2006–2019"
+#| fig-width: 6.1
+#| fig-height: 4.1
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_impostos_regiao(q4)
+```
+
+Em 2014, os impostos eram `r fmt(numeros$ps_imp_br_2014, 1)`% da receita no município médio do país. A média ia de `r fmt(numeros$ps_imp_co_2014, 1)`% no Centro-Oeste a `r fmt(numeros$ps_imp_ne_2014, 1)`% no Nordeste, que tem a menor parcela em todos os anos da série. A parcela caiu em todas as regiões em 2016, quando a média nacional foi de `r fmt(numeros$ps_imp_br_2016, 1)`%, e em 2019 estava em `r fmt(numeros$ps_imp_br_2019, 1)`%. Em nenhuma região e em nenhum ano, portanto, o município médio tirou dos próprios impostos um décimo da sua receita.
+
+A diferença entre as regiões é menor do que a diferença entre municípios pequenos e grandes. A @fig-impostos-porte repete a medida em sete faixas de população, dos municípios de até 5 mil habitantes aos de mais de 500 mil, também na média simples dos municípios de cada faixa.
+
+```{r}
+#| label: fig-impostos-porte
+#| fig-cap: "Impostos na receita dos municípios, por tamanho da população, 2006–2019"
+#| fig-width: 6.1
+#| fig-height: 4.2
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_impostos_porte(q4)
+```
+
+A parcela dos impostos cresce com a população em todos os anos, e as sete linhas não se cruzam. Em 2019, ela era de `r fmt(numeros$ps_imp_ate5_2019, 1)`% nos municípios de até 5 mil habitantes e de `r fmt(numeros$ps_imp_mais500_2019, 1)`% nos de mais de 500 mil. Como `r fmt(numeros$ps_pct_ate20, 1)`% dos municípios tinham até 20 mil habitantes nesse ano, a média nacional descreve principalmente os pequenos, e só nas cidades de mais de 500 mil habitantes os impostos passam de um quarto da receita.
+
+Essa base estreita explica por que os municípios dependem de transferências e, onde elas existem, de petro-rendas. A literatura não chegou a um acordo sobre se os royalties reduzem a arrecadação local (@sec-cap2-gasto), e as duas figuras não tratam dessa questão, porque descrevem todos os municípios do país e não comparam os que recebem petro-rendas com os demais. Elas importam aqui por outra razão. Um município em que as petro-rendas chegaram a metade da receita, como os do @sec-petrodependencia, não tem como repor a perda com os seus impostos em um ou dois anos, de modo que a despesa que essa renda pagava é cortada, ou passa a ser paga por outra transferência. A despesa em saúde com recursos próprios é a que está mais exposta a esse ajuste, porque não conta com as transferências do SUS.
+
+### A despesa em saúde nos municípios fluminenses
+
+O estado do Rio de Janeiro reúne `r numeros$ps_n_dep_rj` dos `r numeros$c4_tratados` municípios de dose Alta ou Ext. Alta do país, e por isso serve para descrever de perto o período do choque. A medida desta subseção é a despesa em saúde que o SIOPS registra como paga com recursos próprios do município, sem as transferências que ele recebe para a saúde. Ela é um conceito diferente do gasto total em saúde, que soma todas as fontes e é o desfecho dos modelos deste capítulo, e os valores de uma medida não se comparam diretamente aos da outra. A @fig-saude-propria-rj mostra a despesa própria de 2009 a 2018, em reais de janeiro de 2023. O painel da esquerda traz a soma dos municípios do estado, em bilhões, e o da direita, a média por habitante dos municípios de cada mesorregião.
+
+```{r}
+#| label: fig-saude-propria-rj
+#| fig-cap: "Despesa em saúde com recursos próprios, municípios fluminenses, 2009–2018"
+#| fig-width: 6.5
+#| fig-height: 3.7
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_saude_propria_rj(q4)
+```
+
+A despesa própria cresceu até 2014 e caiu depois. A soma do estado foi de R$ `r fmt(numeros$ps_sp_2009, 1)` bilhões em 2009 a R$ `r fmt(numeros$ps_sp_2014, 1)` bilhões em 2014 e recuou a R$ `r fmt(numeros$ps_sp_2018, 1)` bilhões em 2018, `r fmt(abs(numeros$ps_sp_var_1418), 0)`% abaixo do máximo. Por habitante, as seis mesorregiões têm o ponto mais alto em 2013 ou em 2014 e terminam a série abaixo dele.
+
+O Norte Fluminense é a mesorregião que mais gasta por habitante e uma das que mais reduziram a despesa. A média dos seus municípios era de R$ `r format(round(numeros$ps_ph_norte_2014), big.mark = ".")` por habitante em 2014, caiu a R$ `r format(round(numeros$ps_ph_norte_2017), big.mark = ".")` em 2017 e subiu a R$ `r format(round(numeros$ps_ph_norte_2018), big.mark = ".")` em 2018. O Sul Fluminense, segundo em despesa por habitante, passou de R$ `r format(round(numeros$ps_ph_sul_2014), big.mark = ".")` para R$ `r format(round(numeros$ps_ph_sul_2018), big.mark = ".")` entre 2014 e 2018. A Região Metropolitana tem a menor média do estado, R$ `r fmt(numeros$ps_ph_metro_2014, 0)` em 2014, e a sua queda foi mais lenta. A redução foi maior, portanto, onde a despesa por habitante era mais alta.
+
+A média por habitante dá o mesmo peso a municípios pequenos e grandes, e a soma faz o contrário. A @tbl-saude-propria-meso traz a soma da despesa própria dos municípios de cada mesorregião, de 2013 a 2018, e a variação entre o primeiro e o último ano, com os valores em milhões de reais de janeiro de 2023.
+
+```{r}
+#| label: tbl-saude-propria-meso
+#| tbl-cap: "Despesa em saúde com recursos próprios por mesorregião fluminense, 2013–2018"
+tab_saude_propria_meso(q4) |> kbl(booktabs = TRUE, linesep = "", align = "lrrrrrrr") |> kable_styling(font_size = 9) |>
+  footnote(general = "SIOPS. R$ milhões de jan/2023 (IPCA), soma dos municípios.", general_title = "Fonte:", footnote_as_chunk = TRUE)
+```
+
+Na soma, a despesa de 2018 é menor do que a de 2013 nas seis mesorregiões. A maior queda é a das Baixadas Litorâneas, de `r fmt(abs(numeros$ps_sp_baix_var), 1)`%, e a do Norte Fluminense, de `r fmt(abs(numeros$ps_sp_norte_var), 1)`%, é menor do que a da Região Metropolitana, de `r fmt(abs(numeros$ps_sp_metro_var), 1)`%. A posição do Norte Fluminense muda com o ano de partida, porque ali a soma ainda cresceu muito de 2013 para 2014, e a queda contada a partir de 2014 é bem maior do que a contada a partir de 2013. Nas Baixadas Litorâneas a soma caiu já em 2014 e continuou a cair até 2016.
+
+A divisão por mesorregião não separa os municípios pela renda do petróleo, pois há petrodependentes nas seis. A @fig-saude-dependentes compara os `r numeros$ps_n_dep_rj` municípios fluminenses de dose Alta ou Ext. Alta na janela 2009–2013 com os outros municípios do estado, de 2009 a 2018. O painel da esquerda mostra a média das petro-rendas por habitante em cada grupo, e o da direita, a média da despesa própria em saúde por habitante, cada um com a sua escala.
+
+```{r}
+#| label: fig-saude-dependentes
+#| fig-cap: "Petro-rendas e saúde por habitante, petrodependentes e demais municípios fluminenses, 2009–2018"
+#| fig-width: 6.3
+#| fig-height: 3.6
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_saude_dependentes(q4, p4)
+```
+
+Os petrodependentes gastam mais em saúde por habitante em todos os anos, R$ `r format(round(numeros$ps_gp_saude_2014), big.mark = ".")` em 2014 contra R$ `r fmt(numeros$ps_gd_saude_2014, 0)` nos demais. De 2014 a 2016, a média caiu `r fmt(abs(numeros$ps_gp_var), 0)`% nos petrodependentes e `r fmt(abs(numeros$ps_gd_var), 0)`% nos demais. A diferença não vem de poucos municípios, já que a variação do município mediano de cada grupo foi de `r fmt(abs(numeros$ps_gp_med_mun), 0)`% e de `r fmt(abs(numeros$ps_gd_med_mun), 0)`% de queda. A despesa caiu mais, portanto, nos municípios que perderam mais renda do petróleo, mas caiu também nos que recebem pouco da ANP, de modo que a crise fiscal do estado e a recessão contam na queda dos dois grupos.
+
+As petro-rendas caíram muito mais do que a saúde. Entre 2014 e 2016, a média das petro-rendas por habitante dos petrodependentes caiu `r fmt(abs(numeros$ps_gp_petro_var), 0)`%, para R$ `r format(round(numeros$ps_gp_petro_2016), big.mark = ".")`, enquanto a despesa própria em saúde caiu `r fmt(abs(numeros$ps_gp_var), 0)`%. Em 2018, as petro-rendas do grupo já tinham recuperado parte da perda, e a despesa em saúde continuava abaixo da de 2014. A queda maior nos petrodependentes não equivale ao resultado dos modelos deste capítulo, porque a medida aqui é a despesa com recursos próprios, e não o gasto total em saúde, e porque a comparação é entre a média de `r numeros$ps_n_dep_rj` municípios fluminenses e a dos demais, sem controles, ao passo que os modelos estimam um estudo de evento por dose com todos os municípios do país e, em uma das versões, comparam apenas municípios do mesmo estado no mesmo ano.
+
+As médias dos dois grupos não mostram quanto os municípios diferem dentro de cada um. A @fig-saude-dispersao representa cada município fluminense por um ponto, com as petro-rendas por habitante no eixo horizontal e a despesa própria em saúde por habitante no vertical, as duas em escala logarítmica, em 2013, 2016 e 2018. Os municípios que não recebem da ANP ficam fora da figura.
+
+```{r}
+#| label: fig-saude-dispersao
+#| fig-cap: "Petro-rendas e despesa própria em saúde, municípios fluminenses, 2013, 2016 e 2018"
+#| fig-width: 6.3
+#| fig-height: 3.5
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_saude_dispersao(q4, p4)
+```
+
+Nos três anos, os municípios que recebem mais petro-rendas por habitante gastam mais em saúde com recursos próprios. A correlação entre os logaritmos das duas medidas foi de `r fmt(numeros$ps_cor_2013, 2)` em 2013, de `r fmt(numeros$ps_cor_2016, 2)` em 2016 e de `r fmt(numeros$ps_cor_2018, 2)` em 2018, praticamente a mesma antes e depois do choque. Essa associação é de nível, entre municípios, e não diz quanto a despesa de um município acompanha a sua renda de um ano para outro. Os petrodependentes também não formam um grupo homogêneo, pois em cada um dos três anos há entre eles municípios com despesa em saúde por habitante menor do que a de muitos municípios que recebem bem menos petro-rendas.
+
+As duas últimas figuras tratam da composição da despesa. Nelas a base é a despesa total em saúde, e não a paga com recursos próprios, porque é sobre a total que o SIOPS calcula a parcela de cada tipo de gasto. A @fig-saude-composicao mostra, para 2018, as parcelas de pessoal, serviços de terceiros, medicamentos, investimentos e outros gastos, no estado e em cada mesorregião. Cada barra é a média das parcelas dos municípios, e não a parcela na soma da despesa da mesorregião.
+
+```{r}
+#| label: fig-saude-composicao
+#| fig-cap: "Composição da despesa em saúde, por mesorregião fluminense, 2018"
+#| fig-width: 6.2
+#| fig-height: 3.8
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_saude_composicao(q4)
+```
+
+No município fluminense médio, o pessoal era `r fmt(numeros$ps_comp_pessoal, 1)`% da despesa em saúde em 2018 e os serviços de terceiros, `r fmt(numeros$ps_comp_terceiros, 1)`%, ao passo que medicamentos e investimentos somavam `r fmt(numeros$ps_comp_med + numeros$ps_comp_inv, 1)`%. O Norte Fluminense tem a maior parcela de pessoal, `r fmt(numeros$ps_comp_pes_norte, 1)`%, e o Sul Fluminense, a maior de serviços de terceiros, `r fmt(numeros$ps_comp_ter_sul, 1)`%. Pessoal e serviços contratados somam cerca de três quartos da despesa em todas as mesorregiões, de modo que um ajuste grande dificilmente os deixaria de fora.
+
+A @fig-saude-areas acompanha o valor por habitante de cinco recortes da despesa, de 2013 a 2018, na média dos municípios de cada mesorregião, com uma escala para cada painel. Pessoal, serviços de terceiros, medicamentos e investimentos são as parcelas da figura anterior aplicadas à despesa total. A atenção básica é de outra natureza, pois é um recorte por função, tirado da despesa empenhada que o município declara ao Tesouro, e inclui parte das outras quatro despesas, de modo que os painéis não se somam.
+
+```{r}
+#| label: fig-saude-areas
+#| fig-cap: "Despesa em saúde por habitante e área, por mesorregião fluminense, 2013–2018"
+#| fig-width: 6.5
+#| fig-height: 4.7
+#| code-fold: true
+#| code-summary: "Ver código"
+faz_fig_saude_areas(q4)
+```
+
+As maiores reduções estão no pessoal e na atenção básica do Norte e do Sul Fluminense. No Norte Fluminense, a despesa com pessoal por habitante foi de R$ `r format(round(numeros$ps_pes_norte_2014), big.mark = ".")` em 2014 a R$ `r format(round(numeros$ps_pes_norte_2017), big.mark = ".")` em 2017, e a da atenção básica, de R$ `r fmt(numeros$ps_ab_norte_2014, 0)` em 2014 a R$ `r fmt(numeros$ps_ab_norte_2018, 0)` em 2018. No Sul Fluminense, a atenção básica passou de R$ `r format(round(numeros$ps_ab_sul_2013), big.mark = ".")` em 2013 a R$ `r fmt(numeros$ps_ab_sul_2018, 0)` em 2018. As Baixadas Litorâneas também reduziram as duas despesas, e na Região Metropolitana e no Noroeste Fluminense elas mudaram pouco. Investimentos e medicamentos variam muito de um ano para outro, e como os valores são pequenos e a média de cada mesorregião reúne poucos municípios, um ou dois deles bastam para mover a linha, razão pela qual esses dois painéis não permitem falar em tendência.
+
+A despesa em saúde paga com recursos próprios subiu até 2014 e caiu depois em todo o estado, mais nos municípios petrodependentes do que nos demais e muito menos do que as petro-rendas. A queda alcançou o pessoal e a atenção básica nas mesorregiões que mais gastavam, e alcançou também municípios que recebem pouco da ANP. A descrição não separa a perda de petro-rendas da crise do estado e da recessão, e essa separação é a tarefa dos modelos. As subseções seguintes passam ao gasto total em saúde.
+
 ### Quatro trajetórias municipais: o choque em detalhe
 
-Antes de qualquer modelagem formal, é preciso olhar para o que aconteceu concretamente com os municípios petrodependentes. A @fig-royalties-municipios-traj compara as trajetórias de royalties per capita em quatro municípios fluminenses que percorreram o ciclo completo de bonança e colapso com intensidades distintas.
+As médias por grupo não mostram o percurso de cada município. A @fig-royalties-municipios-traj compara as trajetórias de royalties per capita em quatro municípios fluminenses que percorreram o ciclo completo de bonança e colapso com intensidades distintas.
 
 ```{r}
 #| label: fig-royalties-municipios-traj
@@ -275,7 +434,7 @@ faz_series_dose(dados_fig, salvar = FALSE)[["royalties_municipios"]]
 faz_series_dose(dados_fig, salvar = FALSE)[["pre_post_municipios"]]
 ```
 
-As duas figuras descrevem trajetórias distintas. Campos dos Goytacazes, Rio das Ostras e Quissamã tiveram royalties per capita crescentes até 2013 e queda depois. O gasto em saúde per capita não acompanha essa trajetória de forma simétrica: a comparação descritiva sugere que o gasto total continuou crescendo em vários desses municípios, e que a queda, quando aparece, é menor e mais tardia do que a dos royalties. Niterói e Duque de Caxias, de dependência baixa, mantêm trajetórias mais estáveis. Maricá, de dose Ext. Alta, é a exceção entre os municípios de dose alta: as suas petro-rendas cresceram desde o começo da década e continuaram a crescer depois do choque (cap. 3). Ela entra no DiD como município de dose alta, e a sua trajetória pesa contra a queda média. A variação entre esses municípios é o tipo de variação que o DiD por doses explora, mas a comparação descritiva não identifica o efeito; por isso o capítulo passa aos modelos.
+As duas figuras descrevem trajetórias distintas. Campos dos Goytacazes, Rio das Ostras e Quissamã tiveram royalties per capita crescentes até 2013 e queda depois. O gasto em saúde per capita não acompanha essa trajetória de forma simétrica: a comparação descritiva sugere que o gasto total continuou crescendo em vários desses municípios, e que a queda, quando aparece, é menor e mais tardia do que a dos royalties. Niterói e Duque de Caxias, de dose baixa na janela 2009–2013, mantêm trajetórias mais estáveis. Maricá, de dose Ext. Alta, é a exceção entre os municípios de dose alta: as suas petro-rendas cresceram desde o começo da década e continuaram a crescer depois do choque (cap. 3). Ela entra no DiD como município de dose alta, e a sua trajetória pesa contra a queda média. A variação entre esses municípios é o tipo de variação que o DiD por doses explora, mas a comparação descritiva não identifica o efeito; por isso o capítulo passa aos modelos.
 
 ### Trajetórias por dose: padrões agregados em todos os desfechos
 
@@ -872,13 +1031,13 @@ Em síntese, o primeiro elo mostra uma desaceleração do gasto, e não uma qued
 
 A escala de dose descreve a heterogeneidade, mas não é prova de monotonicidade. No gasto, as estimativas por categoria não se ordenam (@fig-sintese-doses), e a curva do estimador para dose contínua, no Apêndice A.6, também não cresce com a dose. Sem gradiente, perde força o argumento de que um confundidor precisaria seguir a mesma escala da dose.
 
-O confundidor mais plausível é a crise fiscal do estado do Rio de Janeiro. Quase todos os municípios de dose alta estão nesse estado, e uma crise estadual afeta transferências e serviços em todos os municípios dele, com ou sem royalties. Os efeitos fixos de ano não absorvem esse choque, porque ele é próprio de um estado. Os efeitos fixos de estado e ano o absorvem, e é nessa versão que a queda do gasto por habitante quase desaparece e o gasto total dos municípios de dose alta passa a crescer mais do que o dos demais. Essa versão também retira da comparação a parte da crise estadual que o próprio petróleo causou, e por isso não é a resposta certa por construção. As duas versões juntas permitem dizer que a diferença de gasto entre municípios de dose alta e baixa do mesmo estado é pequena e imprecisa, e que a diferença nacional mistura o choque dos royalties municipais com o do estado.
+O confundidor mais plausível é a crise fiscal do estado do Rio de Janeiro. O estado tem `r numeros$ps_n_dep_rj` dos `r numeros$c4_tratados` municípios de dose alta, mais do que qualquer outro, e `r numeros$ps_ext_rj` dos `r numeros$ps_ext` de dose Ext. Alta, e esses municípios receberam `r fmt(numeros$ps_alto_rj_pct, 0)`% das petro-rendas pagas ao grupo de dose alta entre 2009 e 2013. Uma crise estadual afeta transferências e serviços em todos os municípios do estado, com ou sem royalties, e alcança, portanto, a parte do grupo que está no topo da escala de dose. Os efeitos fixos de ano não absorvem esse choque, porque ele é próprio de um estado. Os efeitos fixos de estado e ano o absorvem, e é nessa versão que a queda do gasto por habitante quase desaparece e o gasto total dos municípios de dose alta passa a crescer mais do que o dos demais. Essa versão também retira da comparação a parte da crise estadual que o próprio petróleo causou, e por isso não é a resposta certa por construção. As duas versões juntas permitem dizer que a diferença de gasto entre municípios de dose alta e baixa do mesmo estado é pequena e imprecisa, e que a diferença nacional mistura o choque dos royalties municipais com o do estado.
 
 ### Heterogeneidade: o efeito é uniforme?
 
 Dois recortes de heterogeneidade são especialmente relevantes. O primeiro é o porte municipal: municípios muito pequenos têm orçamentos de saúde tão reduzidos que qualquer variação nos royalties tem efeito amplificado, enquanto municípios maiores têm mais capacidade de absorver choques com reservas e ajustes graduais. O Apêndice A.5 estima o gasto por habitante separadamente por quartil de população, com efeitos fixos de ano. A queda aparece no terceiro quartil, de municípios de porte médio, e não nos menores nem nos maiores; como cada quartil tem poucos municípios de dose alta, esse padrão descreve a amostra e não sustenta, sozinho, uma explicação pelo porte.
 
-O segundo recorte relevante é o geográfico. Quase todos os municípios dos graus Alta e Ext. Alta estão no Rio de Janeiro, na área de influência da Bacia de Campos. A comparação dentro do estado separa os royalties municipais da crise fiscal estadual, e nela o gasto total dos municípios de dose alta cresce mais do que o dos demais, e o gasto por habitante fica perto do dos demais. Os resultados são, em boa medida, resultados sobre o Rio de Janeiro petrodependente, e a sua generalização para outros contextos de dependência de commodities requer cautela.
+O segundo recorte relevante é o geográfico. Os municípios dos graus Alta e Ext. Alta estão em doze estados, e o Rio de Janeiro é o que tem mais, `r numeros$ps_n_dep_rj` dos `r numeros$c4_tratados`. A comparação dentro do estado separa os royalties municipais da crise fiscal estadual, e nela o gasto total dos municípios de dose alta cresce mais do que o dos demais, e o gasto por habitante fica perto do dos demais. Os resultados não são, portanto, resultados apenas sobre o Rio de Janeiro petrodependente, que reúne `r fmt(100 * numeros$ps_n_dep_rj / numeros$c4_tratados, 0)`% dos municípios de dose alta, embora o estado concentre os de maior dose e a maior parte da renda do grupo. A generalização para outros contextos de dependência de commodities requer cautela.
 
 ### Limitações
 

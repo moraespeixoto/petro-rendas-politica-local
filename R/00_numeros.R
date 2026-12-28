@@ -59,8 +59,34 @@ numeros <- c(numeros, local({
   source("R/figuras/19_nep_serie.R", local = TRUE)
   suppressMessages(numeros_cap9())
 }))
+# Cap. 7 — participação e sistema partidário no estado (R/figuras/20_fig_sistema_partidario.R, numeros_cap7())
+numeros <- c(numeros, local({
+  if (!exists("raiz_projeto", mode = "function")) source("R/figuras/00_util.R", local = TRUE)
+  source("R/figuras/20_fig_sistema_partidario.R", local = TRUE)
+  suppressMessages(numeros_cap7())
+}))
+
+# Cap. 6 — horário eleitoral e eleição de 2020 em Campos (R/figuras/21_fig_hgpe_campos.R)
+numeros <- c(numeros, local({
+  if (!exists("raiz_projeto", mode = "function")) source("R/figuras/00_util.R", local = TRUE)
+  source("R/figuras/21_fig_hgpe_campos.R", local = TRUE)
+  c(numeros_hgpe(), numeros_campos2020())
+}))
+# Caps. 3 e 4 — petro-rendas por território, impostos e despesa em saúde (R/figuras/23_fig_petrorendas_saude.R)
+numeros <- c(numeros, local({
+  if (!exists("raiz_projeto", mode = "function")) source("R/figuras/00_util.R", local = TRUE)
+  source("R/figuras/23_fig_petrorendas_saude.R", local = TRUE)
+  suppressMessages(numeros_petro_saude())
+}))
 
 numeros$contdid_att    <- -0.0719
 numeros$contdid_se     <- 0.0129
 numeros$contdid_acrt   <- 0.0046
 numeros$contdid_acrt_se <- 0.0036
+
+# Caps. 5 e 8 — composição de 2016, especificações originais e distribuições (R/figuras/22_fig_recuperadas_cap5_cap8.R)
+numeros <- c(numeros, local({
+  if (!exists("raiz_projeto", mode = "function")) source("R/figuras/00_util.R", local = TRUE)
+  source("R/figuras/22_fig_recuperadas_cap5_cap8.R", local = TRUE)
+  suppressMessages(numeros_recuperadas())
+}))
